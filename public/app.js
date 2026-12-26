@@ -5,6 +5,35 @@ let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
 let tab = 'active';
 let games = [];
+const native = window.Capacitor?.isNativePlatform?.() === true;
+const feedKey = 'dobivka.reviewed-feed';
+function validFeed(items) {
+  const fields = ['id','title','brand','prize','start','end','entry','url','linkLabel','checked'];
+  return Array.isArray(items) && items.every(item =>
+    fields.every(field => typeof item?.[field] === 'string') && /^https:\/\//.test(item.url)
+  );
+}
+let refreshing = false;
+let refreshedAt = 0;
+async function refreshFeed() {
+  if (!native || refreshing || Date.now() - refreshedAt < 300000) return;
+  refreshing = true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const url = 'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/campaigns.json';
+    const response = await fetch(url, {signal: controller.signal, cache:'no-store'});
+    if (!response.ok) return;
+    const items = await response.json();
+    if (!validFeed(items)) return;
+    refreshedAt = Date.now();
+    if (JSON.stringify(games) === JSON.stringify(items)) return;
+    games = items;
+    try { localStorage.setItem(feedKey, JSON.stringify(items)); } catch {}
+    render();
+  } catch { /* Keep the last reviewed feed when offline. */ }
+  finally { clearTimeout(timer); refreshing = false; }
+}
 function render() {
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
@@ -38,6 +67,12 @@ try {
   const response = await fetch('campaigns.json');
   if (!response.ok) throw Error();
   games = await response.json();
+  if (native) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(feedKey));
+      if (validFeed(cached)) games = cached;
+    } catch {}
+  }
   $('#search').oninput = render;
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
     tab = button.dataset.tab;
@@ -45,7 +80,8 @@ try {
     render();
   };
   render();
+  void refreshFeed();
   window.addEventListener('pageshow',render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); } });
 } catch { $('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
+if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);

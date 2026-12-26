@@ -1,2 +1,5 @@
 review.json
 __pycache__/
+node_modules/
+android/
+ios/

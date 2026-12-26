@@ -10,3 +10,11 @@ The daily GitHub Actions workflow runs at 05:17 UTC after it is on the default b
 Confirm dates, territory, entry conditions and prizes on the official organizer page. Add or amend an entry in public/campaigns.json, keeping a stable ID, source URL and verification date. Deploy the revised public directory. Publications are human-reviewed; discovery does not publish search hits. End dates are inclusive in Europe/Skopje. This first version supports day-level deadlines. Restrict the feed to promotions whose entry period can be accurately represented by a calendar date.
 
 Saved games use device-local storage. Sample records come from the first-party pages linked in each entry. Store distribution, push reminders and an editor dashboard are future work.
+
+## Android and iPhone (Capacitor 8)
+Install Node 22+ and run `npm ci`. Both targets bundle the Macedonian interface, load the last reviewed feed offline, and check the public repository for updated campaign data on launch and resume. Bookmarks stay on that device.
+
+- Android: run `npm run android`, then `npx cap open android`. Use Android Studio with Android SDK 36 and Java 21. Select a device or emulator and press Run.
+- iPhone: on a Mac with Xcode 26+, run `npm run ios`, then `npx cap open ios`. Select an iPhone simulator and press Run. For a physical iPhone, select your Apple signing team in Signing & Capabilities and use a bundle identifier available to your team.
+- The npm commands generate the Android Studio and Xcode projects on first use, then sync existing projects. Native projects are generated locally from the lockfile and configuration. Put lasting native customizations in the setup script.
+- GitHub Actions → Mobile builds produces a debug APK for Android and an unsigned simulator app for macOS. Download the Android artifact and extract the APK to install on a test phone. The simulator artifact runs in an iOS Simulator and requires a separately signed build for a physical iPhone. Store releases require your signing credentials.
