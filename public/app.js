@@ -3,8 +3,49 @@ const localDay = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Skopje',year
 const dateLabel = day => day.split('-').reverse().join('.');
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
-let tab = 'active';
+let tab = location.hash === '#discoveries' ? 'discoveries' : 'active';
 let games = [];
+let discoveries = [];
+let discoveriesLoaded = false;
+function showDiscoveries(query) {
+  const links = discoveries.filter(item => (item.title + ' ' + item.source).toLocaleLowerCase('mk').includes(query));
+  $('#cards').replaceChildren();
+  $('#status').textContent = discoveriesLoaded ? 'Пронајдени објави · ' + links.length + ' · Проверете го рокот на изворот.' : 'Објавите сè уште не се достапни.';
+  for (const item of links) {
+    const card = document.createElement('article');
+    const body = document.createElement('div');
+    body.className = 'body';
+    const source = document.createElement('small');
+    source.textContent = item.source;
+    const heading = document.createElement('h2');
+    const link = document.createElement('a');
+    link.textContent = item.title;
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    heading.append(link);
+    body.append(source, heading);
+    card.append(body);
+    $('#cards').append(card);
+  }
+}
+async function loadDiscoveries(url) {
+  const response = await fetch(url, {cache:'no-cache', signal:AbortSignal.timeout(12000)});
+  if (!response.ok) throw Error();
+  const items = await response.json();
+  if (!Array.isArray(items) || !items.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) throw Error();
+  discoveries = items;
+  discoveriesLoaded = true;
+  if (tab === 'discoveries') render();
+}
+const remotePublic = 'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/';
+async function refreshDiscoveries() {
+  try {
+    await loadDiscoveries(remotePublic + 'discoveries.json');
+    localStorage.setItem('dobivka.discoveries', JSON.stringify(discoveries));
+  } catch { /* Keep the current list when offline. */ }
+}
+
 const native = window.Capacitor?.isNativePlatform?.() === true;
 const feedKey = 'dobivka.reviewed-feed';
 function validFeed(items) {
@@ -37,6 +78,7 @@ async function refreshFeed() {
 function render() {
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
+  if (tab === 'discoveries') return showDiscoveries(query);
   const filtered = games.filter(game => {
     const matchesTab = tab === 'saved' ? saved.has(game.id) : tab === 'archive' ? game.end < today : game.start <= today && today <= game.end;
     return matchesTab && [game.title,game.brand,game.prize].join(' ').toLocaleLowerCase('mk').includes(query);
@@ -73,6 +115,7 @@ try {
       if (validFeed(cached)) games = cached;
     } catch {}
   }
+  document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tab === tab)));
   $('#search').oninput = render;
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
     tab = button.dataset.tab;
@@ -80,6 +123,16 @@ try {
     render();
   };
   render();
+  try { await loadDiscoveries('discoveries.json'); } catch {}
+  try {
+    const cached = JSON.parse(localStorage.getItem('dobivka.discoveries'));
+    if (Array.isArray(cached) && cached.length > discoveries.length && cached.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) {
+      discoveries = cached;
+      discoveriesLoaded = true;
+      render();
+    }
+  } catch {}
+  void refreshDiscoveries();
   void refreshFeed();
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); } });

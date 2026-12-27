@@ -73,10 +73,17 @@ def discover(source):
     candidates = {}
     for href, label in parser.links.items():
         url = urldefrag(urljoin(source, href)).url
-        if urlsplit(url).scheme == "https" and url != source and (
-            KEYWORDS.search(unquote(url) + " " + label)
-            or (source == DIRECTORY and urlsplit(url).path.startswith("/promocija/"))
-        ):
+        parts = urlsplit(url)
+        if parts.scheme != "https" or url == source:
+            continue
+        if source == DIRECTORY:
+            relevant = parts.hostname == urlsplit(source).hostname and parts.path.startswith("/promocija/")
+        else:
+            text = unquote(parts.path) + " " + label
+            relevant = bool(KEYWORDS.search(text))
+            if parts.hostname == "vitaminka.company":
+                relevant = bool(re.search(r"наградн|nagradn|giveaway", text, re.I))
+        if relevant:
             candidates[url] = label
     return candidates
 
