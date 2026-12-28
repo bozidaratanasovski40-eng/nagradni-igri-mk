@@ -1,5 +1,8 @@
 name: Daily campaign discovery
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'public/brands.json', '.github/workflows/discovery.yml']
   workflow_dispatch:
   schedule:
     - cron: '17 5 * * *'
@@ -8,10 +11,14 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s scripts -p test_periods.py
+      - name: Install PDF and image readers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-mkd tesseract-ocr-sqi
+      - run: python3 -m unittest discover -s scripts
       - run: python3 scripts/discover.py
         env:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}

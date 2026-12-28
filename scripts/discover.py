@@ -1,5 +1,6 @@
 """Discover Macedonian promotion announcements and keep evidence for review."""
 import json
+from media import pdf_blocks, recognize
 import os
 import subprocess
 from periods import Article, period, WINNER
@@ -16,7 +17,7 @@ from xml.etree import ElementTree as ET
 
 BRANDS = json.loads(Path("public/brands.json").read_text())
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
-SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/"})
+SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
 PROMO = re.compile(r"наградн|наградува|nagradn|giveaway|shpërblyese|prize.game|освој|osvoj", re.I)
 WINNERS = re.compile(r"добитни|dobitni|winners|извлечени|ја додели|dodeli", re.I)
@@ -64,10 +65,20 @@ class Page(HTMLParser):
         self.url,self.href,self.label=url,"",[]
         self.links,self.feeds,self.words={},[],[]
         self.hidden=0
+        self.images=[]
 
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag in ("style","script"): self.hidden+=1
+        if tag == "img" and not self.hidden:
+            alt = a.get("alt") or ""
+            if self.href and alt:
+                self.label.append(alt)
+            src = a.get("data-src") or a.get("data-lazy-src") or a.get("src")
+            if src and not re.search("logo|icon|avatar", src + alt, re.I):
+                self.images.append((src, alt))
+        if tag == "meta" and a.get("property") == "og:image" and a.get("content"):
+            self.images.insert(0, (a["content"], ""))
         if tag=="a":
             self.href=canonical(urljoin(self.url,a.get("href") or ""))
             self.label=[]
@@ -82,7 +93,7 @@ class Page(HTMLParser):
     def handle_endtag(self,tag):
         if tag in ("style","script"): self.hidden=max(0,self.hidden-1)
         if tag=="a" and self.href:
-            self.links[self.href]=" ".join(" ".join(self.label).split())
+            self.links[self.href]=" ".join(" ".join(self.label).split()) or self.links.get(self.href, "")
             self.href=""
 
 
@@ -132,6 +143,7 @@ def inspect(job):
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not PROMO.search(title+" "+path): return
+        if re.search(r"лажн[аио]|измама|fake giveaway|измамничк", title+" "+path, re.I): return
         if kind=="Bing RSS" and not social(url): return
         if query and not LOCAL.search(title+" "+url) and not any(name.casefold() in title.casefold() for b in BRANDS for name in [b["name"], *b["aliases"]]): return
         result["candidates"][url]={"title":title,"channel":social(url) or channel,
@@ -140,6 +152,16 @@ def inspect(job):
         if kind=="website":
             page=Page(source); page.feed(allowed(source))
             for url,title in page.links.items(): add(url,title,kind)
+            hubs = [link for link in page.links if urlsplit(link).hostname == urlsplit(source).hostname
+                    and link != source and re.search(r"/(novosti|news|promocii|promotions|nagradni-igri|prize-games|новости|промоции|наградни-игри)/?$", unquote(urlsplit(link).path), re.I)]
+            for hub in hubs[:2]:
+                try:
+                    listing = Page(hub)
+                    listing.feed(allowed(hub))
+                    for link, title in listing.links.items():
+                        add(link, title, kind)
+                except ERRORS as exc:
+                    result["warnings"].append(str(exc))
             for rss in dict.fromkeys(page.feeds[:2] if source!=DIRECTORY else []):
                 if urlsplit(rss).hostname!=urlsplit(source).hostname: continue
                 try:
@@ -165,15 +187,20 @@ def read_detail(url):
         data=r.read(7_000_001)
         if len(data)>7_000_000: raise ValueError("oversized source")
         if data.startswith(b"%PDF-"):
-            result=subprocess.run(["pdftotext","-layout","-","-"],input=data,capture_output=True,timeout=10,check=True)
-            text=result.stdout.decode(errors="replace")
-            return None,[],re.split(r"\n\s*\n",text)
+            return None, [], pdf_blocks(data)
+        if r.headers.get_content_type().startswith("image/"):
+            return None, [], [recognize(data)]
         text=data.decode(r.headers.get_content_charset() or "utf-8",errors="replace")
     article=Article()
     article.feed(text); article.flush()
     parser=Page(url); parser.feed(text)
     rules=[link for link,label in parser.links.items() if urlsplit(link).hostname==p.hostname and link!=url and
            re.search(r"правила|pravila|terms|официјални услови",label+" "+unquote(urlsplit(link).path),re.I)]
+    article.images = {}
+    for src, alt in parser.images:
+        image = canonical(urljoin(url, src))
+        if image and urlsplit(image).hostname == p.hostname:
+            article.images[image] = alt or article.images.get(image, "")
     return article,rules,article.main or article.content
 
 
@@ -191,21 +218,34 @@ def check(url):
             split=next((i for i,b in enumerate(blocks) if re.search(r"Druge aktivne promocije|Други активни промоции",b,re.I)),len(blocks))
             blocks=blocks[:split]
             rules=[]
+            article.images = {}
         for label,value in zip(blocks, blocks[1:]):
             field={"kako učestvovati":"entry","како се учествува":"entry",
                    "како да учествувате":"entry","nagrade":"prize","награди":"prize"}.get(label.strip(" ?:").lower())
             if field and 10<len(value)<1000: result[field]=value
         dates=period([heading]+blocks)
         if dates: return {**result,**dates,"dateSource":url}
+        if not article: return result
         if not (PROMO.search(heading+" "+unquote(urlsplit(url).path)) or "/prize_game/" in url): return result
-        for rule in [u for u in rules if urlsplit(u).path.lower().endswith(".pdf")][:2]:
-            # Follow rules embedded in the article itself, not a site-wide navigation link.
-            if not article: break
+        attachments = sorted(rules, key=lambda u: not urlsplit(u).path.lower().endswith(".pdf"))
+        for rule in attachments[:2]:
             try:
-                _,_,rule_blocks=read_detail(rule)
-                dates=period(rule_blocks)
-                if dates:return {**result,**dates,"dateSource":rule}
-            except (*ERRORS,subprocess.SubprocessError):continue
+                _, _, rule_blocks = read_detail(rule)
+                dates = period(rule_blocks)
+                if dates:
+                    return {**result, **dates, "dateSource": rule}
+            except (*ERRORS, subprocess.SubprocessError):
+                continue
+        for image, alt in list(article.images.items())[:2]:
+            try:
+                dates = period([alt])
+                if not dates:
+                    _, _, captions = read_detail(image)
+                    dates = period(captions)
+                if dates:
+                    return {**result, **dates, "dateSource": image}
+            except (*ERRORS, subprocess.SubprocessError):
+                continue
         return result
     except (*ERRORS,subprocess.SubprocessError):return {"check":"unavailable"}
 

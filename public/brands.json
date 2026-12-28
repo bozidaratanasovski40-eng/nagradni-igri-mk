@@ -49,7 +49,9 @@
   {
     "name": "Скопје Сити Мол",
     "aliases": [
-      "Skopje City Mall"
+      "Skopje City Mall",
+      "City Mall",
+      "Сити Мол"
     ],
     "website": "https://skopjecitymall.mk/"
   },
@@ -233,5 +235,110 @@
       "Milka"
     ],
     "website": "https://www.kolidfoods.com/"
+  },
+  {
+    "name": "КАМ Маркет",
+    "aliases": [
+      "KAM Market",
+      "КАМ"
+    ],
+    "website": "https://kam.com.mk/pocetna.nspx"
+  },
+  {
+    "name": "Зур Маркет",
+    "aliases": [
+      "Zur Market",
+      "ЗУР"
+    ],
+    "website": "https://zurmarket.mk/"
+  },
+  {
+    "name": "Кам Мол",
+    "aliases": [
+      "Kmal",
+      "K Mall",
+      "KMall",
+      "К Мол"
+    ],
+    "website": "https://kam.com.mk/pocetna.nspx"
+  },
+  {
+    "name": "Дајмонд Мол",
+    "aliases": [
+      "Diamond Mall",
+      "Дајмонд Мол Скопје"
+    ],
+    "website": "https://diamondmall.mk/mk"
+  },
+  {
+    "name": "Зиа",
+    "aliases": [
+      "ZIA",
+      "Zia.mk"
+    ],
+    "website": "https://zia.mk/"
+  },
+  {
+    "name": "Сваровски",
+    "aliases": [
+      "Swarovski"
+    ],
+    "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje"
+  },
+  {
+    "name": "Макпетрол",
+    "aliases": [
+      "Makpetrol",
+      "Верна"
+    ],
+    "website": "https://www.makpetrol.com.mk/"
+  },
+  {
+    "name": "Пласет",
+    "aliases": [
+      "Plaset",
+      "Plazet",
+      "Плазет"
+    ],
+    "website": "https://plaset.mk/"
+  },
+  {
+    "name": "КФЦ",
+    "aliases": [
+      "KFC"
+    ],
+    "website": "https://kfc-mk.com/"
+  },
+  {
+    "name": "Бургер Кинг",
+    "aliases": [
+      "Burger King"
+    ],
+    "website": "https://www.skopjecitymall.mk/lokali/burger-king/"
+  },
+  {
+    "name": "Доминос",
+    "aliases": [
+      "Domino's",
+      "Dominos",
+      "Доминос Пица"
+    ],
+    "website": "https://www.dominos.mk/"
+  },
+  {
+    "name": "Макс Бет",
+    "aliases": [
+      "Max Bet",
+      "MaxBet",
+      "Максбет"
+    ],
+    "website": "https://www.maxbet.mk/home"
+  },
+  {
+    "name": "Тинекс",
+    "aliases": [
+      "Tinex"
+    ],
+    "website": "https://www.tinex.com.mk/"
   }
 ]

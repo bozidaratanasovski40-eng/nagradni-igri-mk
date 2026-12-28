@@ -6,14 +6,15 @@ from html.parser import HTMLParser
 MONTHS = "јануари февруари март април мај јуни јули август септември октомври ноември декември".split()
 EN = "january february march april may june july august september october november december".split()
 SR = "januar februar mart april maj jun jul avgust septembar oktobar novembar decembar".split()
-MONTH = "(?:" + "|".join(MONTHS + EN + SR) + ")"
+SQ = "janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor".split()
+MONTH = "(?:" + "|".join(MONTHS + EN + SR + SQ) + ")"
 FULL = rf"(?:20\d{{2}}-\d{{2}}-\d{{2}}|\d{{1,2}}[./-]\d{{1,2}}[./-]20\d{{2}}|\d{{1,2}}\.?\s+{MONTH}\s+20\d{{2}})"
 START = rf"(?:{FULL}|\d{{1,2}}[./]\d{{1,2}}\.?|\d{{1,2}}\s+{MONTH}|\d{{1,2}})"
 TIME = r"(?:\s+(?:во|од|at)\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:часот|часотa|часа|час)?)?"
-RANGE = re.compile(rf"(?<![\d./])({START})\.?(?:\s*(?:година|год\.?|г\.))?{TIME}\s*[,;]?\s*(?:[–—-]|(?:па\s+)?(?:с[еѐ]\s+)?до\b|until\b|to\b)\s*({FULL})(?!\d)",re.I)
+RANGE = re.compile(rf"(?<![\d./])({START})\.?(?:\s*(?:година|год\.?|г\.))?{TIME}\s*[,;]?\s*(?:[–—-]|(?:па\s+)?(?:с[еѐ]\s+)?до\b|until\b|to\b|deri (?:më|me)\b)\s*({FULL})(?!\d)",re.I)
 END = re.compile(rf"(?:краен рок|пријав(?:и|ување|ете се)|учествувај(?:те)?|играта трае|траење на играта|игра трае|entries close|entry deadline)[^.!?\n]{{0,45}}?(?:до|until|on|:)\s*({FULL})(?!\d)",re.I)
-CONTEXT = re.compile(r"наградн|игра(?:та)?|промоциј|пријав|учеств|времетраење|период|траење|giveaway|promotion|entry period",re.I)
-DRAW = re.compile(r"извлекувањ|објавување на добитни|подигнување|подигање|доделување|draw date|prize collection",re.I)
+CONTEXT = re.compile(r"наградн|игра(?:та)?|промоциј|пријав|учеств|времетраење|период|траење|lojë shpërblyese|nagradna igra|giveaway|promotion|entry period",re.I)
+DRAW = re.compile(r"извлекувањ|објавување на добитни|подигнување|подигање|доделување|tërheqja e fituesve|draw date|prize collection",re.I)
 WINNER = re.compile(r"^\s*(?:објава (?:на|за) |соопштение за )?добитни|ги (?:објави|извлече) добитни|ја додели главната награда|winners announced",re.I)
 
 
@@ -24,7 +25,7 @@ def parse_date(token, end=None):
     day=int(bits[0])
     if len(bits)>1:
         word=bits[1]
-        month=int(word) if word.isdecimal() else (MONTHS+EN+SR).index(word)%12+1
+        month=int(word) if word.isdecimal() else (MONTHS+EN+SR+SQ).index(word)%12+1
     else: month=end.month
     year=int(bits[2]) if len(bits)>2 else end.year-int(month>end.month)
     return date(year,month,day)
@@ -52,6 +53,7 @@ def extract(blocks):
 
     for block in blocks:
         text=" ".join(block.split())
+        text = re.sub(r"(?<=\d)\s*([./])\s*(?=\d)", r"\1", text)
         # Rules often put a start time and an explanatory clause between both dates.
         long_range=re.search(rf"(?:играта|наградната игра) започнува (?:на |од )?({FULL}).{{0,90}}?(?:ќе трае до|завршува на)\s*({FULL})",text,re.I)
         if long_range:
