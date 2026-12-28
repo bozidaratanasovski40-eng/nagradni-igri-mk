@@ -97,6 +97,7 @@ function setupSave(button,game) {
     const selected=saved.has(game.id);
     button.querySelector('span').textContent=selected?'Зачувано':'Зачувај';
     button.setAttribute('aria-label',(selected?'Отстрани од зачувани: ':'Зачувај: ')+game.title);
+    button.title = button.getAttribute('aria-label');
     button.setAttribute('aria-pressed',String(selected));
   }
   sync();
@@ -188,7 +189,7 @@ function render() {
     card.querySelector('.entry').textContent=game.entry || game.dateExcerpt || 'Проверете ја оригиналната објава за повеќе информации.';
     card.querySelector('.checked').textContent=game.checked?'Проверено · '+dateLabel(game.checked):game.entry && game.dateExcerpt?'Рок според изворот · '+game.dateExcerpt:'';
     if(game.isLead) {
-      card.querySelector('summary').firstChild.textContent=game.dateExcerpt?'Детали и рок ':'Детали за објавата ';
+      card.querySelector('summary span').textContent=game.dateExcerpt?'Детали и рок ':'Детали за објавата ';
       article.classList.add('source-card');
     }
     const img=card.querySelector('img');
@@ -201,13 +202,13 @@ function render() {
     const badge=card.querySelector('.badge');badge.textContent=label;if(cls)badge.classList.add(cls);
     const link = card.querySelector('a');
     link.href = game.url;
-    link.textContent = game.linkLabel + ' ↗';
+    link.textContent = game.linkLabel;
     if (game.alsoListedAt && /^https:\/\/nagradnaigra\.net\/promocija\//.test(game.alsoListedAt)) {
-      const secondary=document.createElement('a');secondary.href=game.alsoListedAt;secondary.textContent='Поврзана објава ↗';
+      const secondary=document.createElement('a');secondary.href=game.alsoListedAt;secondary.textContent='Поврзана објава';
       secondary.target='_blank';secondary.rel='noopener noreferrer';secondary.className='secondary';link.after(secondary);
     }
     if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
-      const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот ↗';proof.className='secondary';link.after(proof);
+      const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
     }
     setupSave(card.querySelector('.save'),game);
     $('#cards').append(card);

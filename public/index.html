@@ -14,5 +14,25 @@
 <p id="status" role="status">Се вчитува…</p><section id="cards" aria-label="Резултати"></section></section>
 <details id="sources"><summary>Пребарај ги следените брендови</summary><p>Избери бренд и отвори пребарување за наградни игри во Македонија.</p><select id="brand-select" aria-label="Бренд"></select><div id="search-links"></div></details>
 </main>
-<template id="ticket"><article class="ticket"><div class="cover"><img alt="" loading="lazy"><span class="fallback" hidden aria-hidden="true">✦</span><span class="badge"></span></div><div class="body"><small class="brand"></small><h3></h3><p class="prize"></p><p class="date"></p><div class="actions"><details><summary>Услови за учество <i aria-hidden="true"></i></summary><p class="entry"></p><a target="_blank" rel="noopener noreferrer"></a><p class="checked"></p></details><button class="save"><i aria-hidden="true"></i><span></span></button></div></div></article></template>
+<template id="ticket">
+  <article class="ticket">
+    <div class="cover">
+      <img alt="" loading="lazy">
+      <span class="fallback" hidden aria-hidden="true">✦</span>
+      <span class="badge"></span>
+      <button type="button" class="save">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-6-4-6 4z"/></svg>
+        <span></span>
+      </button>
+    </div>
+    <div class="body">
+      <small class="brand"></small><h3></h3><p class="prize"></p><p class="date"></p>
+      <details class="participation">
+        <summary><span>Како се учествува?</span><i aria-hidden="true"></i></summary>
+        <div class="instructions"><p class="entry"></p><p class="checked"></p></div>
+      </details>
+      <div class="sources"><a target="_blank" rel="noopener noreferrer"></a></div>
+    </div>
+  </article>
+</template>
 <script type="module" src="app.js"></script></body></html>

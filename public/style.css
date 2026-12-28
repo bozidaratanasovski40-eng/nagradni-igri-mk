@@ -12,6 +12,40 @@ nav{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}nav button,.save{border:
 .glass{position:relative;display:inline-block;width:14px;height:14px;flex:none;border:2px solid currentColor;border-radius:50%;margin-right:4px}.glass:after{content:"";position:absolute;width:7px;height:2px;background:currentColor;bottom:-3px;right:-5px;transform:rotate(45deg)}@media(max-width:640px){.search-row{grid-template-columns:1fr}.search{width:100%}}
 nav{gap:8px;row-gap:10px}nav button{font-size:14px}
 .badge.active{background:#d3f3df;color:#15512c}.badge.soon{background:#ffe4a9;color:#684100}.badge.today{background:#ffd1be;color:#812d11}.badge.ended{background:#e1e4eb;color:#384359}.badge.winner{background:#e7d8ff;color:#5d3188}.badge.unknown{background:#d8eafa;color:#205382}.badge.upcoming{background:#c8f2ee;color:#15585d}.badge.dated{background:#f5dce8;color:#74334f}
-.actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px;border-top:1px solid var(--line);padding-top:14px;position:relative}.actions details{display:contents}.actions summary,.save{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.15;font:650 14px/1.15 system-ui,sans-serif;padding:10px 12px;border-radius:11px}.actions summary{grid-column:1;grid-row:1;background:#204c40;color:white;list-style:none;cursor:pointer}.actions summary::-webkit-details-marker{display:none}.actions summary i{width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-top:-3px}.actions details[open] summary i{transform:rotate(225deg);margin-top:4px}.actions details>*:not(summary){grid-column:1/-1}.actions details:not([open])>*:not(summary){display:none}.actions .save{grid-row:1;grid-column:2;margin:0;border:1px solid #b9c9bb;background:#f4f8f2;color:#21483b}.actions .save[aria-pressed=true]{background:#d9edcd;border-color:#8fae80}.save i{display:block;width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%,0 0,16% 12%,16% 80%,50% 59%,84% 80%,84% 12%,16% 12%)}.save[aria-pressed=true] i{clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}.entry,.checked{margin:0}.actions details[open] .entry{padding:12px;border-radius:9px;background:#f4f6ef}.ticket.source-card .cover{height:auto;min-height:48px;background:#f2f4ee}.source-card .fallback{display:none!important}.source-card .badge{position:static;margin:12px;justify-self:start}.source-card h3{overflow-wrap:anywhere}
-
+/* All catalogue cards share the same cover, including source listings. */
+.ticket .cover { background: #e7ebe2; }
+.fallback { font-size: 82px; line-height: 1; color: #a8bc97; }
+.ticket h3, .instructions, .sources { overflow-wrap: anywhere; }
+.ticket .save {
+  position: absolute; top: 10px; right: 10px; margin: 0; padding: 0;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  background: #fff; border: 1px solid #d3ddd1; border-radius: 50%;
+  color: var(--green); box-shadow: 0 2px 6px #172f2b18;
+}
+.save svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.save span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ticket .save[aria-pressed=true] { color: white; background: var(--green); border-color: white; }
+.save[aria-pressed=true] svg { fill: currentColor; }
+.ticket .participation { padding: 0; }
+.participation summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 52px; list-style: none; color: var(--green);
+}
+.participation summary::-webkit-details-marker { display: none; }
+.participation i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eef3e9; }
+.participation i::before { content: '+'; font: 20px/1 system-ui; }
+.participation[open] i::before { content: '−'; }
+.instructions { background: #f4f6ef; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.entry { margin: 0; font-size: 1rem; line-height: 1.55; }
+.checked { margin: 10px 0 0; font-size: .8125rem; }
+.checked:empty, .prize:empty, .date:empty { display: none; }
+.sources { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.sources a:first-child { flex-basis: 100%; justify-content: center; padding: 9px 14px; border-radius: 12px; background: var(--green); color: white; text-decoration: none; }
+.sources .secondary { margin: 0; font-size: .875rem; }
+@media (hover: hover) {
+  .sources a:first-child:hover { background: #295849; }
+  .participation summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .ticket .save:hover { box-shadow: 0 2px 8px #172f2b42; }
+}
 .badge.urgent{background:#ffdab5;color:#733409}.badge.today{background:#ffc9cf;color:#801b32}
