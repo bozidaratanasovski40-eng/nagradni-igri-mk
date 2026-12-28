@@ -5,7 +5,6 @@ import subprocess
 from periods import Article, period, WINNER
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
@@ -98,9 +97,14 @@ def xml_links(xml):
 def tasks():
     jobs=[("website",url,"") for url in SITES]
     queries=['"наградна игра" Македонија','"lojë shpërblyese" Maqedoni']
-    names=[b["name"] for b in BRANDS[date.today().toordinal()%4::4]]
-    for i in range(0,len(names),2):
-        queries.append('('+' OR '.join('"'+n+'"' for n in names[i:i+2])+') ("наградна игра" OR giveaway) Македонија')
+    for brand in BRANDS:
+        names = " OR ".join(f'"{name}"' for name in [brand["name"], *brand["aliases"]])
+        terms = f'({names}) ("наградна игра" OR "nagradna igra" OR giveaway) Македонија'
+        queries.append(terms)
+        for host in ("facebook.com", "instagram.com"):
+            social_query = f"site:{host} {terms}"
+            params = urlencode({"format": "rss", "q": social_query})
+            jobs.append(("Bing RSS", "https://www.bing.com/search?" + params, social_query))
     for host in ("instagram.com","facebook.com"):
         q=f'site:{host} ("наградна игра" OR giveaway) Македонија'
         queries.append(q)
@@ -108,7 +112,8 @@ def tasks():
     for q in queries:
         params={"q":q+" when:90d","hl":"mk","gl":"MK","ceid":"MK:mk"}
         jobs.append(("Google News","https://news.google.com/rss/search?"+urlencode(params),q))
-        if os.getenv("SERPER_API_KEY"): jobs.append(("Google","Google: "+q,q))
+        if os.getenv("SERPER_API_KEY"):
+            jobs.append(("Google","Google: "+q,q))
     return jobs
 
 
@@ -128,7 +133,7 @@ def inspect(job):
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not PROMO.search(title+" "+path): return
         if kind=="Bing RSS" and not social(url): return
-        if query and not LOCAL.search(title+" "+url) and not any(b["name"].lower() in title.lower() for b in BRANDS): return
+        if query and not LOCAL.search(title+" "+url) and not any(name.casefold() in title.casefold() for b in BRANDS for name in [b["name"], *b["aliases"]]): return
         result["candidates"][url]={"title":title,"channel":social(url) or channel,
             "kind":"result" if WINNERS.search(title+" "+path) else "announcement"}
     try:

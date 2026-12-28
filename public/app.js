@@ -42,18 +42,7 @@ async function initBrands() {
   const response = await fetch('brands.json');
   if (!response.ok) return;
   brands = await response.json();
-  const select = $('#brand-select');
-  for (const brand of brands) select.add(new Option(brand.name,brand.name));
-  function links() {
-    const brand = brands[select.selectedIndex];
-    const area = $('#search-links'); area.replaceChildren();
-    for (const [name,scope] of [['Google',''],['Facebook','site:facebook.com '],['Instagram','site:instagram.com '],['Веб-страница',null]]) {
-      const a=document.createElement('a');
-      a.href=scope===null?brand.website:'https://www.google.com/search?q='+encodeURIComponent(scope+'("'+brand.name+'" OR "'+brand.aliases[0]+'") ("наградна игра" OR giveaway) Македонија');
-      a.textContent=name; a.target='_blank'; a.rel='noopener noreferrer'; area.append(a);
-    }
-  }
-  select.onchange=links; links(); render();
+  render();
 }
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
@@ -203,10 +192,6 @@ function render() {
     const link = card.querySelector('a');
     link.href = game.url;
     link.textContent = game.linkLabel;
-    if (game.alsoListedAt && /^https:\/\/nagradnaigra\.net\/promocija\//.test(game.alsoListedAt)) {
-      const secondary=document.createElement('a');secondary.href=game.alsoListedAt;secondary.textContent='Поврзана објава';
-      secondary.target='_blank';secondary.rel='noopener noreferrer';secondary.className='secondary';link.after(secondary);
-    }
     if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
       const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
     }
@@ -225,7 +210,7 @@ try {
     } catch {}
   }
   document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tab === tab)));
-  void initBrands().catch(()=>{ $('#sources').hidden=true; });
+  void initBrands().catch(()=>{ /* Search still works without aliases. */ });
   $('#search').oninput = render;
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
     tab = button.dataset.tab;
