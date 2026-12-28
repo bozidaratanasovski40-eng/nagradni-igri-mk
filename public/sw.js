@@ -1,5 +1,5 @@
-const cacheName = 'dobivka-' + self.registration.scope + '-v2';
-const files = ['./','index.html','app.js','style.css','campaigns.json','discoveries.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+const cacheName = 'dobivka-' + self.registration.scope + '-v3';
+const files = ['./','index.html','app.js','brands.json','banners/dinev-4u-2026.webp','banners/dobra-voda-island-2026.webp','banners/maggi-germanija-2026.webp','banners/master-dobivka-2026.webp','banners/milka-xmas-2026.webp','banners/tikves-2026.webp','style.css','campaigns.json','discoveries.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files))));
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !files.some(path => new URL(path,self.registration.scope).href === event.request.url)) return;

@@ -2,51 +2,409 @@
   {
     "url": "https://dobravoda.com.mk/island/",
     "title": "УЧЕСТВУВАЈ ВО НАГРАДНАТА ИГРА",
-    "source": "dobravoda.com.mk"
+    "source": "dobravoda.com.mk",
+    "foundVia": [
+      "https://dobravoda.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://mcash.mk/novosti/dekemvri-e-mesets-na-podarotsi-vo-m-kesh-osvoj-edna-od-trite-nagradi-od-po-3-000-denari",
+    "title": "dekemvri e mesets na podarotsi vo m kesh osvoj edna od trite nagradi od po 3 000 denari",
+    "source": "mcash.mk",
+    "foundVia": [
+      "https://mcash.mk/novosti"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/vkusi-ja-srekjata-b08c8001",
     "title": "Активна Северна Македонија Наградна игра Dinev 4U Вкуси ја среќата до 1 март 2027 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/dobra-avantura-island-za-dvajca-6e9e3cb9",
     "title": "Активна Северна Македонија Наградна игра Dobra Voda Добра авантура: Исланд за двајца! до 7 февруари 2027 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246",
     "title": "Активна Северна Македонија Наградна игра Maggi СО СРЦЕ ДО ПОБЕДА! ЗАЕДНО ВО ГЕРМАНИЈА! до 7 јануари 2027 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19",
     "title": "Активна Северна Македонија Наградна игра Милка Официјални правила на наградната игра до 15 јануари 2027 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/tikves-nagradna-igra-2026-12-15-2027-03-15-e67bdb60",
     "title": "Активна Северна Македонија Наградна игра Тиквеш Тиквеш – Наградна игра (2026-12-15 – 2027-03-15) до 15 март 2027 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/nagradna-igra-na-arsenal-2dd1de97",
     "title": "Завршена Северна Македонија Наградна игра Arsenal Наградна игра на Arsenal до 25 декември 2026 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba",
     "title": "Завршена Северна Македонија Наградна игра Ramstore 21 година Рамстор – растеме со вас! до 20 декември 2026 г.",
-    "source": "nagradnaigra.net"
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://nagradnaigra.net/promocija/master-dobivka-od-stopanska-banka-c1754adc",
-    "title": "Наскоро завршува Северна Македонија Наградна игра Mastercard „MASTER ДОБИВКА“ од Стопанска банка Уште 3 дена",
-    "source": "nagradnaigra.net"
+    "title": "Наскоро завршува Северна Македонија Наградна игра Mastercard „MASTER ДОБИВКА“ од Стопанска банка Уште 4 дена",
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "directory",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
+    "title": "🎄 Learn Macedonian Christmas Giveaway 🎁 We’re giving away 3 lifetime Premium memberships: every level, phrase and conversation in the app, forever. How to enter: 1️⃣ Download Learn Macedonian (link in bio) 2️⃣ Follow @learnmacedonianapp 3️⃣ - Instagram",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Ainstagram.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/birra-moretti-nagradna-igra-i-dobitnici/",
+    "title": "birra moretti nagradna igra i dobitnici",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/fanta-wanta-gejming/",
+    "title": "fanta wanta gejming",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/monster-nagradna-igra-i-dobitnici/",
+    "title": "monster nagradna igra i dobitnici",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "unavailable",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/osvezhi-se-i-osvo%d1%98-vredni-nagradi/",
+    "title": "osvezhi se i osvoј vredni nagradi",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/",
+    "title": "osvoј unikaten monster energy yamaha mt 03 motor nagradna igra i dobitnici",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/osvo%d1%98-unikaten-yamaha-motor-nagradna-igra-i-dobitnici/",
+    "title": "osvoј unikaten yamaha motor nagradna igra i dobitnici",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-nagradnata-igra-za-site-navivachi/",
+    "title": "pravila za nagradnata igra za site navivachi",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "unavailable",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-organiziranje-na-nagradna-igra-dozhive%d1%98-%d1%98a-itali%d1%98a-so-birra-moretti-i-dobi%d1%98-vespa/",
+    "title": "pravila za organiziranje na nagradna igra dozhiveј јa italiјa so birra moretti i dobiј vespa",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-organiziranje-na-nagradna-igra-osvo%d1%98-unikaten-yamaha-motor/",
+    "title": "pravila za organiziranje na nagradna igra osvoј unikaten yamaha motor",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-organiziranje-na-nagradna-igra-osvo%d1%98-unikaten-yamaha-motor-2/",
+    "title": "pravila za organiziranje na nagradna igra osvoј unikaten yamaha motor 2",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://pivaraskopje.com.mk/24-7-portfolio/nagradni-igri/",
+    "title": "македонски ( Macedonian )",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf",
+    "title": "Добитници на Наградна игра “21 Година Рамстор – растеме со Вас!” на Рамстор Маркетите и Рамстор Мол 26.10.2026 – 20.12.2026 година",
+    "source": "ramstore.com.mk",
+    "foundVia": [
+      "https://ramstore.com.mk/"
+    ],
+    "channel": "RSS",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitnici.png",
+    "title": "Добитници од наградната игра ,,Награди се и заслади се со Краш”(30.10.2026-25.11.2026)",
+    "source": "ramstore.com.mk",
+    "foundVia": [
+      "https://ramstore.com.mk/"
+    ],
+    "channel": "RSS",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://ramstore.com.mk/wp-content/uploads/2026/11/so-nivea-i-ramstor-do-podaroczi-za-naјloјalnite-potroshuvachi-od-01.pdf",
+    "title": "Добитници од наградната игра на Нивеа (01.10.2026-18.11.2026)",
+    "source": "ramstore.com.mk",
+    "foundVia": [
+      "https://ramstore.com.mk/"
+    ],
+    "channel": "RSS",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://ramstore.com.mk/category/nagradni-igri/",
+    "title": "Наградни игри",
+    "source": "ramstore.com.mk",
+    "foundVia": [
+      "https://ramstore.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://stb.com.mk/karticki/promocii/nagradna-igra-so-mastercard/",
+    "title": "nagradna igra so mastercard",
+    "source": "stb.com.mk",
+    "foundVia": [
+      "https://stb.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://stb.com.mk/novosti/soopstenie-za-dobitnici-od-sestoto-izvlekuvanje-na-nagradnata-igra-so-mastercard-1/",
+    "title": "soopstenie za dobitnici od sestoto izvlekuvanje na nagradnata igra so mastercard 1",
+    "source": "stb.com.mk",
+    "foundVia": [
+      "https://stb.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://tikves.com.mk/%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
+    "title": "Наградна игра",
+    "source": "tikves.com.mk",
+    "foundVia": [
+      "https://tikves.com.mk/"
+    ],
+    "channel": "RSS",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://tikves.com.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0-2026/",
+    "title": "Правила за наградна игра",
+    "source": "tikves.com.mk",
+    "foundVia": [
+      "https://tikves.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://vero.com.mk/%d0%bd%d0%be%d0%b2%d0%be%d0%b3%d0%be%d0%b4%d0%b8%d1%88%d0%bd%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0-11-11-26-12-2026/",
+    "title": "Новогодишна наградна игра! 11.11-26.12.2026",
+    "source": "vero.com.mk",
+    "foundVia": [
+      "https://vero.com.mk/"
+    ],
+    "channel": "RSS",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   },
   {
     "url": "https://vitaminka.company/vitaminka-a-dodeli-glavnata-nagrada-od-golemata-nagradna-igra-krcka-si-nagradi-so-stobi-flips-i-choko-stobi/",
     "title": "vitaminka a dodeli glavnata nagrada od golemata nagradna igra krcka si nagradi so stobi flips i choko stobi",
-    "source": "vitaminka.company"
+    "source": "vitaminka.company",
+    "foundVia": [
+      "https://vitaminka.com.mk/novosti/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "result",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://www.riocaffe.com.mk/nagradna-igra",
+    "title": "Наградни Игри",
+    "source": "www.riocaffe.com.mk",
+    "foundVia": [
+      "https://www.riocaffe.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
+  },
+  {
+    "url": "https://zitoluks.com.mk/nagradni-igri/",
+    "title": "Наградни игри",
+    "source": "zitoluks.com.mk",
+    "foundVia": [
+      "https://zitoluks.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2026-12-27"
   }
 ]

@@ -1,4 +1,14 @@
-<!doctype html><html lang="mk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193e34"><title>Добивка · Наградни игри</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
-<header><span class="mark" aria-hidden="true">✦</span><strong>Добивка</strong><small>Северна Македонија</small></header>
-<main><h1>Наградни игри</h1><label for="search">Пребарај по игра, бренд или награда</label><input type="search" id="search" placeholder="На пр. Mastercard"><nav aria-label="Приказ"><button data-tab="active" aria-pressed="true">Активни</button><button data-tab="discoveries">Сите објави</button><button data-tab="saved">Зачувани</button><button data-tab="archive">Архива</button></nav><p id="status" role="status">Се вчитува…</p><section id="cards"></section></main>
-<template id="ticket"><article><div class="side" aria-hidden="true">✦</div><div class="body"><small class="brand"></small><h2></h2><p class="prize"></p><p class="date"></p><details><summary>Како се учествува?</summary><p class="entry"></p><a target="_blank" rel="noopener noreferrer"></a><p class="checked"></p></details><button class="save"></button></div></article></template><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="mk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2"><title>Добивка · Наградни игри</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="logo" href="./"><span aria-hidden="true">✦</span> Добивка</a><span class="region">Северна Македонија</span></header>
+<main><section id="feature" hidden><div class="feature-copy"><small id="feature-brand"></small><h1 id="feature-title"></h1><p id="feature-prize"></p><button id="feature-open">Види како да учествуваш</button></div><div class="feature-art"><img id="feature-img" alt=""></div></section>
+<section class="directory"><div class="search-row"><h2>Наградни игри</h2><label class="search"><span class="glass" aria-hidden="true"></span><input type="search" id="search" aria-label="Пребарај по бренд, награда или услов" placeholder="Пребарај бренд или награда…"></label></div>
+<nav aria-label="Приказ"><button data-tab="active" aria-pressed="true">Активни</button><button data-tab="discoveries">Сите објави</button><button data-tab="saved">Зачувани</button><button data-tab="archive">Архива</button></nav>
+<p id="status" role="status">Се вчитува…</p><section id="cards" aria-label="Резултати"></section></section>
+<details id="sources"><summary>Пребарај ги следените брендови</summary><p>Избери бренд и отвори пребарување за наградни игри во Македонија.</p><select id="brand-select" aria-label="Бренд"></select><div id="search-links"></div></details>
+</main>
+<template id="ticket"><article class="ticket"><div class="cover"><img alt="" loading="lazy"><span class="fallback" hidden aria-hidden="true">✦</span><span class="badge"></span></div><div class="body"><small class="brand"></small><h3></h3><p class="prize"></p><p class="date"></p><details><summary>Како се учествува?</summary><p class="entry"></p><a target="_blank" rel="noopener noreferrer"></a><p class="checked"></p></details><button class="save"></button></div></article></template>
+<script type="module" src="app.js"></script></body></html>

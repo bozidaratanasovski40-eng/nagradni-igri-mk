@@ -7,7 +7,7 @@ From the repository root, run `python3 -m http.server 8080 --directory public` a
 ## Editorial workflow
 The daily GitHub Actions workflow runs at 05:17 UTC after it is on the default branch and Actions is enabled. Run it manually from Actions or run `python3 scripts/discover.py` locally. Download review-candidates from the workflow run. Each source has candidate links or a fetch error. Coverage is limited to the configured watchlist. Changes to terms and generic link titles can require manual inspection.
 
-Confirm dates, territory, entry conditions and prizes on the official organizer page. Add or amend an entry in public/campaigns.json, keeping a stable ID, source URL and verification date. Deploy the revised public directory. Publications are human-reviewed; discovery does not publish search hits. End dates are inclusive in Europe/Skopje. This first version supports day-level deadlines. Restrict the feed to promotions whose entry period can be accurately represented by a calendar date.
+Confirm dates, territory, entry conditions and prizes on the official organizer page. Add or amend an entry in public/campaigns.json, keeping a stable ID, source URL and verification date. Deploy the revised public directory. Reviewed games have confirmed entry dates. Unverified search hits appear separately in Сите објави. End dates are inclusive in Europe/Skopje. This first version supports day-level deadlines. Restrict the feed to promotions whose entry period can be accurately represented by a calendar date.
 
 Saved games use device-local storage. Sample records come from the first-party pages linked in each entry. Store distribution, push reminders and an editor dashboard are future work.
 
@@ -20,3 +20,8 @@ Install Node 22+ and run `npm ci`. Both targets bundle the Macedonian interface,
 - GitHub Actions → Mobile builds produces a debug APK for Android and an unsigned simulator app for macOS. Download the Android artifact and extract the APK to install on a test phone. The simulator artifact runs in an iOS Simulator and requires a separately signed build for a physical iPhone. Store releases require your signing credentials.
 
 Daily discovery also checks Google News RSS in Macedonian, Latin-script Macedonian and Albanian, and a North Macedonia prize-game directory. The RSS queries cover the previous 90 days. News and directory links are leads. Check each organizer's rules before adding the campaign to public/campaigns.json. The workflow records individual source failures and retains successful results from the same run.
+
+## Brand discovery
+Edit public/brands.json to maintain publisher URLs and Macedonian and Latin names. The daily workflow reads publisher sites and their same-host RSS/Atom feeds, Google News and public social-index searches. Brand queries rotate over four days. Add the optional GitHub Actions secret SERPER_API_KEY for full Google web search and site-restricted Facebook/Instagram queries (eight provider queries per daily run). Without it, the other sources continue. Private profiles and stories are outside coverage.
+
+Candidate records retain the source links, latest sighting, and page-check result. The review-candidates artifact includes date-checks.json: the stored deadline is compared with text from the official page, with an excerpt when available. PDFs, missing dates and unavailable pages need editorial review. Different dates in a post can describe a draw or announcement; a text match alone does not establish eligibility.

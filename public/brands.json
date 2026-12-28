@@ -1,0 +1,237 @@
+[
+  {
+    "name": "Витаминка",
+    "aliases": [
+      "Vitaminka"
+    ],
+    "website": "https://vitaminka.com.mk/novosti/"
+  },
+  {
+    "name": "Краш",
+    "aliases": [
+      "Kraš",
+      "Kras",
+      "Krash"
+    ],
+    "website": "https://www.kras.hr/mk"
+  },
+  {
+    "name": "Кока-Кола",
+    "aliases": [
+      "Coca-Cola",
+      "Coca Cola"
+    ],
+    "website": "https://www.coca-cola.com/mk/mk"
+  },
+  {
+    "name": "Тиквеш",
+    "aliases": [
+      "Tikveš",
+      "Tikves"
+    ],
+    "website": "https://tikves.com.mk/"
+  },
+  {
+    "name": "Рамстор",
+    "aliases": [
+      "Ramstore",
+      "Ramstor"
+    ],
+    "website": "https://ramstore.com.mk/"
+  },
+  {
+    "name": "Веро",
+    "aliases": [
+      "Vero"
+    ],
+    "website": "https://vero.com.mk/"
+  },
+  {
+    "name": "Скопје Сити Мол",
+    "aliases": [
+      "Skopje City Mall"
+    ],
+    "website": "https://skopjecitymall.mk/"
+  },
+  {
+    "name": "Ист Гејт",
+    "aliases": [
+      "East Gate Mall"
+    ],
+    "website": "https://eastgatemall.mk/"
+  },
+  {
+    "name": "Стоби Флипс",
+    "aliases": [
+      "Stobi Flips"
+    ],
+    "website": "https://vitaminka.com.mk/novosti/"
+  },
+  {
+    "name": "Добра Вода",
+    "aliases": [
+      "Dobra Voda"
+    ],
+    "website": "https://dobravoda.com.mk/"
+  },
+  {
+    "name": "Јана",
+    "aliases": [
+      "Jana"
+    ],
+    "website": "https://www.jana-water.com/"
+  },
+  {
+    "name": "Пивара Скопје",
+    "aliases": [
+      "Pivara Skopje"
+    ],
+    "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+  },
+  {
+    "name": "Аргета",
+    "aliases": [
+      "Argeta"
+    ],
+    "website": "https://www.argeta.com/mk"
+  },
+  {
+    "name": "Комерцијална банка",
+    "aliases": [
+      "Komercijalna banka"
+    ],
+    "website": "https://www.kb.mk/"
+  },
+  {
+    "name": "Кроација Осигурување",
+    "aliases": [
+      "Croatia osiguruvanje",
+      "Croatia Osiguranje"
+    ],
+    "website": "https://crosig.mk/"
+  },
+  {
+    "name": "НЛБ",
+    "aliases": [
+      "NLB"
+    ],
+    "website": "https://www.nlb.mk/"
+  },
+  {
+    "name": "Нестле",
+    "aliases": [
+      "Nestlé",
+      "Nestle"
+    ],
+    "website": "https://www.nestle.mk/nagradni-igri"
+  },
+  {
+    "name": "Ладна",
+    "aliases": [
+      "Ladna"
+    ],
+    "website": "https://magstore.mk/"
+  },
+  {
+    "name": "М Кеш",
+    "aliases": [
+      "M Cash",
+      "MCash"
+    ],
+    "website": "https://mcash.mk/novosti"
+  },
+  {
+    "name": "Телеком",
+    "aliases": [
+      "Telekom"
+    ],
+    "website": "https://www.telekom.mk/"
+  },
+  {
+    "name": "Нептун",
+    "aliases": [
+      "Neptun"
+    ],
+    "website": "https://www.neptun.mk/"
+  },
+  {
+    "name": "Жито Лукс",
+    "aliases": [
+      "Žito Luks",
+      "Zito Luks"
+    ],
+    "website": "https://zitoluks.com.mk/"
+  },
+  {
+    "name": "Пепси",
+    "aliases": [
+      "Pepsi"
+    ],
+    "website": "https://prilepskapivarnica.com.mk/pepsi/"
+  },
+  {
+    "name": "Стопанска банка",
+    "aliases": [
+      "Stopanska banka"
+    ],
+    "website": "https://stb.com.mk/"
+  },
+  {
+    "name": "Синалко",
+    "aliases": [
+      "Sinalko"
+    ],
+    "website": "https://prilepskapivarnica.com.mk/"
+  },
+  {
+    "name": "Рио Кафе",
+    "aliases": [
+      "Rio Caffe",
+      "Rio Cafe"
+    ],
+    "website": "https://www.riocaffe.com.mk/"
+  },
+  {
+    "name": "Државна лотарија",
+    "aliases": [
+      "Loto.mk"
+    ],
+    "website": "https://www.loto.mk/"
+  },
+  {
+    "name": "Браво Кафе",
+    "aliases": [
+      "Bravo Caffe",
+      "Bravo Cafe"
+    ],
+    "website": "https://www.riocaffe.com.mk/"
+  },
+  {
+    "name": "Поли",
+    "aliases": [
+      "Poli"
+    ],
+    "website": "https://www.perutnina.com/mk/mk/proizvodi-od-meso/poli-proizvodi"
+  },
+  {
+    "name": "Дајнерс Клуб",
+    "aliases": [
+      "Diners Club"
+    ],
+    "website": "https://diners.mk/"
+  },
+  {
+    "name": "Техномаркет",
+    "aliases": [
+      "Tehnomarket"
+    ],
+    "website": "https://tehnomarket.com.mk/"
+  },
+  {
+    "name": "Милка",
+    "aliases": [
+      "Milka"
+    ],
+    "website": "https://www.kolidfoods.com/"
+  }
+]

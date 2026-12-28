@@ -1,125 +1,189 @@
-"""Collect candidate links from a small editorial watchlist for manual review."""
+"""Discover Macedonian promotion announcements and keep evidence for review."""
 import json
+import os
 import re
-import socket
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, unquote, urldefrag, urljoin, urlsplit
+from urllib.error import HTTPError
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree as ET
 
+BRANDS = json.loads(Path("public/brands.json").read_text())
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
-SOURCES = [
-    "https://www.nestle.mk/nagradni-igri", "https://vitaminka.com.mk/novosti/",
-    "https://dobravoda.com.mk/", "https://dinevsnacks.com/",
-    "https://www.kolidfoods.com/", DIRECTORY,
-]
-NEWS_QUERIES = [
-    '"наградна игра" Македонија when:90d',
-    '"наградува" Македонија when:90d',
-    '"nagradna igra" Makedonija when:90d',
-    '"lojë shpërblyese" Maqedoni when:90d',
-]
-AGENT = "DobivkaMonitor/0.1"
-KEYWORDS = re.compile(r"наград|nagrad|giveaway|shpërbl", re.I)
+SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/"})
+TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
+PROMO = re.compile(r"наградн|наградува|nagradn|giveaway|shpërblyese|prize.game|освој|osvoj", re.I)
+WINNERS = re.compile(r"добитни|dobitni|winners|извлечени|ја додели|dodeli", re.I)
+LOCAL = re.compile(r"македони|скопје|makedoni|macedoni|maqedoni|skopje|\.mk\b",re.I)
+AGENT = "DobivkaMonitor/1.0"
+ERRORS = (OSError, ValueError, ET.ParseError)
 
 
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = {}
-        self.href = None
-        self.words = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            self.href = dict(attrs).get("href")
-            self.words = []
-
-    def handle_data(self, data):
-        if self.href:
-            self.words.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self.href:
-            self.links[self.href] = " ".join(" ".join(self.words).split())
-            self.href = None
+def canonical(url):
+    p = urlsplit(url)
+    if p.scheme != "https" or not p.hostname or p.username or p.password:
+        return ""
+    query = [(k,v) for k,v in parse_qsl(p.query,keep_blank_values=True)
+             if not k.startswith("utm_") and k not in {"fbclid","gclid"}]
+    return urlunsplit(("https",p.netloc.lower(),p.path or "/",urlencode(query),""))
 
 
 def read(url):
-    request = Request(url, headers={"User-Agent": AGENT})
-    with urlopen(request, timeout=20) as response:
-        data = response.read(4_000_001)
-        if len(data) > 4_000_000:
-            raise ValueError("Source exceeded size limit")
-        return data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+    with urlopen(Request(quote(url,safe=":/%&=?+"),headers={"User-Agent":AGENT}),timeout=8) as response:
+        data = response.read(3_000_001)
+        if len(data)>3_000_000: raise ValueError("response too large")
+        return data.decode(response.headers.get_content_charset() or "utf-8",errors="replace")
 
 
-def discover(source):
-    robots = RobotFileParser()
+@lru_cache(maxsize=128)
+def policy(origin):
+    robot = RobotFileParser()
+    try: robot.parse(read(origin+"/robots.txt").splitlines())
+    except HTTPError as exc:
+        if exc.code != 404: raise
+        robot.parse([])
+    return robot
+
+
+def allowed(url):
+    p=urlsplit(url)
+    if not policy(p.scheme+"://"+p.netloc).can_fetch(AGENT,url):
+        raise ValueError("disallowed by robots.txt")
+    return read(url)
+
+
+class Page(HTMLParser):
+    def __init__(self,url):
+        super().__init__()
+        self.url,self.href,self.label=url,"",[]
+        self.links,self.feeds,self.words={},[],[]
+        self.hidden=0
+
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag in ("style","script"): self.hidden+=1
+        if tag=="a":
+            self.href=canonical(urljoin(self.url,a.get("href") or ""))
+            self.label=[]
+        if tag=="link" and a.get("type") in {"application/rss+xml","application/atom+xml"}:
+            self.feeds.append(urljoin(self.url,a.get("href") or ""))
+
+    def handle_data(self,data):
+        if self.hidden: return
+        self.words.append(data)
+        if self.href: self.label.append(data)
+
+    def handle_endtag(self,tag):
+        if tag in ("style","script"): self.hidden=max(0,self.hidden-1)
+        if tag=="a" and self.href:
+            self.links[self.href]=" ".join(" ".join(self.label).split())
+            self.href=""
+
+
+def xml_links(xml):
+    root=ET.fromstring(xml)
+    for item in root.findall(".//item")+root.findall("{*}entry"):
+        link=item.find("{*}link")
+        if link is not None:
+            yield link.get("href") or link.text or "",item.findtext("{*}title","")
+
+
+def tasks():
+    jobs=[("website",url,"") for url in SITES]
+    queries=['"наградна игра" Македонија','"lojë shpërblyese" Maqedoni']
+    names=[b["name"] for b in BRANDS[date.today().toordinal()%4::4]]
+    for i in range(0,len(names),2):
+        queries.append('('+' OR '.join('"'+n+'"' for n in names[i:i+2])+') ("наградна игра" OR giveaway) Македонија')
+    for host in ("instagram.com","facebook.com"):
+        q=f'site:{host} ("наградна игра" OR giveaway) Македонија'
+        queries.append(q)
+        jobs.append(("Bing RSS","https://www.bing.com/search?"+urlencode({"format":"rss","q":q}),q))
+    for q in queries:
+        params={"q":q+" when:90d","hl":"mk","gl":"MK","ceid":"MK:mk"}
+        jobs.append(("Google News","https://news.google.com/rss/search?"+urlencode(params),q))
+        if os.getenv("SERPER_API_KEY"): jobs.append(("Google","Google: "+q,q))
+    return jobs
+
+
+def social(url):
+    host=urlsplit(url).hostname or ""
+    return next((h for h in ("facebook.com","instagram.com") if host==h or host.endswith("."+h)),"")
+
+
+def inspect(job):
+    kind,source,query=job
+    result={"candidates":{},"warnings":[]}
+    def add(raw,title,channel):
+        url=canonical(raw)
+        if not url or url==source: return
+        path=unquote(urlsplit(url).path)
+        if source==DIRECTORY:
+            if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
+        elif not PROMO.search(title+" "+path): return
+        if kind=="Bing RSS" and not social(url): return
+        if query and not LOCAL.search(title+" "+url) and not any(b["name"].lower() in title.lower() for b in BRANDS): return
+        result["candidates"][url]={"title":title,"channel":social(url) or channel,
+            "kind":"result" if WINNERS.search(title+" "+path) else "announcement"}
     try:
-        robots.parse(read(urljoin(source, "/robots.txt")).splitlines())
-    except HTTPError as error:
-        if error.code != 404:
-            raise
-        robots.parse([])
-    if not robots.can_fetch(AGENT, source):
-        raise ValueError("Disallowed by robots.txt")
-    parser = Links()
-    parser.feed(read(source))
-    candidates = {}
-    for href, label in parser.links.items():
-        url = urldefrag(urljoin(source, href)).url
-        parts = urlsplit(url)
-        if parts.scheme != "https" or url == source:
-            continue
-        if source == DIRECTORY:
-            relevant = parts.hostname == urlsplit(source).hostname and parts.path.startswith("/promocija/")
+        if kind=="website":
+            page=Page(source); page.feed(allowed(source))
+            for url,title in page.links.items(): add(url,title,kind)
+            for rss in dict.fromkeys(page.feeds[:2] if source!=DIRECTORY else []):
+                if urlsplit(rss).hostname!=urlsplit(source).hostname: continue
+                try:
+                    for url,title in xml_links(allowed(rss)): add(url,title,"RSS")
+                except ERRORS as exc: result["warnings"].append(str(exc))
+        elif kind=="Google":
+            request=Request("https://google.serper.dev/search",data=json.dumps({"q":query,"gl":"mk","num":10}).encode(),
+                headers={"X-API-KEY":os.environ["SERPER_API_KEY"],"Content-Type":"application/json"})
+            with urlopen(request,timeout=12) as response:
+                for hit in json.load(response).get("organic",[]):
+                    add(hit.get("link",""), hit.get("title","")+" "+hit.get("snippet",""),kind)
         else:
-            text = unquote(parts.path) + " " + label
-            relevant = bool(KEYWORDS.search(text))
-            if parts.hostname == "vitaminka.company":
-                relevant = bool(re.search(r"наградн|nagradn|giveaway", text, re.I))
-        if relevant:
-            candidates[url] = label
-    return candidates
+            for url,title in xml_links(read(source)): add(url,title,kind)
+    except ERRORS as exc: result["error"]=str(exc)
+    return result
 
 
-def news_url(query):
-    return "https://news.google.com/rss/search?" + urlencode({
-        "q": query, "hl": "mk", "gl": "MK", "ceid": "MK:mk",
-    })
-
-
-def news_candidates(url):
-    channel = ET.fromstring(read(url)).find("channel")
-    if channel is None:
-        raise ValueError("Expected RSS channel")
-    links = {}
-    for item in channel.findall("item"):
-        link = item.findtext("link", "").strip()
-        if link.startswith("https://"):
-            links[link] = item.findtext("title", "").strip()
-    return links
-
-
-def inspect(source):
+def check(url):
+    if urlsplit(url).hostname not in TRUSTED: return "unconfirmed"
     try:
-        get_links = discover if source in SOURCES else news_candidates
-        return {"candidates": get_links(source)}
-    except (OSError, URLError, ValueError, socket.timeout, ET.ParseError) as exc:
-        return {"error": str(exc)}
+        page=Page(url); page.feed(allowed(url))
+        return "page mentions promotion" if PROMO.search(" ".join(page.words)) else "unconfirmed"
+    except ERRORS: return "unavailable"
 
 
-if __name__ == "__main__":
-    sources = SOURCES + [news_url(query) for query in NEWS_QUERIES]
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        report = dict(zip(sources, pool.map(inspect, sources)))
-    # Keep all source references for a reviewer, including cross-posted links.
-    Path("review.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    for source, result in report.items():
-        print(source, result.get("error", f"{len(result.get('candidates', {}))} candidates"))
-    raise SystemExit(int(all("error" in result for result in report.values())))
+def audit(game):
+    url=game["url"]
+    if url.lower().endswith(".pdf"): return {"source":url,"result":"manual PDF check"}
+    try:
+        page=Page(url); page.feed(allowed(url))
+        text=" ".join(" ".join(page.words).split())
+        y,m,d=map(int,game["end"].split("-"))
+        month="јануари февруари март април мај јуни јули август септември октомври ноември декември".split()[m-1]
+        match=re.search(rf"(?<!\d)0?{d}(?:[./-]0?{m}[./-]|\s+{month}\s+){y}(?!\d)",text,re.I)
+        return {"source":url,"result":"deadline mentioned" if match else "review deadline",
+                "excerpt":text[max(0,match.start()-60):match.end()+60] if match else None}
+    except ERRORS as exc: return {"source":url,"result":"source unavailable","error":str(exc)}
+
+
+if __name__=="__main__":
+    jobs=tasks()
+    games=json.loads(Path("public/campaigns.json").read_text())
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        report={job[1]:r for job,r in zip(jobs,pool.map(inspect,jobs))}
+        urls=sorted({url for row in report.values() for url in row["candidates"]})
+        checks=dict(zip(urls,pool.map(check,urls)))
+        audits={g["id"]:r for g,r in zip(games,pool.map(audit,games))}
+    for row in report.values():
+        for url,item in row["candidates"].items(): item["check"]=checks[url]
+    for path,data in [("review.json",report),("date-checks.json",audits)]:
+        Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2))
+    print(f"{len(BRANDS)} brands; {len(urls)} candidate URLs; {sum('error' in r for r in report.values())} source errors.")
+    print("Google web search enabled:",bool(os.getenv("SERPER_API_KEY")))
+    raise SystemExit(int(all("error" in row for row in report.values())))

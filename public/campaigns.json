@@ -9,7 +9,9 @@
     "entry": "Безготовинска трансакција со Mastercard од Стопанска банка. Проверете ги условите за учество и согласноста за контакт во официјалните правила.",
     "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
     "linkLabel": "Официјални правила",
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "banner": "banners/master-dobivka-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/master-dobivka-od-stopanska-banka-c1754adc"
   },
   {
     "id": "max-factor-117",
@@ -33,7 +35,9 @@
     "entry": "Испратете го кодот од означено новогодишно пакетче на 148-900 (5,9 денари). Зачувајте го картончето. Проверете ги условите за возраст и државјанство.",
     "url": "https://www.kolidfoods.com/uploads/pravilaxmas.pdf",
     "linkLabel": "Официјални правила",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "banner": "banners/milka-xmas-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19"
   },
   {
     "id": "dobra-voda-island-2026",
@@ -45,7 +49,9 @@
     "entry": "За жители на Северна Македонија на возраст од 18 години или повеќе. Купете најмалку три производи Dobra Voda на една сметка, регистрирајте ја онлајн и зачувајте го оригиналот.",
     "url": "https://dobravoda.com.mk/island/",
     "linkLabel": "Официјална објава",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "banner": "banners/dobra-voda-island-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/dobra-avantura-island-za-dvajca-6e9e3cb9"
   },
   {
     "id": "dinev-4u-2026",
@@ -57,7 +63,9 @@
     "entry": "Купете најмалку три производи од списокот во правилата. Внесете ги податоците од фискалната сметка на страницата на организаторот и зачувајте ја сметката.",
     "url": "https://dinevsnacks.com/vkusi-ja-srekjata/pravila/",
     "linkLabel": "Официјални правила",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "banner": "banners/dinev-4u-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/vkusi-ja-srekjata-b08c8001"
   },
   {
     "id": "maggi-germanija-2026",
@@ -69,7 +77,9 @@
     "entry": "Потребни се производи MAGGI од најмалку 99 денари. Зачувајте ја сметката и испратете ги нејзините податоци на 149941 според упатството. СМС чини 5,9 денари.",
     "url": "https://www.maggi.mk/statija/srce-do-pobeda-zaedno-vo-germanija/",
     "linkLabel": "Официјална објава",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "banner": "banners/maggi-germanija-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246"
   },
   {
     "id": "tikves-2026",
@@ -81,6 +91,8 @@
     "entry": "За полнолетни жители на Македонија. За избраните вина и пакувања, пријавете ја фискалната сметка преку СМС на 148811 според правилата.",
     "url": "https://tikves.com.mk/наградна-игра/",
     "linkLabel": "Официјална објава",
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "banner": "banners/tikves-2026.webp",
+    "alsoListedAt": "https://nagradnaigra.net/promocija/tikves-nagradna-igra-2026-12-15-2027-03-15-e67bdb60"
   }
 ]
