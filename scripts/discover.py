@@ -140,10 +140,11 @@ def inspect(job):
         url=canonical(raw)
         if not url or url==source: return
         path=unquote(urlsplit(url).path)
+        if re.search(r"/(?:nagradni-igri|prize-games)(?:/page/\d+)?/?$", path, re.I): return
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not PROMO.search(title+" "+path): return
-        if re.search(r"лажн[аио]|измама|fake giveaway|измамничк", title+" "+path, re.I): return
+        if re.search(r"лажн[аио]|la[zž]n[aio]|izmama|измама|fake giveaway|измамничк", title+" "+path, re.I): return
         if kind=="Bing RSS" and not social(url): return
         if query and not LOCAL.search(title+" "+url) and not any(name.casefold() in title.casefold() for b in BRANDS for name in [b["name"], *b["aliases"]]): return
         result["candidates"][url]={"title":title,"channel":social(url) or channel,

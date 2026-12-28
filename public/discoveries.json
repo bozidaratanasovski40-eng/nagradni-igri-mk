@@ -29,19 +29,6 @@
     "lastSeen": "2026-12-28"
   },
   {
-    "pageTitle": "ВАЖНО ИЗВЕСТУВАЊЕ ЗА ЛАЖНА НАГРАДНА ИГРА!",
-    "url": "https://kam.com.mk/pocetna/za-kam/media-centar/site-novosti/ns-newsarticle-vazno-izvestuvane-za-lazna-nagradna-igra.nspx",
-    "title": "ns newsarticle vazno izvestuvane za lazna nagradna igra.nspx",
-    "source": "kam.com.mk",
-    "foundVia": [
-      "https://kam.com.mk/pocetna.nspx"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
     "start": "2026-12-14",
     "end": "2026-12-31",
     "rounds": [
@@ -540,32 +527,6 @@
     "lastSeen": "2026-12-28"
   },
   {
-    "pageTitle": "Пивара Скопје – секогаш чекор поблиску до своите потрошувачи, со креативни наградни игри и незаборавни искуства",
-    "url": "https://pivaraskopje.com.mk/24-7-portfolio/nagradni-igri/",
-    "title": "македонски",
-    "source": "pivaraskopje.com.mk",
-    "foundVia": [
-      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
-    "pageTitle": "Ramstore се грижи за вас! – Ramstore",
-    "url": "https://ramstore.com.mk/category/nagradni-igri/?page_id=413",
-    "title": "call 0800 800 70",
-    "source": "ramstore.com.mk",
-    "foundVia": [
-      "https://ramstore.com.mk/"
-    ],
-    "channel": "website",
-    "check": "unconfirmed",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf",
     "title": "Добитници на Наградна игра “21 Година Рамстор – растеме со Вас!” на Рамстор Маркетите и Рамстор Мол 26.10.2026 – 20.12.2026 година",
     "source": "ramstore.com.mk",
@@ -662,19 +623,6 @@
     "lastSeen": "2026-12-28"
   },
   {
-    "pageTitle": "Наградни игри – Ramstore",
-    "url": "https://ramstore.com.mk/category/nagradni-igri/",
-    "title": "Наградни игри",
-    "source": "ramstore.com.mk",
-    "foundVia": [
-      "https://ramstore.com.mk/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
     "start": "2026-05-15",
     "end": "2026-07-01",
     "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/07/1-krug.pdf",
@@ -727,23 +675,6 @@
     ],
     "channel": "website",
     "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
-    "start": "2026-05-14",
-    "end": "2026-06-14",
-    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/05/pravila-za-nagradna-igra-prolet-so-unilever.pdf",
-    "dateExcerpt": "ае наградната игра, ќе имаат можност да освојат награда. Во период од 14.05.2026 година до 14.06.2026 година, најлојалните 15 (петн",
-    "pageTitle": "Наградни игри – Страница 2 – Ramstore",
-    "url": "https://ramstore.com.mk/category/nagradni-igri/page/2/",
-    "title": "Постари написи",
-    "source": "ramstore.com.mk",
-    "foundVia": [
-      "https://ramstore.com.mk/"
-    ],
-    "channel": "website",
-    "check": "unconfirmed",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -964,19 +895,6 @@
     "lastSeen": "2026-12-28"
   },
   {
-    "pageTitle": "Prize Games - Жито Лукс",
-    "url": "https://zitoluks.com.mk/en/prize-games/",
-    "title": "English",
-    "source": "zitoluks.com.mk",
-    "foundVia": [
-      "https://zitoluks.com.mk/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
     "start": "2026-03-04",
     "end": "2026-04-04",
     "dateSource": "https://zitoluks.com.mk/kupi-1-kg-brasno-osvoj-nagrada-ramstore/",
@@ -1018,32 +936,6 @@
     "pageTitle": "КУПИ 1 КГ БРАШНО И ОСВОЈ НАГРАДА",
     "url": "https://zitoluks.com.mk/kupi-1kg-brasno-osvoj-nagrada-kitgo/",
     "title": "kupi 1kg brasno osvoj nagrada kitgo",
-    "source": "zitoluks.com.mk",
-    "foundVia": [
-      "https://zitoluks.com.mk/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
-    "pageTitle": "Наградни игри - Жито Лукс",
-    "url": "https://zitoluks.com.mk/nagradni-igri/page/2/?et_blog=",
-    "title": "« Older Entries",
-    "source": "zitoluks.com.mk",
-    "foundVia": [
-      "https://zitoluks.com.mk/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2026-12-28"
-  },
-  {
-    "pageTitle": "Наградни игри - Жито Лукс",
-    "url": "https://zitoluks.com.mk/nagradni-igri/",
-    "title": "Наградни игри",
     "source": "zitoluks.com.mk",
     "foundVia": [
       "https://zitoluks.com.mk/"
