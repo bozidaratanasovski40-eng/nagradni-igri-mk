@@ -1,6 +1,8 @@
 """Discover Macedonian promotion announcements and keep evidence for review."""
 import json
 import os
+import subprocess
+from periods import Article, period, WINNER
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -150,12 +152,57 @@ def inspect(job):
     return result
 
 
+def read_detail(url):
+    """Read approved HTML or a text PDF, using the publisher's robots policy."""
+    p=urlsplit(url)
+    if not policy(p.scheme+"://"+p.netloc).can_fetch(AGENT,url): raise ValueError("robots")
+    with urlopen(Request(quote(url,safe=":/%&=?+"),headers={"User-Agent":AGENT}),timeout=9) as r:
+        data=r.read(7_000_001)
+        if len(data)>7_000_000: raise ValueError("oversized source")
+        if data.startswith(b"%PDF-"):
+            result=subprocess.run(["pdftotext","-layout","-","-"],input=data,capture_output=True,timeout=10,check=True)
+            text=result.stdout.decode(errors="replace")
+            return None,[],re.split(r"\n\s*\n",text)
+        text=data.decode(r.headers.get_content_charset() or "utf-8",errors="replace")
+    article=Article()
+    article.feed(text); article.flush()
+    parser=Page(url); parser.feed(text)
+    rules=[link for link,label in parser.links.items() if urlsplit(link).hostname==p.hostname and link!=url and
+           re.search(r"правила|pravila|terms|официјални услови",label+" "+unquote(urlsplit(link).path),re.I)]
+    return article,rules,article.main or article.content
+
+
 def check(url):
-    if urlsplit(url).hostname not in TRUSTED: return "unconfirmed"
+    if urlsplit(url).hostname not in TRUSTED: return {"check":"unconfirmed"}
     try:
-        page=Page(url); page.feed(allowed(url))
-        return "page mentions promotion" if PROMO.search(" ".join(page.words)) else "unconfirmed"
-    except ERRORS: return "unavailable"
+        article,rules,blocks=read_detail(url)
+        heading=(article.heading.strip() or article.title.strip()) if article else ""
+        result={"check":"page mentions promotion" if PROMO.search(" ".join(blocks)) else "unconfirmed"}
+        if heading: result["pageTitle"]=heading[:220]
+        if WINNER.search(heading): result["kind"]="result"
+        # Directory lists and generic category pages can contain several unrelated periods.
+        if urlsplit(url).path.rstrip("/").split("/")[-1].lower() in {"nagradni-igri","prize-games","novosti"}: return result
+        if urlsplit(url).hostname=="nagradnaigra.net":
+            split=next((i for i,b in enumerate(blocks) if re.search(r"Druge aktivne promocije|Други активни промоции",b,re.I)),len(blocks))
+            blocks=blocks[:split]
+            rules=[]
+        for label,value in zip(blocks, blocks[1:]):
+            field={"kako učestvovati":"entry","како се учествува":"entry",
+                   "како да учествувате":"entry","nagrade":"prize","награди":"prize"}.get(label.strip(" ?:").lower())
+            if field and 10<len(value)<1000: result[field]=value
+        dates=period([heading]+blocks)
+        if dates: return {**result,**dates,"dateSource":url}
+        if not (PROMO.search(heading+" "+unquote(urlsplit(url).path)) or "/prize_game/" in url): return result
+        for rule in [u for u in rules if urlsplit(u).path.lower().endswith(".pdf")][:2]:
+            # Follow rules embedded in the article itself, not a site-wide navigation link.
+            if not article: break
+            try:
+                _,_,rule_blocks=read_detail(rule)
+                dates=period(rule_blocks)
+                if dates:return {**result,**dates,"dateSource":rule}
+            except (*ERRORS,subprocess.SubprocessError):continue
+        return result
+    except (*ERRORS,subprocess.SubprocessError):return {"check":"unavailable"}
 
 
 def audit(game):
@@ -181,7 +228,7 @@ if __name__=="__main__":
         checks=dict(zip(urls,pool.map(check,urls)))
         audits={g["id"]:r for g,r in zip(games,pool.map(audit,games))}
     for row in report.values():
-        for url,item in row["candidates"].items(): item["check"]=checks[url]
+        for url,item in row["candidates"].items(): item.update(checks[url])
     for path,data in [("review.json",report),("date-checks.json",audits)]:
         Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2))
     print(f"{len(BRANDS)} brands; {len(urls)} candidate URLs; {sum('error' in r for r in report.values())} source errors.")

@@ -20,7 +20,10 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         title = title.removesuffix(" Детали")
         previous = entries.get(url, {})
         sources = sorted(set(previous.get("foundVia", [])) | {source})
-        entries[url] = {"url": url, "title": title, "source": parts.hostname, "foundVia": sources,
+        details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if meta.get(key)}
+        if meta.get("check")=="unavailable":
+            details.update({k:previous[k] for k in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if k in previous})
+        entries[url] = {**details, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))

@@ -25,3 +25,8 @@ Daily discovery also checks Google News RSS in Macedonian, Latin-script Macedoni
 Edit public/brands.json to maintain publisher URLs and Macedonian and Latin names. The daily workflow reads publisher sites and their same-host RSS/Atom feeds, Google News and public social-index searches. Brand queries rotate over four days. Add the optional GitHub Actions secret SERPER_API_KEY for full Google web search and site-restricted Facebook/Instagram queries (eight provider queries per daily run). Without it, the other sources continue. Private profiles and stories are outside coverage.
 
 Candidate records retain the source links, latest sighting, and page-check result. The review-candidates artifact includes date-checks.json: the stored deadline is compared with text from the official page, with an excerpt when available. PDFs, missing dates and unavailable pages need editorial review. Different dates in a post can describe a draw or announcement; a text match alone does not establish eligibility.
+
+## Entry periods and sections
+The crawler checks article headings and body text, labelled start/end fields, explicit campaign rounds, and same-publisher links to text-based PDF rules. Install Poppler (pdftotext) for local PDF parsing. Each extracted deadline includes its source and a short excerpt. Missing years are inferred only from an explicit range end. Conflicting periods, unreadable pages and image-only documents can remain unresolved.
+
+The app separates active games, finished games, winner posts and unresolved deadlines. Saved items retain their original status. Upcoming periods and entries with only a future closing date have their own filters when populated. Status uses Skopje time and honors stated end times to the minute.

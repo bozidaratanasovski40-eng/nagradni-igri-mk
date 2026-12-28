@@ -17,11 +17,11 @@ function matches(text,query) {
 }
 function state(game,today) {
   if (game.end < today) return ['Истечена','ended'];
-  if (game.start > today) return ['Претстојна',''];
+  if (game.start > today) return ['Претстојна','upcoming'];
   const left = Math.round((Date.parse(game.end)-Date.parse(today))/86400000);
-  if (left === 0) return ['Завршува денес','soon'];
-  if (left <= 7) return ['Уште '+left+(left===1?' ден':' дена'),'soon'];
-  return ['Активна',''];
+  if (left === 0) return ['Завршува денес','today'];
+  if (left <= 7) return ['Уште '+left+(left===1?' ден':' дена'),left<=3?'urgent':'soon'];
+  return ['Активна','active'];
 }
 function drawFeature(today) {
   const game = games.find(g=>g.id==='dinev-4u-2026' && g.start<=today && today<=g.end) ||
@@ -57,42 +57,65 @@ async function initBrands() {
 }
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
-let tab = location.hash === '#discoveries' ? 'discoveries' : 'active';
+const labels = {active:'Активни',archive:'Завршени',winners:'Објави за добитници',unknown:'Непотврден рок',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
+function currentTab() {
+  const hash=location.hash.slice(1);
+  return hash==='discoveries' ? 'unknown' : Object.hasOwn(labels,hash) ? hash : 'active';
+}
+let tab = currentTab();
 let games = [];
 let discoveries = [];
-let discoveriesLoaded = false;
-function showDiscoveries(query) {
-  const today=localDay.format(new Date());
-  const links = discoveries.filter(item => matches(item.title+' '+item.source,query));
-  $('#cards').replaceChildren();
-  $('#status').textContent = discoveriesLoaded ? 'Пронајдени објави · ' + links.length + ' · Проверете го рокот на изворот.' : 'Објавите сè уште не се достапни.';
-  for (const item of links) {
-    const card = document.createElement('article');
-    const body = document.createElement('div');
-    body.className = 'body';
-    const source = document.createElement('small');
-    source.textContent = item.source;
-    const heading = document.createElement('h2');
-    const link = document.createElement('a');
-    link.textContent = item.title.replace(/^(Активна|Завршена|Наскоро завршува) Северна Македонија Наградна игра /i,'').replace(/Уште \d+ дена?$/i,'').trim();
-    link.href = item.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    heading.append(link);
-    const badge=document.createElement('span'); badge.className='lead-type';
-    const game=games.find(g => g.url===item.url || g.alsoListedAt===item.url);
-    badge.textContent=game ? state(game,today)[0] : item.kind==='result'?'Објава за добитници':'Непотврден рок';
-    if (game?.banner && /^banners\/[a-z0-9-]+\.webp$/.test(game.banner)) {
-      const cover=document.createElement('div'); cover.className='cover';
-      const img=document.createElement('img'); img.loading='lazy'; img.alt=''; img.src=game.banner; cover.append(img);card.append(cover);
-      link.textContent=game.title;
-    }
-    const info=document.createElement('p'); info.className='date';
-    info.textContent=[game ? 'Рок · '+dateLabel(game.end) : '',item.channel, item.lastSeen ? 'Последно најдена · '+dateLabel(item.lastSeen) : '',
-      item.check==='page mentions promotion'?'Страницата споменува наградна игра':''].filter(Boolean).join(' · ');
-    card.className='lead'; body.append(badge, source, heading, info);
-    card.append(body);
-    $('#cards').append(card);
+function key(url) {
+  try { return decodeURI(new URL(url).href).replace(/\/$/,''); } catch { return url; }
+}
+function catalogue() {
+  const known=new Set(games.flatMap(g=>[key(g.url),key(g.alsoListedAt)]));
+  const leads=discoveries.filter(item=>item.kind==='result' || !known.has(key(item.url)));
+  return [...games,...leads.map(item=>({
+    ...item, id:item.url, brand:item.source,
+    title:item.pageTitle || item.title.replace(/^(Активна|Завршена|Наскоро завршува) Северна Македонија Наградна игра /i,'').replace(/Уште \d+ дена?$/i,'').trim(),
+    isLead:true, linkLabel:'Отвори ја објавата'
+  }))];
+}
+function category(item,today,clock) {
+  if(item.kind==='result') return 'winners';
+  if(!item.end) return 'unknown';
+  if(item.end<today || (item.end===today && item.endTime && clock>item.endTime)) return 'archive';
+  if(item.start>today || (item.rounds?.length && !item.rounds.some(r=>r.start<=today && today<=r.end))) return 'upcoming';
+  return item.start ? 'active' : 'dated';
+}
+function statusFor(item,group,today) {
+  if(group==='winners') return ['Објава за добитници','winner'];
+  if(group==='unknown') return ['Непотврден рок','unknown'];
+  if(group==='archive') return ['Завршена','ended'];
+  if(group==='dated') return ['Потврден краен рок','dated'];
+  if(group==='upcoming') return ['Претстојна','upcoming'];
+  return state(item,today);
+}
+function setupSave(button,game) {
+  function sync() {
+    const selected=saved.has(game.id);
+    button.querySelector('span').textContent=selected?'Зачувано':'Зачувај';
+    button.setAttribute('aria-label',(selected?'Отстрани од зачувани: ':'Зачувај: ')+game.title);
+    button.setAttribute('aria-pressed',String(selected));
+  }
+  sync();
+  button.onclick=()=>{
+    if(saved.has(game.id))saved.delete(game.id);else saved.add(game.id);
+    try {localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));} catch {}
+    if(tab==='saved')render();else {sync();updateTabs(catalogue(),localDay.format(new Date()),skopjeClock());}
+  };
+}
+function skopjeClock() {
+  return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Skopje',hour:'2-digit',minute:'2-digit'}).format(new Date());
+}
+function updateTabs(items,today,clock) {
+  for(const button of document.querySelectorAll('nav button')) {
+    const name=button.dataset.tab;
+    const count=items.filter(item=>name==='saved'?saved.has(item.id):category(item,today,clock)===name).length;
+    button.textContent=labels[name]+' · '+count;
+    button.hidden=['dated','upcoming'].includes(name) && !count && tab!==name;
+    button.setAttribute('aria-pressed',String(tab===name));
   }
 }
 async function loadDiscoveries(url) {
@@ -101,8 +124,8 @@ async function loadDiscoveries(url) {
   const items = await response.json();
   if (!Array.isArray(items) || !items.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) throw Error();
   discoveries = items;
-  discoveriesLoaded = true;
-  if (tab === 'discoveries') render();
+
+  render();
 }
 const remotePublic = 'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/';
 async function refreshDiscoveries() {
@@ -145,23 +168,36 @@ function render() {
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
   drawFeature(today);
-  if (tab === 'discoveries') return showDiscoveries(query);
-  const filtered = games.filter(game => {
-    const matchesTab = tab === 'saved' ? saved.has(game.id) : tab === 'archive' ? game.end < today : game.start <= today && today <= game.end;
-    return matchesTab && matches([game.title,game.brand,game.prize,game.entry].join(' '),query);
-  }).sort((a,b) => tab === 'archive' ? b.end.localeCompare(a.end) : a.end.localeCompare(b.end));
+  const all=catalogue(),clock=skopjeClock();
+  updateTabs(all,today,clock);
+  const filtered=all.filter(game=>(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab)
+    && matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt].filter(Boolean).join(' '),query))
+    .sort((a,b)=>tab==='archive'?(b.end||'').localeCompare(a.end||''):(a.end||'9999').localeCompare(b.end||'9999'));
   $('#cards').replaceChildren();
-  $('#status').textContent = filtered.length ? 'Прикажани игри · ' + filtered.length : query ? 'Нема резултати за пребарувањето.' : tab === 'saved' ? 'Зачувајте игра за да ја најдете тука.' : 'Нема потврдени игри во оваа категорија.';
-  for (const game of filtered) {
-    const card = $('#ticket').content.cloneNode(true);
-    for (const [selector,value] of Object.entries({'.brand':game.brand,'h3':game.title,'.prize':game.prize,'.entry':game.entry,'.date':'Од '+dateLabel(game.start)+' до '+dateLabel(game.end),'.checked':'Проверено · '+dateLabel(game.checked)})) card.querySelector(selector).textContent = value;
-    card.querySelector('article').id='game-'+game.id;
+  $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
+  for(const game of filtered) {
+    const card=$('#ticket').content.cloneNode(true);
+    const group=category(game,today,clock);
+    const article=card.querySelector('article');
+    article.id='game-'+game.id;
+    card.querySelector('.brand').textContent=game.brand;
+    card.querySelector('h3').textContent=game.title;
+    card.querySelector('.prize').textContent=game.prize || '';
+    const dates=[game.start?'Од '+dateLabel(game.start):'',game.end?'До '+dateLabel(game.end)+(game.endTime?' · '+game.endTime+' ч.':''):''].filter(Boolean);
+    card.querySelector('.date').textContent=dates.length?dates.join('  —  '):game.lastSeen?'Последно најдена · '+dateLabel(game.lastSeen):'';
+    card.querySelector('.entry').textContent=game.entry || game.dateExcerpt || 'Проверете ја оригиналната објава за повеќе информации.';
+    card.querySelector('.checked').textContent=game.checked?'Проверено · '+dateLabel(game.checked):game.entry && game.dateExcerpt?'Рок според изворот · '+game.dateExcerpt:'';
+    if(game.isLead) {
+      card.querySelector('summary').firstChild.textContent=game.dateExcerpt?'Детали и рок ':'Детали за објавата ';
+      article.classList.add('source-card');
+    }
     const img=card.querySelector('img');
-    const fallback=()=>{img.hidden=true;card.querySelector('.fallback').hidden=false;};
+    const fallbackMark=card.querySelector('.fallback');
+    const fallback=()=>{img.hidden=true;fallbackMark.hidden=false;};
     if (game.banner && /^banners\/[a-z0-9-]+\.webp$/.test(game.banner)) {
       img.onerror=fallback; img.src=game.banner; img.alt='Банер · '+game.title;
     } else fallback();
-    const [label,cls]=state(game,today);
+    const [label,cls]=statusFor(game,group,today);
     const badge=card.querySelector('.badge');badge.textContent=label;if(cls)badge.classList.add(cls);
     const link = card.querySelector('a');
     link.href = game.url;
@@ -170,17 +206,10 @@ function render() {
       const secondary=document.createElement('a');secondary.href=game.alsoListedAt;secondary.textContent='Поврзана објава ↗';
       secondary.target='_blank';secondary.rel='noopener noreferrer';secondary.className='secondary';link.after(secondary);
     }
-    const button = card.querySelector('button');
-    function syncButton() {
-      button.textContent = saved.has(game.id) ? '✓ Зачувана' : '＋ Зачувај';
-      button.setAttribute('aria-pressed', String(saved.has(game.id)));
+    if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
+      const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот ↗';proof.className='secondary';link.after(proof);
     }
-    syncButton();
-    button.onclick = () => {
-      if (saved.has(game.id)) saved.delete(game.id); else saved.add(game.id);
-      try { localStorage.setItem('dobivka.saved',JSON.stringify([...saved])); } catch {}
-      if (tab === 'saved') render(); else syncButton();
-    };
+    setupSave(card.querySelector('.save'),game);
     $('#cards').append(card);
   }
 }
@@ -199,6 +228,7 @@ try {
   $('#search').oninput = render;
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
     tab = button.dataset.tab;
+    history.replaceState(null,'','#'+tab);
     document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
     render();
   };
@@ -208,12 +238,13 @@ try {
     const cached = JSON.parse(localStorage.getItem('dobivka.discoveries'));
     if (Array.isArray(cached) && cached.length > discoveries.length && cached.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) {
       discoveries = cached;
-      discoveriesLoaded = true;
+    
       render();
     }
   } catch {}
   void refreshDiscoveries();
   void refreshFeed();
+  window.addEventListener('hashchange',()=>{tab=currentTab();render();});
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); } });
 } catch { $('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
