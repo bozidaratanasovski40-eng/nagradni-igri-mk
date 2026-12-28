@@ -276,7 +276,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -356,7 +356,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -374,6 +374,7 @@
     "lastSeen": "2026-12-28"
   },
   {
+    "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
     "url": "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/",
     "title": "osvoј unikaten monster energy yamaha mt 03 motor nagradna igra i dobitnici",
     "source": "pivaraskopje.com.mk",
@@ -381,7 +382,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2026-12-28"
   },
@@ -433,7 +434,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -450,7 +451,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -480,11 +481,17 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
   {
+    "start": "2021-08-25",
+    "end": "2021-10-10",
+    "endTime": "23:59",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
+    "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-organiziranje-na-nagradna-igra-osvo%d1%98-unikaten-yamaha-motor/",
     "title": "pravila za organiziranje na nagradna igra osvoј unikaten yamaha motor",
     "source": "pivaraskopje.com.mk",
@@ -492,7 +499,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
@@ -510,7 +517,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-28"
   },
