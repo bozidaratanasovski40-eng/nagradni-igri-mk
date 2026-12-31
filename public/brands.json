@@ -340,5 +340,30 @@
       "Tinex"
     ],
     "website": "https://www.tinex.com.mk/"
+  },
+  {
+    "name": "Сетек",
+    "aliases": ["Setec"],
+    "website": "https://setec.mk/"
+  },
+  {
+    "name": "Анхоч",
+    "aliases": ["Anhoch"],
+    "website": "https://www.anhoch.com/"
+  },
+  {
+    "name": "А1 Македонија",
+    "aliases": ["A1", "А1", "A1 Makedonija"],
+    "website": "https://www.a1.mk/"
+  },
+  {
+    "name": "Спорт Вижн",
+    "aliases": ["Sport Vision", "SportVision", "Спорт Визион"],
+    "website": "https://www.sportvision.mk/mk/"
+  },
+  {
+    "name": "Баз Сникерс",
+    "aliases": ["Buzz", "Buzz Sneakers", "Buzz Македонија"],
+    "website": "https://www.buzzsneakers.mk/mk/"
   }
 ]
