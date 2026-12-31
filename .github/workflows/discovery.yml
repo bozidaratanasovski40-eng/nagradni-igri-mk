@@ -39,5 +39,6 @@ jobs:
           name: review-candidates
           path: |
             review.json
+            organizers.json
             date-checks.json
           if-no-files-found: error

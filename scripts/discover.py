@@ -19,7 +19,18 @@ BRANDS = json.loads(Path("public/brands.json").read_text())
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
 SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
-PROMO = re.compile(r"наградн|наградува|nagradn|giveaway|shpërblyese|prize.game|освој|osvoj", re.I)
+PHRASES = [
+    ("наградна игра", "nagradna igra", "giveaway", "lojë shpërblyese"),
+    ("наградуваме", "подаруваме", "купи и освои", "собирај и добиј"),
+    ("скенирај и освои", "освој патување", "освој автомобил", "пријави сметка"),
+    ("kupi i osvoi", "nagraduvame", "skeniraj i osvoi", "podaruvame"),
+    ("fito dhurata", "blej dhe fito", "skano dhe fito", "lojë shpërblyese"),
+]
+PROMO = re.compile(
+    r"наградн|наградува|nagradn|nagraduva|giveaway|shp[eë]rblyese|prize.game|"
+    r"осво[иј]|osvo[ij]|подаруваме|podaruvame|собирај и добиј|пријави сметка|"
+    r"fito dhurata|(?:blej|skano) dhe fito", re.I)
+WARNING = re.compile(r"лажн[аио]|la[zž]n[aio]|izmama|измама|fake giveaway|измамничк|mashtrim", re.I)
 WINNERS = re.compile(r"добитни|dobitni|winners|извлечени|ја додели|dodeli", re.I)
 LOCAL = re.compile(r"македони|скопје|makedoni|macedoni|maqedoni|skopje|\.mk\b",re.I)
 AGENT = "DobivkaMonitor/1.0"
@@ -105,12 +116,17 @@ def xml_links(xml):
             yield link.get("href") or link.text or "",item.findtext("{*}title","")
 
 
+def alternatives(words):
+    return "(" + " OR ".join(f'"{word}"' for word in words) + ")"
+
+
 def tasks():
     jobs=[("website",url,"") for url in SITES]
-    queries=['"наградна игра" Македонија','"lojë shpërblyese" Maqedoni']
+    queries = [alternatives(group) + " Македонија" for group in PHRASES[:-1]]
+    queries.append(alternatives(PHRASES[-1]) + " Maqedoni")
     for brand in BRANDS:
-        names = " OR ".join(f'"{name}"' for name in [brand["name"], *brand["aliases"]])
-        terms = f'({names}) ("наградна игра" OR "nagradna igra" OR giveaway) Македонија'
+        names = alternatives([brand["name"], *brand["aliases"]])
+        terms = f'{names} {alternatives((*PHRASES[0], "освои", "подаруваме", "fito dhurata"))} Македонија'
         queries.append(terms)
         for host in ("facebook.com", "instagram.com"):
             social_query = f"site:{host} {terms}"
@@ -144,9 +160,11 @@ def inspect(job):
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not PROMO.search(title+" "+path): return
-        if re.search(r"лажн[аио]|la[zž]n[aio]|izmama|измама|fake giveaway|измамничк", title+" "+path, re.I): return
+        if WARNING.search(title+" "+path): return
         if kind=="Bing RSS" and not social(url): return
-        if query and not LOCAL.search(title+" "+url) and not any(name.casefold() in title.casefold() for b in BRANDS for name in [b["name"], *b["aliases"]]): return
+        if query and not LOCAL.search(title+" "+url) and not any(
+                re.search(r"(?<!\w)"+re.escape(name)+r"(?!\w)", title, re.I)
+                for b in BRANDS for name in [b["name"], *b["aliases"]]): return
         result["candidates"][url]={"title":title,"channel":social(url) or channel,
             "kind":"result" if WINNERS.search(title+" "+path) else "announcement"}
     try:
@@ -265,6 +283,34 @@ def audit(game):
     except ERRORS as exc: return {"source":url,"result":"source unavailable","error":str(exc)}
 
 
+def organizer_queue(items):
+    """Surface leads for manual verification. Never crawl an inferred domain."""
+    known = {name.casefold() for b in BRANDS for name in [b["name"], *b["aliases"]]}
+    known_hosts = {host.removeprefix("www.") for host in TRUSTED}
+    leads = {}
+    for item in items:
+        url = item["url"]
+        text = item.get("pageTitle") or item["title"]
+        if WARNING.search(text) or item.get("kind") == "result":
+            continue
+        host = urlsplit(url).hostname.removeprefix("www.")
+        match = re.search(
+            r"(?:организатор(?:от)?(?: на (?:наградната )?игра(?:та)?)? (?:е|:)|"
+            r"организатор:|во организација на|организирана од|organizuar nga)\s*"
+            r"[„“\"]?([^,;:\n”\"]{3,55})(?=[,;:\n”\"]|$)",
+            text + "\n" + item.get("entry", ""), re.I)
+        name = match[1].strip() if match else ""
+        if name and name.casefold() in known:
+            continue
+        if not name and (host in known_hosts or social(url) or host == "news.google.com"):
+            continue
+        key = name.casefold() or host
+        lead = leads.setdefault(key, {"possibleOrganizer": name or None,
+            "sourceHost": host, "evidence": {}, "status": "needs review"})
+        lead["evidence"][url] = text[:220]
+    return sorted(leads.values(), key=lambda lead: -len(lead["evidence"]))
+
+
 if __name__=="__main__":
     jobs=tasks()
     games=json.loads(Path("public/campaigns.json").read_text())
@@ -273,8 +319,17 @@ if __name__=="__main__":
         urls=sorted({url for row in report.values() for url in row["candidates"]})
         checks=dict(zip(urls,pool.map(check,urls)))
         audits={g["id"]:r for g,r in zip(games,pool.map(audit,games))}
+    history = json.loads(Path("public/discoveries.json").read_text())
     for row in report.values():
-        for url,item in row["candidates"].items(): item.update(checks[url])
+        for url, item in list(row["candidates"].items()):
+            item.update(checks[url])
+            if WARNING.search(item.get("pageTitle", "")):
+                del row["candidates"][url]
+                continue
+            history.append({**item, "url": url})
+    queue = organizer_queue(history)
+    Path("organizers.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2))
+    print(f"{len(queue)} organizer leads for review.")
     for path,data in [("review.json",report),("date-checks.json",audits)]:
         Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2))
     print(f"{len(BRANDS)} brands; {len(urls)} candidate URLs; {sum('error' in r for r in report.values())} source errors.")

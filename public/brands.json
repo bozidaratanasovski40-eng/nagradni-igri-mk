@@ -365,5 +365,396 @@
     "name": "Баз Сникерс",
     "aliases": ["Buzz", "Buzz Sneakers", "Buzz Македонија"],
     "website": "https://www.buzzsneakers.mk/mk/"
+  },
+  {
+    "name": "дм дрогерие маркт",
+    "aliases": [
+      "dm",
+      "dm drogerie markt"
+    ],
+    "website": "https://www.dm.mk/"
+  },
+  {
+    "name": "Стокомак",
+    "aliases": [
+      "Stokomak"
+    ],
+    "website": "https://stokomak.com.mk/"
+  },
+  {
+    "name": "Кипер",
+    "aliases": [
+      "Kipper",
+      "Kipper Market"
+    ],
+    "website": "https://kipper.mk/"
+  },
+  {
+    "name": "Кит Го",
+    "aliases": [
+      "Kit Go",
+      "Kit-Go",
+      "Super Kit Go"
+    ],
+    "website": "https://www.superkitgo.mk/"
+  },
+  {
+    "name": "Рептил",
+    "aliases": [
+      "Reptil",
+      "Reptil marketi"
+    ],
+    "website": "https://www.reptilmarketi.mk/"
+  },
+  {
+    "name": "Жито Маркети",
+    "aliases": [
+      "Zito Marketi",
+      "Žito Marketi"
+    ],
+    "website": "https://zito.com.mk/"
+  },
+  {
+    "name": "Зегин",
+    "aliases": [
+      "Zegin"
+    ],
+    "website": "https://www.zegin.com.mk/"
+  },
+  {
+    "name": "Еурофарм",
+    "aliases": [
+      "Eurofarm",
+      "Eurofarm Apteka"
+    ],
+    "website": "https://eurofarm.com.mk/"
+  },
+  {
+    "name": "Нивеа",
+    "aliases": [
+      "Nivea"
+    ],
+    "website": "https://ramstore.com.mk/category/nagradni-igri/"
+  },
+  {
+    "name": "Вива",
+    "aliases": [
+      "Viva",
+      "Viva Fresh",
+      "Вивакс",
+      "Vivaks"
+    ],
+    "website": "https://vivaks.com.mk/"
+  },
+  {
+    "name": "Скопско",
+    "aliases": [
+      "Skopsko"
+    ],
+    "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+  },
+  {
+    "name": "Горска",
+    "aliases": [
+      "Gorska",
+      "Gorska voda"
+    ],
+    "website": "https://kupigorska.mk/"
+  },
+  {
+    "name": "Кожувчанка",
+    "aliases": [
+      "Kozuvcanka",
+      "Kožuvčanka"
+    ],
+    "website": "https://kozuvcanka.com.mk/"
+  },
+  {
+    "name": "Ред Бул",
+    "aliases": [
+      "Red Bull",
+      "RedBull"
+    ],
+    "website": "https://www.redbull.com/mk-mk"
+  },
+  {
+    "name": "Бимилк",
+    "aliases": [
+      "Bimilk",
+      "Битолска млекара"
+    ],
+    "website": "https://bimilk.mk/"
+  },
+  {
+    "name": "Бамби",
+    "aliases": [
+      "Bambi",
+      "Plazma",
+      "Плазма"
+    ],
+    "website": "https://ramstore.com.mk/category/nagradni-igri/"
+  },
+  {
+    "name": "Винчини",
+    "aliases": [
+      "Vincinni",
+      "Макпрогрес",
+      "Makprogres"
+    ],
+    "website": "https://makprogres.com.mk/"
+  },
+  {
+    "name": "Европа Скопје",
+    "aliases": [
+      "Evropa Skopje",
+      "Европа чоколадо"
+    ],
+    "website": "https://evropa.com.mk/"
+  },
+  {
+    "name": "Свислион",
+    "aliases": [
+      "Swisslion",
+      "Swiss Lion"
+    ],
+    "website": "https://swisslion.com.mk/"
+  },
+  {
+    "name": "Гранд Кафе",
+    "aliases": [
+      "Grand Kafa",
+      "Grand Cafe"
+    ],
+    "website": "https://www.grandkafa.mk/"
+  },
+  {
+    "name": "Киндер",
+    "aliases": [
+      "Kinder",
+      "Kinder Macedonia"
+    ],
+    "website": "https://www.kinder.com/mk/mk/"
+  },
+  {
+    "name": "Доритос",
+    "aliases": [
+      "Doritos"
+    ],
+    "website": "https://ramstore.com.mk/category/nagradni-igri/"
+  },
+  {
+    "name": "Шпаркасе Банка",
+    "aliases": [
+      "Sparkasse",
+      "Sparkasse Bank"
+    ],
+    "website": "https://sparkasse.mk/"
+  },
+  {
+    "name": "УНИБанка",
+    "aliases": [
+      "Unibank",
+      "УНИ Банка"
+    ],
+    "website": "https://www.unibank.mk/"
+  },
+  {
+    "name": "Халкбанк",
+    "aliases": [
+      "Halkbank",
+      "Halk Bank"
+    ],
+    "website": "https://www.halkbank.mk/"
+  },
+  {
+    "name": "ПроКредит Банка",
+    "aliases": [
+      "ProCredit",
+      "ProCredit Bank"
+    ],
+    "website": "https://www.pcb.mk/"
+  },
+  {
+    "name": "ТТК Банка",
+    "aliases": [
+      "TTK Banka",
+      "TTK Bank"
+    ],
+    "website": "https://www.ttk.com.mk/"
+  },
+  {
+    "name": "Виза",
+    "aliases": [
+      "Visa",
+      "Visa Macedonia"
+    ],
+    "website": "https://www.kb.mk/"
+  },
+  {
+    "name": "Мастеркард",
+    "aliases": [
+      "Mastercard",
+      "Master Card"
+    ],
+    "website": "https://stb.com.mk/"
+  },
+  {
+    "name": "Лукоил",
+    "aliases": [
+      "Lukoil"
+    ],
+    "website": "https://www.lukoil.com.mk/"
+  },
+  {
+    "name": "ОКТА",
+    "aliases": [
+      "OKTA"
+    ],
+    "website": "https://www.okta-elpe.com/"
+  },
+  {
+    "name": "Галф",
+    "aliases": [
+      "Gulf",
+      "Gulf Macedonia"
+    ],
+    "website": "https://gulf.com.mk/"
+  },
+  {
+    "name": "Фешн Груп",
+    "aliases": [
+      "Fashion Group"
+    ],
+    "website": "https://www.fashiongroup.com.mk/"
+  },
+  {
+    "name": "Офис Шус",
+    "aliases": [
+      "Office Shoes"
+    ],
+    "website": "https://www.officeshoes.mk/"
+  },
+  {
+    "name": "Интерспорт",
+    "aliases": [
+      "Intersport"
+    ],
+    "website": "https://intersport.mk/"
+  },
+  {
+    "name": "Самсунг",
+    "aliases": [
+      "Samsung",
+      "Samsung Macedonia"
+    ],
+    "website": "https://www.samsung.com/mk/"
+  },
+  {
+    "name": "Шаоми",
+    "aliases": [
+      "Xiaomi",
+      "Mi Store"
+    ],
+    "website": "https://www.neptun.mk/"
+  },
+  {
+    "name": "Меркур",
+    "aliases": [
+      "Merkur",
+      "Merkur Mak"
+    ],
+    "website": "https://merkurmak.mk/"
+  },
+  {
+    "name": "Капитол Мол",
+    "aliases": [
+      "Capitol Mall"
+    ],
+    "website": "https://capitolmall.mk/"
+  },
+  {
+    "name": "Специјал",
+    "aliases": [
+      "Specijal",
+      "Пекара Специјал"
+    ],
+    "website": "https://www.specijal.com.mk/"
+  },
+  {
+    "name": "Мтел",
+    "aliases": [
+      "Mtel",
+      "m:tel"
+    ],
+    "website": "https://mtel.mk/"
+  },
+  {
+    "name": "Телекабел",
+    "aliases": [
+      "Telekabel"
+    ],
+    "website": "https://telekabel.com.mk/"
+  },
+  {
+    "name": "Литература.мк",
+    "aliases": [
+      "Literatura.mk",
+      "Literatura"
+    ],
+    "website": "https://www.literatura.mk/"
+  },
+  {
+    "name": "ДД Стор",
+    "aliases": [
+      "DDStore",
+      "DD Store"
+    ],
+    "website": "https://ddstore.mk/"
+  },
+  {
+    "name": "Ананас",
+    "aliases": [
+      "Ananas",
+      "Ananas.mk"
+    ],
+    "website": "https://ananas.mk/"
+  },
+  {
+    "name": "Пакомак",
+    "aliases": [
+      "Pakomak"
+    ],
+    "website": "https://pakomak.mk/"
+  },
+  {
+    "name": "Македонија Осигурување",
+    "aliases": [
+      "Makedonija Osiguruvanje",
+      "Insumak"
+    ],
+    "website": "https://www.insumak.mk/"
+  },
+  {
+    "name": "Електрометал",
+    "aliases": [
+      "Elektrometal"
+    ],
+    "website": "https://elektrometal.mk/"
+  },
+  {
+    "name": "Алкалоид",
+    "aliases": [
+      "Alkaloid",
+      "Алкалоид Скопје"
+    ],
+    "website": "https://alkaloid.com.mk/"
+  },
+  {
+    "name": "Виталиа",
+    "aliases": [
+      "Vitalia",
+      "Виталија"
+    ],
+    "website": "https://www.vitalia.com.mk/"
   }
 ]

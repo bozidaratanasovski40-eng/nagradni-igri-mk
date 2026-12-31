@@ -18,6 +18,9 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         if title.casefold() in {"детали", "прочитај повеќе", "види повеќе", "повеќе", "read more", "дознај повеќе"}:
             title = slug or title
         title = title.removesuffix(" Детали")
+        if meta.get("pageTitle"):
+            title = " ".join(meta["pageTitle"].split())
+        title = title.replace("arrow icon", "").strip() or slug or parts.hostname
         previous = entries.get(url, {})
         sources = sorted(set(previous.get("foundVia", [])) | {source})
         details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if meta.get(key)}
