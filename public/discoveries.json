@@ -720,7 +720,11 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "end": "2026-08-31",
+    "dateExcerpt": "Наградна игра “Tuk & Bake Rolls” (01.08-31.08.2026)",
+    "start": "2026-08-01",
+    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/08/tuk.pdf"
   },
   {
     "start": "2026-11-17",
@@ -783,7 +787,11 @@
     "channel": "website",
     "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "end": "2026-12-14",
+    "dateExcerpt": "ПРАВИЛА ЗА НАГРАДНА ИГРА ,,ЗА ДОМА И ЗА ТЕБЕ” 01.11.2026-14.12.2026",
+    "start": "2026-11-01",
+    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/10/pravila-za-nagradna-igra-za-doma-i-za-tebe.pdf"
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/10/pravila-na-nagradna-igra-2026.pdf",

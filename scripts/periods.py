@@ -31,6 +31,21 @@ def parse_date(token, end=None):
     return date(year,month,day)
 
 
+def fill_title_period(item, *titles):
+    """Use campaign titles only if the page and rules gave no deadline."""
+    if item.get("end") or item.get("kind") == "result":
+        return
+    blocks = []
+    for title in titles:
+        if not title or DRAW.search(title) or WINNER.search(title):
+            continue
+        blocks.append("Наградна игра: " + " ".join(title.split()))
+    dates = period(blocks)
+    if dates and (not item.get("start") or item["start"] == dates.get("start")):
+        dates["dateExcerpt"] = dates["dateExcerpt"].removeprefix("Наградна игра: ")
+        item.update(dates, dateSource=item["url"])
+
+
 def period(blocks):
     # Official rules often include separate dates for accepting claims and collecting prizes.
     duration = [b for b in blocks if re.match(r"\s*(?:времетраење|траење|период на траење) на наградната игра\b", b, re.I)]

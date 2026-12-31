@@ -1,8 +1,27 @@
 import unittest
-from periods import period
+from periods import fill_title_period, period
 
 
 class EntryPeriodTests(unittest.TestCase):
+    def test_listing_dates(self):
+        for title, start, end in [
+            ("Наградна игра “Tuk & Bake Rolls” (01.08-31.08.2026)", "2026-08-01", "2026-08-31"),
+            ("ЗА ДОМА И ЗА ТЕБЕ 01.11.2026-14.12.2026", "2026-11-01", "2026-12-14"),
+            ("Празници 20.12 – 12.01.2027", "2026-12-20", "2027-01-12"),
+        ]:
+            item = {"url": "https://example.mk/"}
+            fill_title_period(item, title, "Правила")
+            self.assertEqual((item["start"], item["end"]), (start, end))
+
+    def test_skip_unrelated_dates(self):
+        for title in ["21 година Рамстор", "Објавено 31.12.2026", "Извлекување 01.01-05.01.2027"]:
+            item = {"url": "https://example.mk/"}
+            fill_title_period(item, title)
+            self.assertNotIn("end", item)
+        item = {"end": "2027-01-09"}
+        fill_title_period(item, "01.01-05.01.2027")
+        self.assertEqual(item, {"end": "2027-01-09"})
+
     def test_short_start(self):
         self.assertEqual(period(["Новогодишна наградна игра! 11.11-26.12.2026"])["start"], "2026-11-11")
 

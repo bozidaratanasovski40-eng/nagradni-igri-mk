@@ -2,6 +2,7 @@
 import json
 from datetime import date
 from pathlib import Path
+from periods import fill_title_period
 from urllib.parse import unquote, urlsplit
 
 path = Path("public/discoveries.json")
@@ -18,8 +19,6 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         if title.casefold() in {"детали", "прочитај повеќе", "види повеќе", "повеќе", "read more", "дознај повеќе"}:
             title = slug or title
         title = title.removesuffix(" Детали")
-        if meta.get("pageTitle"):
-            title = " ".join(meta["pageTitle"].split())
         title = title.replace("arrow icon", "").strip() or slug or parts.hostname
         previous = entries.get(url, {})
         sources = sorted(set(previous.get("foundVia", [])) | {source})
@@ -29,5 +28,7 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         entries[url] = {**details, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
+for item in entries.values():
+    fill_title_period(item, item.get("title"), item.get("pageTitle"))
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
