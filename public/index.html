@@ -23,10 +23,11 @@
 </div>
 <section id="lottery" hidden>
   <div class="lottery-heading"><h1>Лото</h1><span>Државна лотарија · 18+</span></div>
-  <div class="draws">
-    <article><b aria-hidden="true">7</b><div><h2>Лото 7</h2><p>Се извлекуваат 7 од 37 броеви.</p></div></article>
-    <article><b aria-hidden="true">Џ</b><div><h2>Џокер</h2><p>Игра со шестцифрен број, независна од Лото 7.</p></div></article>
+  <div class="switches" id="periods" aria-label="Извлекувања" role="group">
+    <button data-days="7" aria-pressed="true">Последни 7 дена</button>
+    <button data-days="30" aria-pressed="false">Последни 30 дена</button>
   </div>
+  <div id="history" aria-live="polite">Се вчитуваат резултатите…</div>
   <div class="lottery-links">
     <a href="https://loto.mk/Results?gameNo=6" target="_blank" rel="noopener noreferrer">Резултати од извлекувања</a>
     <a href="https://loto.mk/Help/LotoUputstva" target="_blank" rel="noopener noreferrer">Правила за Лото и Џокер</a>
@@ -37,7 +38,11 @@
   <div id="tickets"></div>
   <dialog id="preview">
     <form method="dialog"><strong></strong><button aria-label="Затвори">×</button></form>
-    <img alt="">
+    <div class="switches" role="group" aria-label="Страна на лозот">
+      <button data-side="tickets">Предна страна</button>
+      <button data-side="backs">Задна страна</button>
+    </div>
+    <div class="viewer"><button id="zoom" aria-label="Зголеми" aria-pressed="false"><img alt=""></button></div>
     <a href="https://loto.mk/RulesOfGame" target="_blank" rel="noopener noreferrer">Официјални правила</a>
   </dialog>
 </section>
