@@ -57,12 +57,35 @@ let discoveries = [];
 function key(url) {
   try { return decodeURI(new URL(url).href).replace(/\/$/,''); } catch { return url; }
 }
+function discoveryTitle(item) {
+  const title = (item.pageTitle || item.title).replace(/\s+/g,' ').trim()
+    .replace(/^(Активна|Завршена|Наскоро завршува|Завршува денес) Северна Македонија Наградна игра /i,'')
+    .replace(/(Уште \d+ дена?|Завршува денес)$/i,'').trim();
+  return title.replace(/^(.{10,}) \1$/i, '$1') || item.source;
+}
+
+function discoveryText(game, group) {
+  if (game.entry) return game.entry;
+  if (group === 'winners') return 'Отворете ја објавата за да ја проверите листата на добитници и начинот на подигнување на наградата.';
+  if (group === 'unknown') return 'Не најдовме јасен краен рок. Пред да учествувате, проверете ги датумите и условите во изворната објава.';
+  if (group === 'archive') return 'Рокот за учество истече. Во изворната објава можете да ги проверите правилата и информациите за извлекувањето.';
+  return 'Во изворната објава проверете кој може да учествува, што е потребно и како да се пријавите.';
+}
+
 function catalogue() {
   const known=new Set(games.flatMap(g=>[key(g.url),key(g.alsoListedAt)]));
-  const leads=discoveries.filter(item=>item.kind==='result' || !known.has(key(item.url)));
+  const urls = new Set(discoveries.map(item => item.url));
+  const leads=discoveries.filter(item=>{
+    if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;
+    if (item.source === 'vivaks.com.mk' && decodeURI(item.url).endsWith('/Новости_и_настани.aspx')) return false;
+    if (item.source === 'news.google.com' && !/македонија|скопје|north macedonia|skopje|maqedoni|\.mk\b|наградна игра/i.test(item.title)) return false;
+    const local = item.url.replace('pivaraskopje.com.mk/en/prize_game/', 'pivaraskopje.com.mk/prize_game/');
+    if (item.url !== local && urls.has(local) && !saved.has(item.url)) return false;
+    return item.kind==='result' || !known.has(key(item.url));
+  });
   return [...games,...leads.map(item=>({
     ...item, id:item.url, brand:item.source,
-    title:item.pageTitle || item.title.replace(/^(Активна|Завршена|Наскоро завршува) Северна Македонија Наградна игра /i,'').replace(/Уште \d+ дена?$/i,'').trim(),
+    title:discoveryTitle(item),
     isLead:true, linkLabel:'Отвори ја објавата'
   }))];
 }
@@ -175,8 +198,8 @@ function render() {
     card.querySelector('.prize').textContent=game.prize || '';
     const dates=[game.start?'Од '+dateLabel(game.start):'',game.end?'До '+dateLabel(game.end)+(game.endTime?' · '+game.endTime+' ч.':''):''].filter(Boolean);
     card.querySelector('.date').textContent=dates.length?dates.join('  —  '):game.lastSeen?'Последно најдена · '+dateLabel(game.lastSeen):'';
-    card.querySelector('.entry').textContent=game.entry || game.dateExcerpt || 'Проверете ја оригиналната објава за повеќе информации.';
-    card.querySelector('.checked').textContent=game.checked?'Проверено · '+dateLabel(game.checked):game.entry && game.dateExcerpt?'Рок според изворот · '+game.dateExcerpt:'';
+    card.querySelector('.entry').textContent=discoveryText(game,group);
+    card.querySelector('.checked').textContent=game.checked?'Проверено · '+dateLabel(game.checked):game.dateExcerpt?'Рок според изворот · '+game.dateExcerpt:'';
     if(game.isLead) {
       card.querySelector('summary span').textContent=game.dateExcerpt?'Детали и рок ':'Детали за објавата ';
       article.classList.add('source-card');
