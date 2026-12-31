@@ -2,9 +2,17 @@
 <html lang="mk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f2"><title>Добивка · Наградни игри</title>
+<link rel="stylesheet" href="bootstrap-nav.css">
+<link rel="stylesheet" href="lottery.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
 <body><header><a class="logo" href="./"><span aria-hidden="true">✦</span> Добивка</a><span class="region">Северна Македонија</span></header>
-<main><section id="feature" hidden><div class="feature-copy"><small id="feature-brand"></small><h1 id="feature-title"></h1><p id="feature-prize"></p><button id="feature-open">Види како да учествуваш</button></div><div class="feature-art"><img id="feature-img" alt=""></div></section>
+<main>
+<div class="nav nav-pills nav-fill" id="sections" role="navigation" aria-label="Категории">
+  <a class="nav-link active" href="#active" aria-current="page">Наградни игри</a>
+  <a class="nav-link" href="#loto">Лото</a>
+</div>
+<div id="rewards">
+<section id="feature" hidden><div class="feature-copy"><small id="feature-brand"></small><h1 id="feature-title"></h1><p id="feature-prize"></p><button id="feature-open">Види како да учествуваш</button></div><div class="feature-art"><img id="feature-img" alt=""></div></section>
 <section class="directory"><div class="search-row"><h2>Наградни игри</h2><label class="search"><span class="glass" aria-hidden="true"></span><input type="search" id="search" aria-label="Пребарај по бренд, награда или услов" placeholder="Пребарај бренд или награда…"></label></div>
 <nav aria-label="Приказ на игри">
 <button data-tab="active">Активни</button><button data-tab="archive">Завршени</button>
@@ -12,6 +20,27 @@
 <button data-tab="upcoming" hidden>Претстојни</button><button data-tab="dated" hidden>Со објавен рок</button>
 <button data-tab="saved">Зачувани</button></nav>
 <p id="status" role="status">Се вчитува…</p><section id="cards" aria-label="Резултати"></section></section>
+</div>
+<section id="lottery" hidden>
+  <div class="lottery-heading"><h1>Лото</h1><span>Државна лотарија · 18+</span></div>
+  <div class="draws">
+    <article><b aria-hidden="true">7</b><div><h2>Лото 7</h2><p>Се извлекуваат 7 од 37 броеви.</p></div></article>
+    <article><b aria-hidden="true">Џ</b><div><h2>Џокер</h2><p>Игра со шестцифрен број, независна од Лото 7.</p></div></article>
+  </div>
+  <div class="lottery-links">
+    <a href="https://loto.mk/Results?gameNo=6" target="_blank" rel="noopener noreferrer">Резултати од извлекувања</a>
+    <a href="https://loto.mk/Help/LotoUputstva" target="_blank" rel="noopener noreferrer">Правила за Лото и Џокер</a>
+    <a href="https://loto.mk/Results/BarcodeCheck" target="_blank" rel="noopener noreferrer">Проверка на добивки</a>
+  </div>
+  <h2>Грепки</h2>
+  <p class="catalogue-note">Инстант лозови од <a href="https://loto.mk/GrebGreb" target="_blank" rel="noopener noreferrer">официјалниот каталог</a> · 31.12.2026</p>
+  <div id="tickets"></div>
+  <dialog id="preview">
+    <form method="dialog"><strong></strong><button aria-label="Затвори">×</button></form>
+    <img alt="">
+    <a href="https://loto.mk/RulesOfGame" target="_blank" rel="noopener noreferrer">Официјални правила</a>
+  </dialog>
+</section>
 </main>
 <template id="ticket">
   <article class="ticket">
@@ -34,4 +63,5 @@
     </div>
   </article>
 </template>
+<script type="module" src="lottery.js"></script>
 <script type="module" src="app.js"></script></body></html>

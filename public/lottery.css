@@ -1,0 +1,59 @@
+#sections {
+  --bs-nav-pills-border-radius: 50px;
+  --bs-nav-pills-link-active-bg: var(--green);
+  --bs-nav-link-color: var(--green);
+  --bs-nav-link-hover-color: #0b2922;
+  --bs-nav-link-font-weight: 700;
+  background: #e7ebe2;
+  padding: 4px;
+  border-radius: 50px;
+  max-width: 440px;
+  margin: 4px auto 24px;
+}
+#sections a { padding: 11px 12px; line-height: 1.4; }
+#sections a:hover:not(.active) { background: #ffffff80; }
+.lottery-heading, #preview form, .lottery-links, .draws article {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.lottery-heading, #preview form { justify-content: space-between; }
+.lottery-heading span, .catalogue-note { font-size: 14px; color: var(--muted); }
+.draws, #tickets { display: grid; gap: 16px; margin-top: 16px; }
+.draws { grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+.draws article { padding: 22px; background: var(--green); color: white; }
+.draws article + article { background: #453655; }
+.draws b {
+  background: var(--lime);
+  color: var(--green);
+  flex: 0 0 56px;
+  text-align: center;
+  font: bold 32px/56px Georgia,serif;
+  border-radius: 50%;
+}
+.draws article + article b { background: #f6d699; color: #453655; }
+#lottery h2 { font: bold 26px/1.3 Georgia,serif; }
+.lottery-links { flex-wrap: wrap; gap: 6px 24px; margin: 14px 0 28px; }
+#lottery a { text-underline-offset: 4px; font-weight: 600; }
+.lottery-links a { padding: 8px 0; }
+#tickets { grid-template-columns: repeat(auto-fit,minmax(min(100%,175px),1fr)); }
+#tickets button {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 10px 14px;
+  font-weight: 700;
+}
+#tickets button:hover { border-color: var(--green); }
+#tickets img { width: 100%; aspect-ratio: 2/3; object-fit: contain; border-radius: 8px; }
+#preview { border: none; border-radius: 18px; color: var(--ink); width: min(93vw,405px); }
+#preview::backdrop { background: #0a201dcc; }
+#preview button { background: transparent; border: none; width: 44px; font-size: 26px; }
+#preview img { display: block; margin: 10px auto 18px; max-height: 65dvh; max-width: 100%; }
+@media(max-width: 440px) {
+  #tickets { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #sections a { font-size: 15px; }
+}
