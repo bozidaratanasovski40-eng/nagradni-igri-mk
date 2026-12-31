@@ -14,6 +14,7 @@ nav{gap:8px;row-gap:10px}nav button{font-size:14px}
 .badge.active{background:#d3f3df;color:#15512c}.badge.soon{background:#ffe4a9;color:#684100}.badge.today{background:#ffd1be;color:#812d11}.badge.ended{background:#e1e4eb;color:#384359}.badge.winner{background:#e7d8ff;color:#5d3188}.badge.unknown{background:#d8eafa;color:#205382}.badge.upcoming{background:#c8f2ee;color:#15585d}.badge.dated{background:#f5dce8;color:#74334f}
 /* All catalogue cards share the same cover, including source listings. */
 .ticket .cover { background: #e7ebe2; }
+.cover img.company-logo { background: #f6f8f4; padding: 38px 21% 46px; object-fit: scale-down; }
 .fallback { font-size: 82px; line-height: 1; color: #a8bc97; }
 .ticket h3, .instructions, .sources { overflow-wrap: anywhere; }
 .ticket .save {

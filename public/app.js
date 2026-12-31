@@ -53,6 +53,7 @@ function currentTab() {
 }
 let tab = currentTab();
 let games = [];
+let logos = {};
 let discoveries = [];
 function key(url) {
   try { return decodeURI(new URL(url).href).replace(/\/$/,''); } catch { return url; }
@@ -177,6 +178,34 @@ async function refreshFeed() {
   } catch { /* Keep the last reviewed feed when offline. */ }
   finally { clearTimeout(timer); refreshing = false; }
 }
+function showCover(card, game) {
+  const img = card.querySelector('.cover img');
+  const fallback = card.querySelector('.fallback');
+  const choices = [];
+  function add(path, logo) {
+    if (/^covers\/[a-f0-9]{24}\.webp$/.test(path)) {
+      choices.push({src:path, logo}, {src:remotePublic+path, logo});
+    } else if (/^banners\/[a-z0-9-]+\.webp$/.test(path)) {
+      choices.push({src:path, logo});
+    }
+  }
+  add(game.banner, false);
+  add(logos[new URL(game.url).hostname], true);
+  function next() {
+    const choice = choices.shift();
+    if (!choice) {
+      img.hidden = true;
+      fallback.hidden = false;
+      return;
+    }
+    img.classList.toggle('company-logo', choice.logo);
+    img.alt = choice.logo ? 'Лого · '+game.brand : 'Банер · '+game.title;
+    img.src = choice.src;
+  }
+  img.onerror = next;
+  next();
+}
+
 function render() {
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
@@ -204,19 +233,7 @@ function render() {
       card.querySelector('summary span').textContent=game.dateExcerpt?'Детали и рок ':'Детали за објавата ';
       article.classList.add('source-card');
     }
-    const img=card.querySelector('img');
-    const fallbackMark=card.querySelector('.fallback');
-    const fallback=()=>{img.hidden=true;fallbackMark.hidden=false;};
-    if (/^covers\/[a-f0-9]{24}\.webp$/.test(game.banner)) {
-      img.alt='Банер · '+game.title;
-      img.onerror=()=>{
-        img.onerror=fallback;
-        img.src=remotePublic+game.banner;
-      };
-      img.src=game.banner;
-    } else if (game.banner && /^banners\/[a-z0-9-]+\.webp$/.test(game.banner)) {
-      img.onerror=fallback; img.src=game.banner; img.alt='Банер · '+game.title;
-    } else fallback();
+    showCover(card,game);
     const [label,cls]=statusFor(game,group,today);
     const badge=card.querySelector('.badge');badge.textContent=label;if(cls)badge.classList.add(cls);
     const link = card.querySelector('a');
@@ -233,6 +250,17 @@ try {
   const response = await fetch('campaigns.json');
   if (!response.ok) throw Error();
   games = await response.json();
+  try {
+    logos = await (await fetch('logos.json')).json();
+  } catch { /* Older offline installations may lack the logo list. */ }
+  fetch(remotePublic+'logos.json', {cache:'no-cache'})
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      if (data && typeof data === 'object') {
+        logos = {...logos, ...data};
+        render();
+      }
+    }).catch(()=>{});
   if (native) {
     try {
       const cached = JSON.parse(localStorage.getItem(feedKey));

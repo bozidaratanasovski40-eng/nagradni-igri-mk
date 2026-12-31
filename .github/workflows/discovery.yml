@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 scripts/publish_discoveries.py
           python3 scripts/covers.py
-          git add public/discoveries.json public/covers
+          git add public/discoveries.json public/covers public/logos.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -14,13 +14,14 @@ from discover import AGENT, TRUSTED, Page, canonical, policy
 
 OUTPUT = Path("public/covers")
 FEED = Path("public/discoveries.json")
-IGNORE = re.compile(r"logo|icon|avatar|placeholder|sprite|flag-|favicon|tracking|default[-_](og|image)", re.I)
+IGNORE = re.compile(r"logo|icon|avatar|placeholder|sprite|flag-|favicon|tracking|default[-_](og|image)|oblaci-big|mazi-meni|/img/nav\d", re.I)
 
 
 class Gallery(Page):
     def __init__(self, url):
         super().__init__(url)
         self.photos = []
+        self.logos = []
         self.main = 0
         self.related = False
 
@@ -31,10 +32,15 @@ class Gallery(Page):
             self.main += 1
         if self.related or self.hidden:
             return
+        if tag == "link" and "icon" in (a.get("rel") or "").lower():
+            self.logos.append((2 if "apple" in a["rel"] else 1, a.get("href")))
         if tag == "meta" and (a.get("property") or a.get("name")) in ("og:image", "og:image:secure_url", "twitter:image"):
             self.photos.append((8, a.get("content")))
         if tag == "img":
             src = a.get("data-src") or a.get("data-lazy-src") or a.get("src")
+            if re.search(r"logo", " ".join(a.get(k) or "" for k in ("src", "alt", "class", "id")), re.I):
+                self.logos.append((3, src))
+                return
             score = 5 if self.main else 1
             if "wp-post-image" in (a.get("class") or ""):
                 score += 4
@@ -106,25 +112,80 @@ def find(url):
         return []
 
 
+def cache_image(data):
+    name = sha256(data).hexdigest()[:24] + ".webp"
+    path = OUTPUT / name
+    path.write_bytes(data)
+    return "covers/" + name
+
+
+def company_logo(host):
+    origin = "https://" + host + "/"
+    gallery = Gallery(origin)
+    try:
+        gallery.feed(fetch(origin)[1].decode(errors="replace"))
+    except (OSError, ValueError):
+        pass
+    links = {}
+    for _, src in sorted(gallery.logos, key=lambda pair: -pair[0]):
+        if src:
+            link = canonical(urljoin(origin, src))
+            if (urlsplit(link).hostname or "").removeprefix("www.") == host.removeprefix("www."):
+                links[link] = None
+    links[origin + "favicon.ico"] = None
+    for link in list(links)[:6]:
+        try:
+            data = fetch(link)[1]
+            with Image.open(BytesIO(data)) as image:
+                if image.width * image.height > 8000000 or max(image.size) < 32:
+                    continue
+                image.thumbnail((420, 200))
+                output = BytesIO()
+                image.convert("RGBA").save(output, "WEBP", lossless=True)
+                return cache_image(output.getvalue())
+        except (OSError, ValueError, Image.DecompressionBombError):
+            continue
+    return None
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     items = json.loads(FEED.read_text())
-    urls = [item["url"] for item in items]
+    games = json.loads(Path("public/campaigns.json").read_text())
+    hosts = {urlsplit(item["url"]).hostname for item in items + games}
+    hosts &= TRUSTED - {"nagradnaigra.net"}
+    logos = json.loads(Path("public/logos.json").read_text())
+    missing = sorted(host for host in hosts if not logos.get(host))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for host, path in zip(missing, pool.map(company_logo, missing)):
+            if path:
+                logos[host] = path
+    Path("public/logos.json").write_text(json.dumps(logos, indent=2, sort_keys=True) + "\n")
+    for item in items:
+        if IGNORE.search(item.get("bannerSource", "")):
+            item.pop("banner", None)
+            item.pop("bannerSource", None)
+    urls = [item["url"] for item in items if not item.get("banner")]
     with ThreadPoolExecutor(max_workers=6) as pool:
         photos = dict(zip(urls, pool.map(find, urls)))
     # Site-wide social preview images often appear on unrelated posts.
     uses = defaultdict(set)
+    for item in items:
+        if item.get("banner"):
+            uses[item["banner"]].add(item["url"].replace("/en/prize_game/", "/prize_game/"))
     for url, options in photos.items():
         for _, data in options:
-            uses[data].add(url.replace("/en/prize_game/", "/prize_game/"))
+            uses["covers/" + sha256(data).hexdigest()[:24] + ".webp"].add(url.replace("/en/prize_game/", "/prize_game/"))
     for item in items:
-        for link, data in photos[item["url"]]:
-            if len(uses[data]) > 2:
+        for link, data in photos.get(item["url"], []):
+            if len(uses["covers/" + sha256(data).hexdigest()[:24] + ".webp"]) > 2:
                 continue
-            name = sha256(data).hexdigest()[:24] + ".webp"
-            (OUTPUT / name).write_bytes(data)
-            item.update(banner="covers/" + name, bannerSource=link)
+            item.update(banner=cache_image(data), bannerSource=link)
             break
+    anniversary = next((i for i in items if "/21-godina-ramstor-" in i["url"] and i.get("banner")), None)
+    for item in items:
+        if anniversary and item["source"] == "ramstore.com.mk" and re.search(r"21 годин|21-vi-rodenden", item["title"] + item["url"], re.I):
+            item.update(banner=anniversary["banner"], bannerSource=anniversary["bannerSource"])
     FEED.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n")
     print("Cached cover count:", sum("banner" in item for item in items))
 
