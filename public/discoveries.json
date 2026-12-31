@@ -294,7 +294,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2026-12-31"
   },
@@ -330,7 +330,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
@@ -366,7 +366,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
     "lastSeen": "2026-12-31"
   },
@@ -492,6 +492,11 @@
     "lastSeen": "2026-12-31"
   },
   {
+    "start": "2022-07-05",
+    "end": "2022-09-15",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-pravila-za-organiziraњe-na-nagradna-igra-2022.pdf",
+    "dateExcerpt": "3.2.ВРЕМЕТРАЕЊЕ: од 05.07.2022 до 15.09.2022 година. Потрошувачите во нагр",
+    "pageTitle": "Правила за организирање на наградна игра ,,Доживеј ја Италија со Birra Moretti и добиј vespa!”",
     "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-organiziranje-na-nagradna-igra-dozhive%d1%98-%d1%98a-itali%d1%98a-so-birra-moretti-i-dobi%d1%98-vespa/",
     "title": "pravila za organiziranje na nagradna igra dozhiveј јa italiјa so birra moretti i dobiј vespa",
     "source": "pivaraskopje.com.mk",
@@ -499,7 +504,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
@@ -535,7 +540,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
@@ -553,7 +558,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
@@ -571,7 +576,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
