@@ -77,6 +77,8 @@
     "dateSource": "https://intersport.mk/News/NewsDetails/63",
     "dateExcerpt": "ата игра е „ PlayIntersport “ и предвидено е времетраењето да биде од 21.11.2022 до 18.12.2022 година.",
     "pageTitle": "НАГРАДНА ИГРА ИНТЕРСПОРТ\r\n                    НАГРАДНА ИГРА ИНТЕРСПОРТ",
+    "banner": "covers/2e453f2debc1250962015d1d.webp",
+    "bannerSource": "https://intersport.mk/MenuImages/Zeni-meni.jpg",
     "url": "https://intersport.mk/News/NewsDetails/63",
     "title": "ACTION НАГРАДНА ИГРА ИНТЕРСПОРТ 21.11.2022 13:25:27",
     "source": "intersport.mk",
@@ -86,9 +88,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/2e453f2debc1250962015d1d.webp",
-    "bannerSource": "https://intersport.mk/MenuImages/Zeni-meni.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "start": "2026-12-14",
@@ -378,7 +378,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
     "lastSeen": "2026-12-31"
   },
@@ -494,6 +494,8 @@
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
+    "banner": "covers/dc54300ad5b5062e666ad336.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image_2025-03-03_11-18-52-465-360x200-1.png",
     "url": "https://pivaraskopje.com.mk/en/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/",
     "title": "osvoј unikaten monster energy yamaha mt 03 motor nagradna igra i dobitnici",
     "source": "pivaraskopje.com.mk",
@@ -503,9 +505,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/dc54300ad5b5062e666ad336.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image_2025-03-03_11-18-52-465-360x200-1.png"
+    "lastSeen": "2026-12-31"
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -539,6 +539,8 @@
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
+    "banner": "covers/acdaf5ff0ef67ceeddb96e1f.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/yamaha-monsterr.png",
     "url": "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-yamaha-motor-nagradna-igra-i-dobitnici/",
     "title": "osvoј unikaten yamaha motor nagradna igra i dobitnici",
     "source": "pivaraskopje.com.mk",
@@ -546,11 +548,9 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/acdaf5ff0ef67ceeddb96e1f.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/yamaha-monsterr.png"
+    "lastSeen": "2026-12-31"
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -569,6 +569,8 @@
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
+    "banner": "covers/e5d086f7d893896e49b0f96e.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/za-site-navivaci.jpg",
     "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-nagradnata-igra-za-site-navivachi/",
     "title": "pravila za nagradnata igra za site navivachi",
     "source": "pivaraskopje.com.mk",
@@ -576,11 +578,9 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/e5d086f7d893896e49b0f96e.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/za-site-navivaci.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "start": "2022-07-05",
@@ -588,6 +588,8 @@
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-pravila-za-organiziraњe-na-nagradna-igra-2022.pdf",
     "dateExcerpt": "3.2.ВРЕМЕТРАЕЊЕ: од 05.07.2022 до 15.09.2022 година. Потрошувачите во нагр",
     "pageTitle": "Правила за организирање на наградна игра ,,Доживеј ја Италија со Birra Moretti и добиј vespa!”",
+    "banner": "covers/a50b7c1e2f16735990c11647.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg",
     "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-organiziranje-na-nagradna-igra-dozhive%d1%98-%d1%98a-itali%d1%98a-so-birra-moretti-i-dobi%d1%98-vespa/",
     "title": "pravila za organiziranje na nagradna igra dozhiveј јa italiјa so birra moretti i dobiј vespa",
     "source": "pivaraskopje.com.mk",
@@ -597,9 +599,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/a50b7c1e2f16735990c11647.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "start": "2022-07-05",
@@ -607,6 +607,8 @@
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-pravila-za-organiziraњe-na-nagradna-igra-2022.pdf",
     "dateExcerpt": "3.2.ВРЕМЕТРАЕЊЕ: од 05.07.2022 до 15.09.2022 година. Потрошувачите во нагр",
     "pageTitle": "Правила за организирање на наградна игра ,,Доживеј ја Италија со Birra Moretti и добиј vespa!”",
+    "banner": "covers/a50b7c1e2f16735990c11647.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg",
     "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-organiziranje-na-nagradna-igra-dozhive%d1%98-%d1%98a-itali%d1%98a-so-birra-moretti-i-dobi%d1%98-vespa/",
     "title": "pravila za organiziranje na nagradna igra dozhiveј јa italiјa so birra moretti i dobiј vespa",
     "source": "pivaraskopje.com.mk",
@@ -616,9 +618,7 @@
     "channel": "website",
     "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/a50b7c1e2f16735990c11647.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "start": "2021-08-25",
@@ -636,7 +636,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
@@ -647,6 +647,8 @@
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
     "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
+    "banner": "covers/7a8d59d7cb311182232942b0.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
     "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-organiziranje-na-nagradna-igra-osvo%d1%98-unikaten-yamaha-motor/",
     "title": "pravila za organiziranje na nagradna igra osvoј unikaten yamaha motor",
     "source": "pivaraskopje.com.mk",
@@ -656,9 +658,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/7a8d59d7cb311182232942b0.webp",
-    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "start": "2022-05-16",
@@ -696,11 +696,13 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2026-12-31"
   },
   {
+    "banner": "covers/8b52b0ead79fdddc01629979.webp",
+    "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf",
     "title": "Добитници на Наградна игра “21 Година Рамстор – растеме со Вас!” на Рамстор Маркетите и Рамстор Мол 26.10.2026 – 20.12.2026 година",
     "source": "ramstore.com.mk",
@@ -711,9 +713,7 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/8b52b0ead79fdddc01629979.webp",
-    "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "banner": "covers/f21d9419201ce4500d5d466a.webp",
@@ -862,6 +862,8 @@
     "lastSeen": "2026-12-31"
   },
   {
+    "banner": "covers/8b52b0ead79fdddc01629979.webp",
+    "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/10/pravila-na-nagradna-igra-2026.pdf",
     "title": "ПРАВИЛА НА НАГРАДНА ИГРА “21 ГОДИНА РАМСТОР – РАСТЕМЕ СО ВАС!”",
     "source": "ramstore.com.mk",
@@ -872,9 +874,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/8b52b0ead79fdddc01629979.webp",
-    "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg"
+    "lastSeen": "2026-12-31"
   },
   {
     "pageTitle": "Второ коло добитници од големата наградна игра со Mastercard",
@@ -1152,6 +1152,8 @@
   },
   {
     "pageTitle": "Novosti Archive - jana",
+    "banner": "covers/ce344e34b87a68c6754c0338.webp",
+    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png",
     "url": "https://www.jana-water.com/novosti?categ=13",
     "title": "Nagradne igre",
     "source": "www.jana-water.com",
@@ -1161,12 +1163,12 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/ce344e34b87a68c6754c0338.webp",
-    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png"
+    "lastSeen": "2026-12-31"
   },
   {
     "pageTitle": "Pravila nagradnog natječaja: Najdraže nogometne uspomene",
+    "banner": "covers/ce344e34b87a68c6754c0338.webp",
+    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png",
     "url": "https://www.jana-water.com/novosti/pravila-nagradnog-natjecaja-najdraze-nogometne-uspomene",
     "title": "Više",
     "source": "www.jana-water.com",
@@ -1176,9 +1178,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/ce344e34b87a68c6754c0338.webp",
-    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png"
+    "lastSeen": "2026-12-31"
   },
   {
     "pageTitle": "Dorina те носи во чокошопингтерапија",
@@ -1246,7 +1246,9 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "banner": "covers/072fb2ca9e90f26c3464f9ee.webp",
+    "bannerSource": "https://www.unibank.mk/2024%2f06%2f07%2fUni_roditeli_630_x_300.jpg"
   },
   {
     "start": "2026-03-04",
