@@ -6,15 +6,20 @@ const tickets = [
 const preview = document.querySelector('#preview');
 const sections = document.querySelectorAll('#sections a');
 const list = document.querySelector('#tickets');
-for (const [id, name] of tickets) {
+let current = 0;
+for (const [index, [id, name]] of tickets.entries()) {
   const button = document.createElement('button');
   const image = new Image();
   image.loading = 'lazy';
   image.alt = '';
   image.src = 'tickets/' + id + '.webp';
-  button.append(image, name);
+  const label = document.createElement('span');
+  label.textContent = name;
+  button.append(image, label);
   button.setAttribute('aria-haspopup', 'dialog');
   button.onclick = () => {
+    current = index;
+    preview.querySelector('#position').textContent = 'ГРЕПКА  ' + (index+1) + ' / ' + tickets.length;
     preview.querySelector('strong').textContent = name;
     const detail = preview.querySelector('img');
     const sides = preview.querySelectorAll('[data-side]');
@@ -37,11 +42,24 @@ for (const [id, name] of tickets) {
     }
     for (const side of sides) side.onclick = () => selectSide(side);
     selectSide(sides[0]);
-    preview.showModal();
+    if (!preview.open) preview.showModal();
   };
   list.append(button);
 }
 
+function moveTicket(delta) {
+  list.children[(current + delta + tickets.length) % tickets.length].click();
+}
+for (const arrow of preview.querySelectorAll('.step')) {
+  arrow.onclick = () => moveTicket(Number(arrow.dataset.step));
+}
+preview.onkeydown = event => {
+  if (preview.querySelector('#zoom').getAttribute('aria-pressed') === 'true') return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    moveTicket(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+};
 function selectSection() {
   const lottery = location.hash === '#loto';
   if (preview.open) preview.close();
@@ -70,8 +88,16 @@ function showDraws() {
   historyList.replaceChildren();
   for (const draw of results) {
     if (Date.parse(draw.date) < cutoff || draw.date > today) continue;
+    const latest = !historyList.children.length;
+    const card = document.createElement('section');
+    card.className = 'round';
     const heading = document.createElement('h3');
     heading.textContent = draw.round + '. коло · ' + draw.date.split('-').reverse().join('.');
+    if (latest) {
+      const badge = document.createElement('span');
+      badge.textContent = 'Последно коло';
+      heading.prepend(badge);
+    }
     const pair = document.createElement('div');
     pair.className = 'draws';
     for (const [name, values] of [['Лото 7', draw.balls], ['Џокер', draw.joker]]) {
@@ -87,7 +113,8 @@ function showDraws() {
       panel.append(title, numbers);
       pair.append(panel);
     }
-    historyList.append(heading, pair);
+    card.append(heading,pair);
+    historyList.append(card);
   }
   if (!historyList.children.length) historyList.textContent = 'Нема достапни резултати за овој период.';
 }

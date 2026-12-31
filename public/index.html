@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="mk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f7f2"><title>Добивка · Наградни игри</title>
+<meta name="theme-color" content="#f6f7fc"><title>Добивка · Наградни игри</title>
 <link rel="stylesheet" href="bootstrap-nav.css">
 <link rel="stylesheet" href="lottery.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
@@ -31,23 +31,27 @@
 <p id="status" role="status">Се вчитува…</p><section id="cards" aria-label="Резултати"></section></section>
 </div>
 <section id="lottery" hidden>
-  <div class="lottery-heading"><h1>Лото</h1><span>Државна лотарија · 18+</span></div>
+  <div class="lottery-heading"><div><h1>Извлекувања</h1><span>Државна лотарија · 18+</span></div>
   <div class="switches" id="periods" aria-label="Извлекувања" role="group">
-    <button data-days="7" aria-pressed="true">Последни 7 дена</button>
-    <button data-days="30" aria-pressed="false">Последни 30 дена</button>
+    <button data-days="7" aria-pressed="true">7 дена</button>
+    <button data-days="30" aria-pressed="false">30 дена</button>
+  </div>
   </div>
   <div id="history" aria-live="polite">Се вчитуваат резултатите…</div>
   <div class="lottery-links">
-    <a href="https://loto.mk/Results?gameNo=6" target="_blank" rel="noopener noreferrer">Резултати од извлекувања</a>
-    <a href="https://loto.mk/Help/LotoUputstva" target="_blank" rel="noopener noreferrer">Правила за Лото и Џокер</a>
-    <a href="https://loto.mk/Results/BarcodeCheck" target="_blank" rel="noopener noreferrer">Проверка на добивки</a>
+    <a href="https://loto.mk/Results?gameNo=6" target="_blank" rel="noopener noreferrer">Официјални резултати</a>
+    <a href="https://loto.mk/Help/LotoUputstva" target="_blank" rel="noopener noreferrer">Правила</a>
+    <a href="https://loto.mk/Results/BarcodeCheck" target="_blank" rel="noopener noreferrer">Провери добивка</a>
   </div>
   <h2>Грепки</h2>
   <p class="catalogue-note">Инстант лозови од <a href="https://loto.mk/GrebGreb" target="_blank" rel="noopener noreferrer">официјалниот каталог</a> · 31.12.2026</p>
   <div id="tickets"></div>
   <dialog id="preview" aria-labelledby="ticket-name">
-    <form method="dialog"><strong id="ticket-name"></strong><button aria-label="Затвори">×</button></form>
-    <div class="viewer"><button id="zoom" aria-label="Зголеми" aria-pressed="false"><img alt=""></button></div>
+    <form method="dialog"><div><small id="position"></small><strong id="ticket-name"></strong></div><button aria-label="Затвори">×</button></form>
+    <div class="stage"><div class="viewer"><button id="zoom" aria-label="Зголеми" aria-pressed="false"><img alt=""></button></div>
+      <button class="step" data-step="-1" aria-label="Претходна грепка">‹</button>
+      <button class="step" data-step="1" aria-label="Следна грепка">›</button>
+    </div>
     <div class="switches" role="group" aria-label="Страна на лозот">
       <button data-side="tickets">Предна</button>
       <button data-side="backs">Задна</button>
