@@ -19,12 +19,16 @@ for (const [id, name] of tickets) {
     const detail = preview.querySelector('img');
     const sides = preview.querySelectorAll('[data-side]');
     const zoom = preview.querySelector('#zoom');
+    const magnify = preview.querySelector('#magnify');
     function setZoom(enabled) {
       zoom.setAttribute('aria-pressed', String(enabled));
       zoom.setAttribute('aria-label', enabled ? 'Намали' : 'Зголеми');
+      magnify.querySelector('span').textContent = zoom.getAttribute('aria-label');
+      magnify.setAttribute('aria-pressed', String(enabled));
       zoom.parentElement.scrollTo(0, 0);
     }
     zoom.onclick = () => setZoom(zoom.getAttribute('aria-pressed') !== 'true');
+    magnify.onclick = zoom.onclick;
     function selectSide(side) {
       for (const option of sides) option.setAttribute('aria-pressed', String(side === option));
       detail.src = side.dataset.side + '/' + id + '.webp';
