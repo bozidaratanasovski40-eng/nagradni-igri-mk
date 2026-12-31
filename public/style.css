@@ -50,3 +50,44 @@ nav{gap:8px;row-gap:10px}nav button{font-size:14px}
   .ticket .save:hover { box-shadow: 0 2px 8px #172f2b42; }
 }
 .badge.urgent{background:#ffdab5;color:#733409}.badge.today{background:#ffc9cf;color:#801b32}
+
+/* Shared typography and controls */
+:root{--paper:#f5f7f5;--green:#104d40;--line:#dce5df}
+#settings,#options form button{display:grid;place-items:center;width:44px;border:1px solid var(--line);background:white;border-radius:50%;font-size:24px}
+#options{color:var(--ink);border:0;border-radius:24px;width:min(92%,410px);padding:22px}
+#options::backdrop{background:#082f2bcc;backdrop-filter:blur(5px)}
+#options form{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+#options h3{font:700 17px system-ui}
+#options p,#options small{display:block;color:var(--muted);margin:10px 0 18px;font-size:14px}
+#options a{display:block;padding:14px 0;text-decoration:none;border-top:1px solid var(--line);font-weight:600}
+#alerts,#status button{border:0;border-radius:14px;padding:10px 16px;background:var(--green);color:white;margin-bottom:14px}
+#sections{background:#e1eae5}
+#sections .active{box-shadow:0 3px 8px #10392c20}
+.feature-copy h1,.lottery-heading h1,.search-row h2,#lottery h2,.ticket h3{font-family:system-ui,sans-serif;letter-spacing:-.035em;font-weight:760;line-height:1.18}
+.feature-copy h1{font-size:clamp(26px,4vw,44px)}
+.search-row h2,#lottery h2{font-size:clamp(23px,3vw,32px)}
+.ticket h3{font-size:21px;margin:7px 0 10px;text-wrap:pretty}
+.ticket{box-shadow:0 5px 18px #13362708;border-radius:21px}
+.ticket .brand{color:#347160;font-size:13px;font-weight:700}
+.ticket .prize{font-size:15px;line-height:1.5;font-weight:500}
+.ticket .date,#status{font-size:14px;color:var(--muted)}
+.sources a:first-child{border-radius:14px;min-height:48px}
+.search{border-radius:16px;min-height:48px}
+.search:focus-within{box-shadow:0 0 0 3px #13755424;border-color:var(--green)}
+.search input:focus{outline:0}
+nav button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;background:white;font-size:14px}
+nav button span{font-size:12px;min-width:22px;line-height:22px;border-radius:12px;background:#edf3ef}
+nav button[aria-pressed=true] span{background:#ffffff26}
+#cards:empty{display:none}
+.directory:has(#cards:empty) #status{padding:28px 12px;text-align:center;background:white;border-radius:18px}
+.legal{max-width:700px;padding-block:32px;line-height:1.65}
+.legal h1{font:750 30px/1.2 system-ui;margin:24px 0}
+.legal h2{font-size:19px;margin:20px 0 6px}
+@media(max-width:640px){
+  .feature-copy h1{font-size:26px}
+  nav{gap:6px}
+  nav button{font-size:13px;padding:6px 9px;gap:5px}
+  .search-row{grid-template-columns:minmax(0,1fr)}
+  #sections a{font-size:14px}
+  header{margin-top:env(safe-area-inset-top)}
+}

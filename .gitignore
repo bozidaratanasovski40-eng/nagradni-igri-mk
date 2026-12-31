@@ -5,3 +5,11 @@ android/
 ios/
 
 date-checks.json
+
+public/native-alerts.js
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+build/

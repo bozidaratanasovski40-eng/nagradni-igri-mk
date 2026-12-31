@@ -1,0 +1,8 @@
+*
+!public/
+!public/**
+public/native-alerts.js
+!release/
+release/*
+!release/site.conf
+!release/Dockerfile

@@ -1,0 +1,28 @@
+name: Check feed and notify subscribers
+on:
+  push:
+    branches: [main]
+    paths: ['public/campaigns.json', 'public/search.mjs', 'public/brands.json', 'release/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node release/check.mjs
+      - run: python3 -m unittest discover -s scripts
+      - name: Notify only for newly reviewed active games
+        if: vars.ONESIGNAL_APP_ID != ''
+        env:
+          BEFORE: ${{ github.event.before }}
+          ONESIGNAL_KEY: ${{ secrets.ONESIGNAL_KEY }}
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+        run: |
+          export NOTICE_ID=$(python3 -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,os.environ["GITHUB_SHA"]))')
+          node release/notify.mjs

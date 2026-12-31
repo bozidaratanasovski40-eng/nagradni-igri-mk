@@ -1,0 +1,27 @@
+const letters = Object.fromEntries([...('абвгдѓежзијклљмнњопрстќуфхцчџш')].map((ch,index) =>
+  [ch,'a b v g d gj e zh z i j k l lj m n nj o p r s t kj u f h c ch dz sh'.split(' ')[index]]));
+function normalized(text) {
+  return [...String(text).toLowerCase()].map(ch => letters[ch] ?? ch).join('')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+
+function matches(text,query,brands) {
+  if(!query) return true;
+  const value = normalized(text);
+  const aliases = brands.filter(b => [b.name,...b.aliases].some(n =>
+    (' '+value+' ').includes(' '+normalized(n)+' '))).flatMap(b=>[b.name,...b.aliases]);
+  const searchable = value + ' ' + normalized(aliases.join(' '));
+  const compact = searchable.replaceAll(' ','');
+  const words = searchable.split(' ');
+  return normalized(query).split(' ').every(word =>
+    word.length <= 2 ? words.includes(word) : searchable.includes(word) || compact.includes(word));
+}
+function category(item,today,clock) {
+  if(item.kind==='result') return 'winners';
+  if(!item.end) return 'unknown';
+  if(item.end<today || (item.end===today && item.endTime && clock>=item.endTime)) return 'archive';
+  if(item.start>today || (item.rounds?.length && !item.rounds.some(r=>r.start<=today && today<=r.end))) return 'upcoming';
+  return item.start ? 'active' : 'dated';
+}
+
+export {matches,category};

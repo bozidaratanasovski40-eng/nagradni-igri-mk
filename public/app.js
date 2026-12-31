@@ -1,20 +1,8 @@
+import {matches,category} from './search.mjs';
+let brands=[];
 const $ = selector => document.querySelector(selector);
 const localDay = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Skopje',year:'numeric',month:'2-digit',day:'2-digit'});
 const dateLabel = day => day.split('-').reverse().join('.');
-const letters = Object.fromEntries([...('абвгдѓежзијклљмнњопрстќуфхцчџш')].map((ch,index) =>
-  [ch,'a b v g d gj e zh z i j k l lj m n nj o p r s t kj u f h c ch dz sh'.split(' ')[index]]));
-function normalized(text) {
-  return [...String(text).toLowerCase()].map(ch => letters[ch] ?? ch).join('')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-}
-let brands = [];
-function matches(text,query) {
-  const value = normalized(text);
-  const aliases = brands.filter(b => [b.name,...b.aliases].some(n =>
-    (' '+value+' ').includes(' '+normalized(n)+' '))).flatMap(b=>[b.name,...b.aliases]);
-  const searchable = value + ' ' + normalized(aliases.join(' '));
-  return normalized(query).split(' ').every(word => searchable.includes(word));
-}
 function state(game,today) {
   if (game.end < today) return ['Истечена','ended'];
   if (game.start > today) return ['Претстојна','upcoming'];
@@ -24,8 +12,8 @@ function state(game,today) {
   return ['Активна','active'];
 }
 function drawFeature(today) {
-  const game = games.find(g=>g.id==='dinev-4u-2026' && g.start<=today && today<=g.end) ||
-    games.find(g=>g.banner && g.start<=today && today<=g.end);
+  const game = games.find(g=>g.id==='dinev-4u-2026' && category(g,today,skopjeClock())==='active') ||
+    games.find(g=>g.banner && category(g,today,skopjeClock())==='active');
   const area = $('#feature');
   area.hidden = !game || tab !== 'active' || Boolean($('#search').value.trim());
   if (area.hidden) return;
@@ -46,7 +34,7 @@ async function initBrands() {
 }
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
-const labels = {active:'Активни',archive:'Завршени',winners:'Објави за добитници',unknown:'Непотврден рок',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
+const labels = {all:'Сите',active:'Активни',archive:'Завршени',winners:'Објави за добитници',unknown:'Непотврден рок',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
 function currentTab() {
   const hash=location.hash.slice(1);
   return hash==='discoveries' ? 'unknown' : Object.hasOwn(labels,hash) ? hash : 'active';
@@ -62,7 +50,12 @@ const publisherLogos = {
 };
 let discoveries = [];
 function key(url) {
-  try { return decodeURI(new URL(url).href).replace(/\/$/,''); } catch { return url; }
+  try {
+    const parsed=new URL(url);
+    for(const name of [...parsed.searchParams.keys()]) if(/^(utm_|fbclid$|gclid$)/i.test(name)) parsed.searchParams.delete(name);
+    if(parsed.hostname==='stb.com.mk') parsed.pathname=parsed.pathname.replace('/naselenie/karticki/','/karticki/');
+    if(parsed.hostname==='dinevsnacks.com') parsed.pathname=parsed.pathname.replace('/vkusi-ja-srekjata/registracija/','/vkusi-ja-srekjata/pravila/');
+    return decodeURI(parsed.href).replace(/\/$/,''); } catch { return url; }
 }
 function discoveryTitle(item) {
   const title = (item.pageTitle || item.title).replace(/\s+/g,' ').trim()
@@ -84,24 +77,18 @@ function catalogue() {
   const urls = new Set(discoveries.map(item => item.url));
   const leads=discoveries.filter(item=>{
     if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;
+    if (/^(Novosti Archive - jana|Известување за правила на пополнување на стари изданија)/i.test(item.pageTitle || item.title)) return false;
     if (item.source === 'vivaks.com.mk' && decodeURI(item.url).endsWith('/Новости_и_настани.aspx')) return false;
     if (item.source === 'news.google.com' && !/македонија|скопје|north macedonia|skopje|maqedoni|\.mk\b|наградна игра/i.test(item.title)) return false;
     const local = item.url.replace('pivaraskopje.com.mk/en/prize_game/', 'pivaraskopje.com.mk/prize_game/');
     if (item.url !== local && urls.has(local) && !saved.has(item.url)) return false;
-    return item.kind==='result' || !known.has(key(item.url));
+    return saved.has(item.url) || item.kind==='result' || !known.has(key(item.url));
   });
   return [...games,...leads.map(item=>({
     ...item, id:item.url, brand:item.source,
     title:discoveryTitle(item),
     isLead:true, linkLabel:'Отвори ја објавата'
   }))];
-}
-function category(item,today,clock) {
-  if(item.kind==='result') return 'winners';
-  if(!item.end) return 'unknown';
-  if(item.end<today || (item.end===today && item.endTime && clock>item.endTime)) return 'archive';
-  if(item.start>today || (item.rounds?.length && !item.rounds.some(r=>r.start<=today && today<=r.end))) return 'upcoming';
-  return item.start ? 'active' : 'dated';
 }
 function statusFor(item,group,today) {
   if(group==='winners') return ['Објава за добитници','winner'];
@@ -132,9 +119,13 @@ function skopjeClock() {
 function updateTabs(items,today,clock) {
   for(const button of document.querySelectorAll('nav button')) {
     const name=button.dataset.tab;
-    const count=items.filter(item=>name==='saved'?saved.has(item.id):category(item,today,clock)===name).length;
-    button.textContent=labels[name]+' · '+count;
-    button.hidden=['dated','upcoming'].includes(name) && !count && tab!==name;
+    const count=name==="all"?items.length:items.filter(item=>name==='saved'?saved.has(item.id):category(item,today,clock)===name).length;
+    button.textContent=labels[name];
+    const total=document.createElement('span');
+    total.textContent=count;
+    button.append(total);
+    if(name==='all') button.hidden=!$('#search').value.trim() && tab!=='all';
+    else button.hidden=['dated','upcoming'].includes(name) && !count && tab!==name;
     button.setAttribute('aria-pressed',String(tab===name));
   }
 }
@@ -166,7 +157,7 @@ function validFeed(items) {
 let refreshing = false;
 let refreshedAt = 0;
 async function refreshFeed() {
-  if (!native || refreshing || Date.now() - refreshedAt < 300000) return;
+  if (refreshing || Date.now() - refreshedAt < 300000) return;
   refreshing = true;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
@@ -229,12 +220,19 @@ function render() {
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
   drawFeature(today);
   const all=catalogue(),clock=skopjeClock();
-  updateTabs(all,today,clock);
-  const filtered=all.filter(game=>(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab)
-    && matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt].filter(Boolean).join(' '),query))
+  const results=all.filter(game=>matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt,
+    game.isLead && new URL(game.url).hostname.split('.')[0]].filter(Boolean).join(' '),query,brands));
+  updateTabs(results,today,clock);
+  const filtered=results.filter(game=>tab==='all'||(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab))
     .sort((a,b)=>tab==='archive'?(b.end||'').localeCompare(a.end||''):(a.end||'9999').localeCompare(b.end||'9999'));
   $('#cards').replaceChildren();
   $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
+  if(!filtered.length && query && results.length) {
+    const more=document.createElement('button');
+    more.textContent='Прикажи ги сите резултати ('+results.length+')';
+    more.onclick=()=>document.querySelector('[data-tab=all]').click();
+    $('#status').append(' ',more);
+  }
   for(const game of filtered) {
     const card=$('#ticket').content.cloneNode(true);
     const group=category(game,today,clock);
@@ -287,7 +285,13 @@ try {
   }
   document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tab === tab)));
   void initBrands().catch(()=>{ /* Search still works without aliases. */ });
-  $('#search').oninput = render;
+  $('#search').oninput = () => {
+    if(tab!=='saved') {
+      tab=$('#search').value.trim()?'all':tab==='all'?'active':tab;
+      history.replaceState(null,'','#'+tab);
+    }
+    render();
+  };
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
     tab = button.dataset.tab;
     history.replaceState(null,'','#'+tab);
@@ -298,7 +302,7 @@ try {
   try { await loadDiscoveries('discoveries.json'); } catch {}
   try {
     const cached = JSON.parse(localStorage.getItem('dobivka.discoveries'));
-    if (Array.isArray(cached) && cached.length > discoveries.length && cached.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) {
+    if (Array.isArray(cached) && cached.length && cached.reduce((m,x)=>x.lastSeen>m?x.lastSeen:m,'') > discoveries.reduce((m,x)=>x.lastSeen>m?x.lastSeen:m,'') && cached.every(i => typeof i?.title === 'string' && typeof i.source === 'string' && /^https:\/\//.test(i.url))) {
       discoveries = cached;
     
       render();
@@ -308,6 +312,6 @@ try {
   void refreshFeed();
   window.addEventListener('hashchange',()=>{tab=currentTab();render();});
   window.addEventListener('pageshow',render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); void refreshDiscoveries(); } });
 } catch { $('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
 if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);

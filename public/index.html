@@ -5,7 +5,16 @@
 <link rel="stylesheet" href="bootstrap-nav.css">
 <link rel="stylesheet" href="lottery.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="./"><span aria-hidden="true">✦</span> Добивка</a><span class="region">Северна Македонија</span></header>
+<body><header><a class="logo" href="./"><span aria-hidden="true">✦</span> Добивка</a><button id="settings" aria-label="Поставки и информации" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
+<dialog id="options" aria-labelledby="options-title">
+<form method="dialog"><h2 id="options-title">Поставки</h2><button aria-label="Затвори">×</button></form>
+<h3>Нови наградни игри</h3>
+<p id="notice" role="status">Известувањата сè уште не се достапни на овој уред.</p>
+<button id="alerts" hidden>Вклучи известувања</button>
+<a href="privacy.html">Политика за приватност ↗</a>
+<a href="terms.html">Услови за користење ↗</a>
+<small>Добивка · Северна Македонија</small></dialog>
+<script type="module" src="preferences.js"></script>
 <main>
 <div class="nav nav-pills nav-fill" id="sections" role="navigation" aria-label="Категории">
   <a class="nav-link active" href="#active" aria-current="page">Наградни игри</a>
@@ -15,7 +24,7 @@
 <section id="feature" hidden><div class="feature-copy"><small id="feature-brand"></small><h1 id="feature-title"></h1><p id="feature-prize"></p><button id="feature-open">Види како да учествуваш</button></div><div class="feature-art"><img id="feature-img" alt=""></div></section>
 <section class="directory"><div class="search-row"><h2>Наградни игри</h2><label class="search"><span class="glass" aria-hidden="true"></span><input type="search" id="search" aria-label="Пребарај по бренд, награда или услов" placeholder="Пребарај бренд или награда…"></label></div>
 <nav aria-label="Приказ на игри">
-<button data-tab="active">Активни</button><button data-tab="archive">Завршени</button>
+<button data-tab="all" hidden>Сите</button><button data-tab="active">Активни</button><button data-tab="archive">Завршени</button>
 <button data-tab="winners">Објави за добитници</button><button data-tab="unknown">Непотврден рок</button>
 <button data-tab="upcoming" hidden>Претстојни</button><button data-tab="dated" hidden>Со објавен рок</button>
 <button data-tab="saved">Зачувани</button></nav>
