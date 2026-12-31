@@ -21,11 +21,12 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         title = title.removesuffix(" Детали")
         title = title.replace("arrow icon", "").strip() or slug or parts.hostname
         previous = entries.get(url, {})
+        artwork = {field: previous[field] for field in ("banner", "bannerSource") if field in previous}
         sources = sorted(set(previous.get("foundVia", [])) | {source})
         details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if meta.get(key)}
         if meta.get("check")=="unavailable":
             details.update({k:previous[k] for k in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if k in previous})
-        entries[url] = {**details, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
+        entries[url] = {**details, **artwork, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
 for item in entries.values():

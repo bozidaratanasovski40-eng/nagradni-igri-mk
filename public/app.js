@@ -207,7 +207,14 @@ function render() {
     const img=card.querySelector('img');
     const fallbackMark=card.querySelector('.fallback');
     const fallback=()=>{img.hidden=true;fallbackMark.hidden=false;};
-    if (game.banner && /^banners\/[a-z0-9-]+\.webp$/.test(game.banner)) {
+    if (/^covers\/[a-f0-9]{24}\.webp$/.test(game.banner)) {
+      img.alt='Банер · '+game.title;
+      img.onerror=()=>{
+        img.onerror=fallback;
+        img.src=remotePublic+game.banner;
+      };
+      img.src=game.banner;
+    } else if (game.banner && /^banners\/[a-z0-9-]+\.webp$/.test(game.banner)) {
       img.onerror=fallback; img.src=game.banner; img.alt='Банер · '+game.title;
     } else fallback();
     const [label,cls]=statusFor(game,group,today);
