@@ -54,6 +54,12 @@ function currentTab() {
 let tab = currentTab();
 let games = [];
 let logos = {};
+// Local variants for CSS backgrounds, externally hosted and light-on-dark logos.
+const publisherLogos = {
+  'www.jana-water.com': 'covers/jana.svg',
+  'www.riocaffe.com.mk': 'covers/rio.png',
+  'pivaraskopje.com.mk': 'covers/pivara.png'
+};
 let discoveries = [];
 function key(url) {
   try { return decodeURI(new URL(url).href).replace(/\/$/,''); } catch { return url; }
@@ -189,8 +195,20 @@ function showCover(card, game) {
       choices.push({src:path, logo});
     }
   }
-  add(game.banner, false);
-  add(logos[new URL(game.url).hostname], true);
+  const alternate = game.url.replace('/en/prize_game/', '/prize_game/');
+  const translation = game.banner ? null : discoveries.find(item =>
+    item.banner && item.url.replace('/en/prize_game/', '/prize_game/') === alternate);
+  if (!/\/MenuImages\/|\/oblaci[^/]*\.png/i.test(game.bannerSource || '')) {
+    add(game.banner || translation?.banner, false);
+  }
+  let host = new URL(game.url).hostname;
+  if (!logos[host] && game.foundVia?.length === 1 && /^https:\/\//.test(game.foundVia[0])) {
+    const publisher = brands.find(brand => brand.website === game.foundVia[0]);
+    if (publisher) host = new URL(publisher.website).hostname;
+  }
+  if (publisherLogos[host]) choices.push({src:publisherLogos[host], logo:true});
+  add(logos[host], true);
+  img.referrerPolicy = 'no-referrer';
   function next() {
     const choice = choices.shift();
     if (!choice) {
