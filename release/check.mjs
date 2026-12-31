@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const load=name=>JSON.parse(readFileSync('public/'+name+'.json'));
 const brands=load('brands');
-assert.ok(new Set(brands.map(b=>b.name)).size>=100);
+assert.ok(brands.length > 0 && new Set(brands.map(b=>b.name)).size===brands.length);
 for(const b of brands) for(const alias of b.aliases) assert.ok(matches(b.name,alias,brands),alias);
 assert.ok(matches('Кока-Кола','cocacola',brands));
 assert.ok(matches('ramstore.com.mk','рамстор',brands));

@@ -91,3 +91,23 @@ nav button[aria-pressed=true] span{background:#ffffff26}
   #sections a{font-size:14px}
   header{margin-top:env(safe-area-inset-top)}
 }
+
+.game-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;margin:8px 0 -6px}
+.game-tools>*{background:none;border:0;padding:0 3px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600;min-height:44px;text-decoration:none}
+.game-tools a[target]{flex-basis:100%;justify-content:center;background:#eeecff;color:#4236ae;border-radius:13px}
+.game-tools>*:hover{text-decoration:underline}
+.fresh{display:inline-block;font-size:12px;border-radius:9px;padding:3px 8px;margin-right:7px;color:#084f43;background:#a5f2d7}
+@media(prefers-color-scheme:dark){
+  :root,body:has(#sections){color-scheme:dark;--ink:#f0f0fc;--muted:#bcc0d6;--line:#393952;--paper:#11111d;--green:#bcb6ff}
+  body #sections,.switches,body .participation i,body .instructions,body nav button span,#preview .switches,#preview form button,#options form button{background:#32324a}
+  .search,article,#options,#preview,#settings,nav button,.round,#tickets button,.directory:has(#cards:empty) #status{background:#202035}
+  body #sections .active,nav button[aria-pressed=true],.ticket .save[aria-pressed=true],.sources a:first-child,#alerts,#status button,.logo span{background:#5545cc;color:white}
+  #sections a:hover:not(.active),.switches button[aria-pressed=true]{background:#464562;color:white}
+  body .ticket .brand,.lottery-links a,.catalogue-note a,#position,#history h3,#preview .preview-actions a{color:#c7c1ff}
+  .ticket .save,.step{color:#4337ad}
+  .stage .viewer{background:#383952}
+  .draws article{background:transparent}
+  .feature-copy button{background:#dedcff}
+  .search input::placeholder{color:#bbbcd3}
+}
+.ticket .game-tools a:not([target]){color:var(--muted);font-weight:600}

@@ -98,11 +98,12 @@ function statusFor(item,group,today) {
   if(group==='upcoming') return ['Претстојна','upcoming'];
   return state(item,today);
 }
-function setupSave(button,game) {
+function setupSave(button,game,reminder) {
   function sync() {
     const selected=saved.has(game.id);
     button.querySelector('span').textContent=selected?'Зачувано':'Зачувај';
     button.setAttribute('aria-label',(selected?'Отстрани од зачувани: ':'Зачувај: ')+game.title);
+    reminder.hidden=!selected;
     button.title = button.getAttribute('aria-label');
     button.setAttribute('aria-pressed',String(selected));
   }
@@ -180,7 +181,8 @@ function showCover(card, game) {
   const fallback = card.querySelector('.fallback');
   const choices = [];
   function add(path, logo) {
-    if (/^covers\/[a-f0-9]{24}\.webp$/.test(path)) {
+    if (!game.isLead && /^https:\/\//.test(path)) choices.push({src:path,logo});
+    else if (/^covers\/[a-f0-9]{24}\.webp$/.test(path)) {
       choices.push({src:path, logo}, {src:remotePublic+path, logo});
     } else if (/^banners\/[a-z0-9-]+\.webp$/.test(path)) {
       choices.push({src:path, logo});
@@ -258,7 +260,8 @@ function render() {
     if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
       const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
     }
-    setupSave(card.querySelector('.save'),game);
+    const reminder=actions(article,game,today,group);
+    setupSave(card.querySelector('.save'),game,reminder);
     $('#cards').append(card);
   }
 }
@@ -315,3 +318,47 @@ try {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); void refreshDiscoveries(); } });
 } catch { $('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
 if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
+
+function actions(article,game,today,group){
+  const age=(Date.parse(today)-Date.parse(game.firstSeen))/86400000;
+  if(age>=0 && age<3 && !['archive','winners'].includes(group)){
+    const badge=document.createElement('span');
+    badge.className='fresh';
+    badge.textContent='Ново';
+    article.querySelector('.brand').prepend(badge);
+  }
+  const tools=document.createElement('div');
+  tools.className='game-tools';
+  article.querySelector('.body').append(tools);
+  function control(tag,label,path){
+    const node=document.createElement(tag);
+    node.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
+    node.append(label);
+    tools.append(node);
+    return node;
+  }
+  const share=control('button','Сподели','M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2');
+  share.onclick=async()=>{
+    try{
+      if(navigator.share)return await navigator.share({text:game.title,url:game.url});
+    }catch(e){if(e.name==='AbortError')return}
+    try{
+      await navigator.clipboard.writeText(game.url);
+      share.lastChild.textContent='Копирано';
+      setTimeout(()=>share.lastChild.textContent='Сподели',2200);
+    }catch{prompt('Копирај ја врската',game.url)}
+  };
+  const report=control('a','Пријави грешка','M5 21V4h8l2 3h6v10h-8l-2-3H5');
+  report.href='mailto:bozidar.atanasovski@hotmail.com?subject='+encodeURIComponent('Добивка · Исправка')+'&body='+encodeURIComponent(game.title+'\n'+game.url+'\n\nОпис на грешката:\n');
+  if(!game.end||group==='archive'||group==='winners')return {};
+  const remind=control('a','Додај во календар','M3 5h18v16H3zM7 3v4m10-4v4M3 10h18');
+  const next=new Date(Date.parse(game.end)+86400000).toISOString().slice(0,10);
+  remind.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
+    action:'TEMPLATE',text:'Краен рок · '+game.title,
+    dates:(game.end+'/'+next).replaceAll('-',''),
+    details:[game.endTime,game.url].filter(Boolean).join('\n')
+  });
+  remind.target='_blank';
+  remind.rel='noreferrer';
+  return remind;
+}

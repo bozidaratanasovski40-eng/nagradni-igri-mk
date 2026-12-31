@@ -32,3 +32,15 @@ Candidate records retain the source links, latest sighting, and page-check resul
 The crawler checks article headings and body text, labelled start/end fields, explicit campaign rounds, and same-publisher links to text-based PDF rules. Install Poppler (pdftotext) for local PDF parsing. Each extracted deadline includes its source and a short excerpt. Missing years are inferred only from an explicit range end. Conflicting periods, unreadable pages and image-only documents can remain unresolved.
 
 The app separates active games, finished games, winner posts and unresolved deadlines. Saved items retain their original status. Upcoming periods and entries with only a future closing date have their own filters when populated. Status uses Skopje time and honors stated end times to the minute.
+
+## Private editor in WSL
+
+Use Node 22+ from the project root. Run `npm run admin` for a no-write sandbox or `npm run admin:publish` for the editor connected to main. Open the private 127.0.0.1 link printed in the terminal, including its fragment. Keep the link private. Stop the server with Ctrl+C. Never expose this port to the internet. Admin files stay outside public and the mobile bundle.
+
+Live mode uses a temporary clone, your Git author configuration and the HTTPS credentials available to Git in WSL. Start a fresh session to load new crawler commits. Drafts live in the browser tab until published. Undo works before publishing. Publishing validates and pushes one commit to main. If main advances, Git rejects the push. Copy any draft edits before restarting.
+
+Review contains raw discoveries, including those currently displayed as unreviewed in the app. Approval requires a source, dates, brand, prize and participation details. Merge keeps the selected reviewed campaign and suppresses the other URL. Reject also suppresses that URL on future crawls. Decisions and crawler summaries are tracked in the repository. Do not put sensitive data in them. Pausing a company skips its targeted searches. Shared websites and general searches can still find it.
+
+Crawler shows the last 30 recorded days after successful publication. Failed hosts are distinct domains with request errors. A failed workflow that never publishes needs checking in Actions. Existing listings have no inferred discovery date.
+
+Notify requires ONESIGNAL_APP_ID and ONESIGNAL_KEY in the local process environment and a configured native client. Never commit keys. Manual alerts go to all subscribers after confirmation. Check automatic alerts before sending manually to avoid duplicates.

@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dobivka · Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;background:#f5f6fc;color:#212340;font:15px/1.5 system-ui;padding:24px}
+header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{letter-spacing:-1px;font-size:25px}small,#mode{color:#606382}
+button,input,textarea,select{font:inherit;padding:10px 14px;border:1px solid #dde0ee;border-radius:13px;background:white;color:inherit;max-width:100%}
+button{font-weight:630;cursor:pointer}button:hover{border-color:#5847cf}button:disabled{opacity:.5;cursor:default}
+.primary,nav .selected{color:white;background:#5045cb;border-color:#5045cb}
+nav{margin:26px 0 16px}.bar{margin-bottom:14px}#query,.text{flex:1;min-width:180px;overflow-wrap:anywhere}
+.row{padding:18px;background:white;border-bottom:1px solid #ebeaf5}
+#rows{border-radius:18px;overflow:hidden}a{color:#5141ae}strong,small{display:block}
+dialog{border:0;border-radius:22px;color:inherit;width:min(95%,650px);padding:24px}dialog::backdrop{background:#121132aa}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}label>*{display:block;width:100%;margin-top:4px;font-size:15px;font-weight:400}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+#metrics div{background:#e8e7fe;color:#3b3487;border-radius:18px;padding:16px}#metrics strong{font-size:26px}
+#metrics div:first-child{background:#4036aa;color:white}#feedback{color:#4236a5;font-weight:600}
+@media(max-width:600px){body{padding:12px}.text{flex-basis:100%}button{font-size:14px}}
+</style>
+<header><div><h1>✦ Добивка / Editor</h1><div id="mode"></div></div><div class="bar"><button id="undo">Undo</button><button id="publish" class="primary">Publish</button></div></header>
+<div id="feedback" role="status"></div><section id="metrics"></section>
+<nav></nav><div class="bar"><input type="search" placeholder="Search title, company or source" id="query"><button id="add">+ Campaign</button></div>
+<div id="rows"></div>
+<dialog><form><h2></h2><div id="fields"></div><div class="bar"><button class="primary">Save draft</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script type="module">
+const token=location.hash.slice(1)||sessionStorage.getItem('editor');
+if(!token){document.body.textContent='Open the private link printed by the editor.';throw Error('Missing session')}
+sessionStorage.setItem('editor',token);
+history.replaceState(null,'','/');
+const $=s=>document.querySelector(s), dialog=$('dialog');
+async function api(path,data){
+ const response=await fetch('/'+path,{method:data?'POST':'GET',headers:{'X-Admin':token},body:data?JSON.stringify(data):undefined});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error);
+ return result;
+}
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Skopje'});
+let state=await api('state'),tab='Review',stack=[];
+const el=(parent,tag,text,cls='')=>{
+ const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;
+};
+function button(parent,text,action,cls){
+ const b=el(parent,'button',text,cls);b.type='button';b.onclick=action;return b;
+}
+function change(fn){stack.push(structuredClone(state));fn();$('#feedback').textContent='';render()}
+$('#undo').onclick=()=>{state=stack.pop();render()};
+$('#query').oninput=render;
+$('#cancel').onclick=()=>dialog.close();
+window.onbeforeunload=e=>{if(stack.length){e.preventDefault();e.returnValue=''}};
+function edit(title,items,save){
+ $('h2').textContent=title;$('#fields').replaceChildren();
+ for(const [name,label,value,type='text',optional] of items){
+   const field=el($('#fields'),'label',label);
+   const input=el(field,type==='long'?'textarea':type==='select'?'select':'input','');
+   if(type==='select')for(const g of state.games)el(input,'option',g.title+' · '+g.end).value=g.id;
+   else {if(type!=='long')input.type=type;input.value=value||'';if(type==='long')input.rows=3}
+   input.name=name;input.required=!optional;
+ }
+ $('form').onsubmit=e=>{
+   e.preventDefault();
+   const data=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
+   if(data.start>data.end)return alert('End must follow start');
+   if(data.url && state.games.some(g=>g.url===data.url && g!==items.original))return alert('URL already exists. Merge instead.');
+   change(()=>save(data));dialog.close();
+ };
+ dialog.showModal();
+}
+function decide(g,action,target){state.decisions.push({url:g.url,action,target})}
+function campaign(g={},lead=false){
+ const fields=[['title','Game',g.pageTitle||g.title],['brand','Company',g.brand||g.source],['url','Official HTTPS link',g.url,'url'],['start','Start',g.start,'date'],['end','Deadline',g.end,'date'],['prize','Prize',g.prize,'long'],['entry','Participation',g.entry,'long'],['banner','Artwork · HTTPS or bundled image path',g.banner,'text',true]];
+ fields.original=g;
+ edit(lead?'Review and approve':'Campaign',fields,data=>{
+  const id=g.id||crypto.randomUUID();
+  const game={...data,id,checked:today,linkLabel:g.linkLabel||'Официјална објава'};
+  if(g.id)Object.assign(g,game);
+  else state.games.unshift({...game,firstSeen:today});
+  if(lead)decide(g,'approved',id);
+ });
+}
+function brand(b){
+ edit('Monitored company',[['name','Company',b?.name],['website','Website',b?.website,'url'],['aliases','Aliases, comma separated',b?.aliases.join(', '),'text',true]],data=>{
+  data.aliases=data.aliases.split(',').map(s=>s.trim()).filter(Boolean);
+  if(b)Object.assign(b,data);else state.brands.unshift(data);
+ });
+}
+function render(){
+ const {leads,games,brands,decisions,stats,live,push}=state;
+ const queue=leads.filter(g=>!decisions.some(d=>d.url===g.url));
+ $('#mode').textContent=(live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
+ $('#undo').disabled=!stack.length;$('#publish').disabled=!stack.length;
+ $('#publish').textContent=live?'Publish to GitHub':'Validate draft';
+ $('#metrics').replaceChildren();
+ for(const [label,count] of [['To review',queue.length],['Reviewed',games.length],['Monitoring',brands.filter(b=>!b.paused).length],['New on latest run',stats[0]?.new??'—'],['Failed hosts',stats[0]?.failed.length??'—']]){
+  const box=el($('#metrics'),'div','');el(box,'strong',count);el(box,'span',label);
+ }
+ $('nav').replaceChildren();
+ for(const name of ['Review','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
+ $('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
+ $('#add').onclick=()=>tab==='Companies'?brand():campaign();
+ const rows=$('#rows');rows.replaceChildren();
+ const list={Review:queue,Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions}[tab];
+ for(const g of list){
+  if(!JSON.stringify(g).toLowerCase().includes($('#query').value.toLowerCase()))continue;
+  const row=el(rows,'div','','row'),text=el(row,'div','','text');
+  el(text,'strong',g.name||g.pageTitle||g.title||g.date||g.action);
+  if(tab==='Crawler'){
+    el(text,'small',g.sites+' checks · '+g.new+' new · '+g.seen+' seen · '+g.failed.length+' failed hosts');
+    el(text,'div',g.failed.join(', '));continue;
+  }
+  const url=g.url||g.website;
+  if(url?.startsWith('https://')){
+    const a=el(text,'a',new URL(url).hostname+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';
+  }
+  if(tab==='Review'){
+    el(text,'small',[g.kind,g.start,g.end].filter(Boolean).join(' · '));
+    button(row,'Review',()=>campaign(g,true),'primary');
+    button(row,'Merge',()=>edit('Keep existing campaign and suppress duplicate',[['target','Keep campaign','','select']],d=>decide(g,'merged',d.target)));
+    button(row,'Reject',()=>change(()=>decide(g,'rejected')));
+  }else if(tab==='Campaigns'){
+    el(text,'small',g.brand+' · '+g.start+' – '+g.end);
+    button(row,'Edit',()=>campaign(g));
+    if(g.start<=today&&today<=g.end){
+      const send=button(row,'Notify',async()=>{
+        if(!confirm('Send this title to all subscribers? '+g.title))return;
+        send.disabled=true;
+        try{await api('notify',{id:g.id,confirm:true});alert('Accepted by OneSignal')}catch{alert('Check OneSignal before retrying')}
+      });
+      send.disabled=!push||!live||!!stack.length;send.title='Requires published changes and OneSignal credentials';
+    }
+  }else if(tab==='Companies'){
+    button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
+  }else el(text,'small',games.find(x=>x.id===g.target)?.title||g.url);
+ }
+ if(!rows.children.length)el(rows,'div',tab==='Crawler'?'No reports yet. The next successful crawl will record the first summary.':'No matching records','row');
+}
+$('#publish').onclick=async()=>{
+ if(state.live&&!confirm('Publish all edits to main? New active games can trigger automatic alerts.'))return;
+ document.body.inert=true;
+ try{
+   const result=await api('publish',state);
+   if(!result.preview){stack=[];state=await api('state');render()}
+   $('#feedback').textContent=result.preview?'Draft validated. No files changed.':'Published · '+result.commit;
+ }catch(e){$('#feedback').textContent=e.message}
+ finally{document.body.inert=false}
+};
+render();
+</script></html>

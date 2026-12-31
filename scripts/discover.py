@@ -16,6 +16,7 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
 BRANDS = json.loads(Path("public/brands.json").read_text())
+BRANDS = [b for b in BRANDS if not b.get("paused")]
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
 SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}

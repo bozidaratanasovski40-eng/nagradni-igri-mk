@@ -6,6 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "admin": "node admin/server.mjs",
+    "admin:publish": "node admin/server.mjs --publish",
     "android": "node scripts/mobile.mjs android",
     "ios": "node scripts/mobile.mjs ios"
   },

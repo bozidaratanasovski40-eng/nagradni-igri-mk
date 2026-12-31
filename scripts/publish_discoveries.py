@@ -7,7 +7,10 @@ from urllib.parse import unquote, urlsplit
 
 path = Path("public/discoveries.json")
 entries = {item["url"]: item for item in json.loads(path.read_text())} if path.exists() else {}
-for source, report in json.loads(Path("review.json").read_text()).items():
+before = set(entries)
+blocked = {row["url"] for row in json.loads(Path("admin/decisions.json").read_text())}
+reports = json.loads(Path("review.json").read_text())
+for source, report in reports.items():
     for url, candidate in report.get("candidates", {}).items():
         meta = candidate if isinstance(candidate, dict) else {}
         label = meta.get("title", "") if meta else candidate
@@ -21,7 +24,7 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         title = title.removesuffix(" Детали")
         title = title.replace("arrow icon", "").strip() or slug or parts.hostname
         previous = entries.get(url, {})
-        artwork = {field: previous[field] for field in ("banner", "bannerSource") if field in previous}
+        artwork = {field: previous[field] for field in ("banner", "bannerSource", "firstSeen") if field in previous}
         sources = sorted(set(previous.get("foundVia", [])) | {source})
         details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if meta.get(key)}
         if meta.get("check")=="unavailable":
@@ -29,6 +32,20 @@ for source, report in json.loads(Path("review.json").read_text()).items():
         entries[url] = {**details, **artwork, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
+for url in blocked:
+    entries.pop(url, None)
+today = date.today().isoformat()
+for url, item in entries.items():
+    if url not in before:
+        item["firstSeen"] = today
+stats = Path("admin/stats.json")
+days = json.loads(stats.read_text()) if stats.exists() else []
+summary = {"date": today, "sites": len(reports),
+           "new": len(set(entries) - before) + sum(row["new"] for row in days if row["date"] == today),
+           "seen": sum(item.get("lastSeen") == today for item in entries.values()),
+           "failed": sorted({urlsplit(url).hostname for url, row in reports.items() if row.get("error") and urlsplit(url).hostname})}
+days = [summary] + [row for row in days if row["date"] != today]
+stats.write_text(json.dumps(days[:30], indent=2) + "\n")
 for item in entries.values():
     fill_title_period(item, item.get("title"), item.get("pageTitle"))
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
