@@ -70,13 +70,13 @@ def extract(blocks):
         text=" ".join(block.split())
         text = re.sub(r"(?<=\d)\s*([./])\s*(?=\d)", r"\1", text)
         # Rules often put a start time and an explanatory clause between both dates.
-        long_range=re.search(rf"(?:играта|наградната игра) започнува (?:на |од )?({FULL}).{{0,90}}?(?:ќе трае до|завршува на)\s*({FULL})",text,re.I)
+        long_range=re.search(rf"(?:играта|наградната игра) (?:ќе )?(?:започнува|започне|почнува) (?:на |од )?({FULL}).{{0,90}}?(?:(?:ќе )?трае до|завршува на|ќе заврши на)\s*({FULL})",text,re.I)
         if long_range:
             try:
                 start,end=map(parse_date,long_range.groups())
                 if start<=end:
                     evidence={"start":start.isoformat(),"end":end.isoformat(),"dateExcerpt":text[long_range.start():long_range.end()+40]}
-                    clock=re.match(r"\s*(?:година\s*)?(?:до|во)\s*([01]?\d|2[0-3]):([0-5]\d)",text[long_range.end():],re.I)
+                    clock=re.match(r"\s*\.?\s*(?:година\s*)?(?:до|во)\s*([01]?\d|2[0-3]):([0-5]\d)",text[long_range.end():],re.I)
                     if clock:evidence["endTime"]=clock.group(1).zfill(2)+":"+clock.group(2)
                     choices.append(evidence)
             except ValueError: pass

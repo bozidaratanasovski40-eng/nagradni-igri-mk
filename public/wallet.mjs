@@ -1,3 +1,4 @@
+import {ask,notify,calendar} from './ui.mjs';
 import {scanner} from './scan.mjs';
 import {tr} from './language.mjs';
 import {instant,receiptFields,containsCode,aggregate,checkCodes} from './planner.mjs';
@@ -27,7 +28,7 @@ function transaction(id,change){
 }
 export const removeReceipts=id=>transaction(id,()=>[]);
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Skopje'}).format(new Date());
-const fail=()=>alert(tr('Неуспешно зачувување. Проверете го просторот на уредот.','Ruajtja dështoi. Kontrollo hapësirën në pajisje.'));
+const fail=()=>notify(tr('Неуспешно зачувување. Проверете го просторот на уредот.','Ruajtja dështoi. Kontrollo hapësirën në pajisje.'));
 function add(parent,tag,text='',cls=''){
  const el=document.createElement(tag);
  el.textContent=text;el.className=cls;parent.append(el);return el;
@@ -176,7 +177,7 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
   }
   button(card,tr('Измени','Ndrysho'),()=>edit(r));
   button(card,tr('Избриши','Fshi'),async()=>{
-   if(!confirm(tr('Избриши го записот?','Fshi regjistrimin?')))return;
+   if(!await ask(tr('Избриши го записот?','Fshi regjistrimin?')))return;
    await transaction(id,old=>old.filter(x=>x.key!==r.key));redraw();
   });
  }

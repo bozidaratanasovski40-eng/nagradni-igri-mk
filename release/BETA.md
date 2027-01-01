@@ -1,0 +1,37 @@
+# Добивка · private beta
+
+## Server setup
+
+Use a Linux server with Docker Engine, Compose v2, Git, OpenSSL, curl, flock and a read-only GitHub deploy key. A starting size of 2 vCPUs and 4 GB RAM is reasonable for the web/API beta. Discovery runs separately on GitHub Actions. Set the hostname's DNS A record to the server, remove any incorrect AAAA record and open TCP 80/443. Restrict SSH to administrators. Keep port 8080 on loopback.
+
+```bash
+git clone git@github.com:bozidaratanasovski40-eng/nagradni-igri-mk.git
+cd nagradni-igri-mk
+bash release/beta.sh beta.example.com
+```
+
+Replace beta.example.com with your hostname. Caddy provisions HTTPS. The script generates local credentials once and checks both the public 401 and authenticated feed. Use username tester. Retrieve its password from ~/.dobivka-beta/HOSTNAME/tester on the server. Save the secrets securely outside the server. Never commit or send them in chat. The private gateway blocks the admin API and strips Authorization. Leave cloud sign-in disabled in this configuration. For admin access tunnel port 8080 over SSH, open /dashboard.html and use ADMIN_TOKEN from .env.
+
+After a successful deployment run bash release/update.sh from the repository on an hourly system timer or cron, e.g.
+
+```
+27 * * * * cd /home/deploy/nagradni-igri-mk && bash release/update.sh >> "$HOME/dobivka-update.log" 2>&1
+```
+
+Adjust the path. Monitor the log. This job accepts only generated content changes on main and takes a PostgreSQL snapshot before updates. When code changes, inspect git diff HEAD origin/main, pull with git pull --ff-only and rerun beta.sh. If a build fails after the pull, rerun beta.sh after fixing the cause. To roll back, check out the prior working commit and rerun beta.sh with the same directory and .env. Never use compose down -v. Keep encrypted off-host backups with retention and test pg_restore into an isolated database before release. The update snapshots alone do not protect user data between updates.
+
+## Android
+
+Mobile builds produces a debug APK and an unsigned AAB for mk.dobivka.app. Use a fresh Actions run for each version code. Both artifacts contain the rewards UI only. The private web preview retains Lotto. Leave FEED_URL unset while testing packaged snapshots. No credentials are embedded. Before a connected release, after owner approval, serve read-only feeds and artwork over public HTTPS with Android origin https://localhost allowed. Never point clients at the password-protected beta. Set repository variable FEED_URL to that HTTPS origin, run Mobile builds again and verify updates and offline fallback on a physical Android device.
+
+Download and extract the unsigned artifact. On a trusted machine with JDK 21 run
+
+```bash
+bash release/sign.sh /path/to/app-release.aab --create
+```
+
+Use --create only once. Back up ~/.dobivka/upload.p12 and retain its password separately. On later releases omit --create. Upload only app-release-signed.aab through the Play Console testing track. Check the package ID and version code, publisher verification, content rating, target audience, ads declaration, data safety, contest policies, image permissions and public privacy/support links. Use the rewards description in STORE.md without the Lotto paragraph. Capture current phone screenshots from the shipped build. Verify Macedonian and Albanian text, receipts and restore, external organizer links, camera and notification denial, saved games after an upgrade and airplane mode. Cloud accounts and push providers are optional separate integrations. Do not advertise them in this build.
+
+## Release gate
+
+Keep private until the server test and mobile jobs pass, reviewed dates and direct links are checked, and the owner approves publication. Inspect admin/coverage.json after discovery. Search-only means a search task exists without a direct site. Checked means the site job returned without error. Neither guarantees that all games were found. Investigate reviewedWithoutExactSource, check public/checks.json and review held records before changing the approved feed.

@@ -61,3 +61,5 @@ const winner={winnerHashes:['5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf
 assert.deepEqual(await checkCodes([{code:'12345'}],[winner]),[winner]);
 assert.deepEqual(await checkCodes([{code:'012345'}],[winner]),[]);
 assert.equal(await checkCodes([{code:'12345'}],[]),null);
+assert.equal(prizeMatch({prize:'Подарочна картичка од 5000 денари'},'money'),false);
+assert.equal(prizeMatch({prize:'Парична награда од 5000 денари'},'money'),true);

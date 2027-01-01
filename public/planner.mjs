@@ -22,6 +22,8 @@ const patterns={
 export function prizeMatch(g,key){
   if(!key)return true;
   const text=[g.prize,...(g.prizes||[]).map(p=>p.description),g.title].join(' ').toLowerCase();
+  if(key==='money' && /ваучер|картичк|vauçer|voucher|во вредност/.test(text))
+    return /парична награда|готовина|cash|para në dorë/.test(text);
   return patterns[key]?.test(text)||false;
 }
 export function free(g){

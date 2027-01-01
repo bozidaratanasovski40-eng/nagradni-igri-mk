@@ -1,3 +1,4 @@
+import {ask,notify,calendar} from './ui.mjs';
 import {tr} from './language.mjs';
 const native=window.Capacitor?.isNativePlatform?.();
 const settings=document.querySelector('#options');
@@ -37,8 +38,8 @@ config.then(async c=>{
  scope.textContent=tr('Избери брендови за известувања','Zgjidh markat për njoftime');
  scope.onclick=async()=>{
   const names=JSON.parse(localStorage.getItem('dobivka.personal.v1')||'{}').following||[];
-  const selected=names.length&&confirm(tr('Испрати ги следените брендови за да примаш само нивни известувања? Откажи за повеќе опции.','Dërgo markat e ndjekura për të marrë njoftime vetëm për to? Anulo për opsione të tjera.')+' '+names.join(', '));
-  if(!selected&&!confirm(tr('Примај за сите брендови и отстрани го филтерот од серверот?','Merr për të gjitha markat dhe hiq filtrin nga serveri?')))return;
+  const selected=names.length&&await ask(tr('Испрати ги следените брендови за да примаш само нивни известувања? Откажи за повеќе опции.','Dërgo markat e ndjekura për të marrë njoftime vetëm për to? Anulo për opsione të tjera.')+' '+names.join(', '));
+  if(!selected&&!await ask(tr('Примај за сите брендови и отстрани го филтерот од серверот?','Merr për të gjitha markat dhe hiq filtrin nga serveri?')))return;
   try{
    await post('push',{...sub.toJSON(),brands:selected?names:[]});
    msg.textContent=selected?tr('Избрани брендови · ','Markat e zgjedhura · ')+names.length:tr('Сите брендови','Të gjitha markat');

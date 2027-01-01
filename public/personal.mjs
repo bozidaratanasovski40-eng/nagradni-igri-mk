@@ -1,3 +1,4 @@
+import {ask,notify,calendar} from './ui.mjs';
 import {stats,matchBadge,wallet,overview,removeReceipts} from './wallet.mjs';
 import {sq,tr,t} from './language.mjs';
 import {soon,prizeMatch,free,agenda} from './planner.mjs';
@@ -11,7 +12,7 @@ let data={entries:{},following:[],read:[],muted:[]};
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(data))}
- catch{alert(tr('Не може да се зачува на уредот.','Nuk mund të ruhet në pajisje.'))}
+ catch{notify(tr('Не може да се зачува на уредот.','Nuk mund të ruhet në pajisje.'))}
 }
 const date=d=>d.split('-').reverse().join('.');
 const icon=(path)=>'<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+path+'"/></svg>';
@@ -118,7 +119,7 @@ function edit(id){
  const game=items.find(g=>g.id===id);
  const winners=items.filter(g=>g.kind==='result'&&g.relatedTo===id);
  wallet(body,id,entry,game,winners,()=>show('entries'),async()=>{
-   if(!confirm(tr('Да се избришат учеството и сите сметки за оваа игра?','Të fshihet pjesëmarrja dhe të gjitha faturat?')))return;
+   if(!await ask(tr('Да се избришат учеството и сите сметки за оваа игра?','Të fshihet pjesëmarrja dhe të gjitha faturat?')))return;
    await removeReceipts(id);
    delete data.entries[id];save();refresh();show('entries');
  });
@@ -145,7 +146,7 @@ function show(id){
   if(!Object.keys(data.entries).length)node(body,'p',tr('Означете „Учествував“ на картичката на играта.','Shëno pjesëmarrjen te karta e lojës.'));
  }
  if(id==='calendar'){
-  const events=agenda(items);
+  const events=agenda(items);calendar(body,events);
   let month='';
   for(const event of events){
    const {g,kind,date:d,time}=event;
@@ -154,6 +155,7 @@ function show(id){
     node(body,'h3',tr('Јануари Февруари Март Април Мај Јуни Јули Август Септември Октомври Ноември Декември','Janar Shkurt Mars Prill Maj Qershor Korrik Gusht Shtator Tetor Nëntor Dhjetor').split(' ')[Number(d.slice(5,7))-1]+' '+d.slice(0,4));
    }
    row(g,date(d)+(time?' · '+time:'')+' · '+(kind==='end'?tr('Краен рок','Afati'):types.draw));
+   body.lastElementChild.dataset.day=d;
   }
   if(!events.length)node(body,'p',tr('Нема потврдени датуми.','Nuk ka data të konfirmuara.'));
  }

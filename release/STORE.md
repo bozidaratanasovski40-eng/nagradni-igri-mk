@@ -29,4 +29,4 @@ For optional native alerts configure a dedicated OneSignal project with FCM and 
 
 ## Optional static hosting
 
-Build with docker build -t dobivka -f release/Dockerfile . from the repository root. Test privately with docker run --rm -p 127.0.0.1:8080:8080 dobivka. After release approval use HTTPS at the ingress and rebuild on public asset changes. Verify that the raw GitHub feeds are reachable without credentials from the deployed origin.
+Build with docker build -t dobivka -f release/Dockerfile . from the repository root. Test privately with docker run --rm -p 127.0.0.1:8080:8080 dobivka. After release approval use HTTPS at the ingress and rebuild on public asset changes. Verify the deployed same-origin feeds. For the rewards-only Google Play build follow BETA.md.

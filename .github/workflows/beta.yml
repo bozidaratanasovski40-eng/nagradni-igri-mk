@@ -1,0 +1,30 @@
+name: Private server smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['service/**', 'release/**', 'compose*.yaml', '.github/workflows/beta.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: node service/test.mjs && node service/accounts.test.mjs
+      - name: Check Caddy, PostgreSQL, web and API together
+        run: |
+          set -euo pipefail
+          export DOMAIN=localhost DB_PASS=$(openssl rand -hex 24) ADMIN_TOKEN=$(openssl rand -hex 32)
+          export PREVIEW_HASH=$(echo smoke | docker run --rm -i caddy:2-alpine caddy hash-password)
+          dc=(docker compose -f compose.yaml -f compose.beta.yaml)
+          "${dc[@]}" config --quiet
+          "${dc[@]}" up --build -d --wait --wait-timeout 180
+          curl -fsS http://127.0.0.1:8080/api/config | grep '"version":1'
+          curl -fsS http://127.0.0.1:8080/campaigns.json | node -e 'if(!JSON.parse(require("fs").readFileSync(0)).length)process.exit(1)'
+          test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/)" = 401
+          curl -kfsS -u tester:smoke https://localhost/ui.mjs >/dev/null
+          test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/dashboard.html)" = 404

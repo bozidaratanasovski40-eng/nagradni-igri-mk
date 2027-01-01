@@ -20,7 +20,8 @@
         "publisher": 25
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
   },
   {
     "pageTitle": "Insert Title Here",
@@ -43,7 +44,8 @@
         "publisher": 25
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
   },
   {
     "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
@@ -629,7 +631,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYklYd1VTVkFlbEZ1Y01CWGtxNkJlbWF6RVdqOTFQd1YzVmtCZ1BmLU05UUYwRXpuZEhoa0hKNG9neTVxRm0xaEh1U1JIWXFDSlJ2UGcybkxHXzVkaXZrXzVFMHBLZXhVbmQzTDVBNXM1X2tQN1FYQm84ekNJeDYzNUM2dXJSSWtpVENfSmNkOHVhakYzY0kwMlpUdko2anUwMVI1V1NjR0VhUWdJanFaZUstUnZWazNLR200bDZzZzlRcC15Q2RscG9lUU5qdjhDeXo4bkQ5VDl5cnpu?oc=5",
@@ -647,7 +650,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbXlEZVpwb2dQejJ3QWZWSU5HWjV6b2lQajJxdTh0dW5uc0pwRlZndEVYbl94bEUxM255aUN5RVk3QWo3U1Vxb1dWY09wZXB5cFZYeDdMd1FrV2JxVGNuMzV4cTB1bmpSOHRvLWxUM21MQnhTblU0WUxjMzNSMXV0UGwxZE56cW1hVFl0czRVMEpIeUFfTFNEUzczRUZ5dmZ4RXdpSy01bnNSbTZURGpEajR1LWhrRWRZSGY3bHNPTHF3WmxfUDVwVF9FeWRtcm1QRU9TODhZZjNfMGk0YXlGcA?oc=5",
@@ -665,7 +669,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbHB1Mk5FTGluWDBzQWltcWxNQWJaOEFjWTZiU1RNY19mMVdwa2lGUnhFMU5aT29peG4yV194M1ZIclRQS3NKaGh4dUZfUHVsaFpIWEIyZC1pYnBYckw1UFRoMVBsZXpVUF9WWFh1cWNUdmR2RlZvUnR0TlZTU0hjVVJMelBqenVNVWpoWXNhMzBKaVdEZHRuRXAwYkVGbERFaHA4d2NJWll3QmZDeHRBQ2ZMektMYTdjRXhZUzlQWUtiOEllcEpVTmJFRm1OMzZKUkJ0eU5rclJ0LUVldThIbg?oc=5",
@@ -682,7 +687,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVDVkandKczBVLWhrcVdIWGMyMDdTd3M1UVh5NVFvTkpHVWRlaFV2X2F2NGVJMFIzbERxdW5Id2RFY2hZNldBbUUyRVp6SHNBSURabUtCUFludW16UjlUQlFMaFBlT2tsNk1aT3l2UjBMV2tDSTdLMFNuS3Uyemxmd2owUWhacVkzbi1qcUwyZ0F3YlFvTnVXbEI4MzFNTGVpLU8xMkNONFp4MlFwNk84Q2RCNUlhM1VWWWtBWTBvZUkzRlM3UFdKazAwTllBa1k2ZkE?oc=5",
@@ -700,7 +706,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMnpKa0tpOTJKNVFHMk5BYWRzNTRVdFNFSVdsNW5WY2I5dTVVaFNyQkZrWmQyZE94YWpIMEpBSWo4LXFXNlVfUGZhUUdFUHpfQV92TzFQWVdPRUoyTGRZcmtObW82eEszSGVJa0xxVnVwQzdmM2NBUENObEVRX2tYWC1GV0RkSVpxczljUGhKOVZHRURPT18xc1RGbmNKTFhERHJBSmhaNWN2TDAxLW94cFFmTGNZOUlXOGRfNGV5QWlRNlRZWDFQeHNCaDdKWlVmSEtYZ293bkIyTnVIcXF5bU54eWNpUQ?oc=5",
@@ -718,7 +725,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
@@ -735,7 +743,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORk1hdFJBWkFXcG9xaEF1N1FPbldSUE9seEZhd3J2dmdCbmxva1k4bC0yLUFOTGhDYmd5M3BMN3ROanhHZWZhMk94OXhnbFh0ZjJ0UmdRa0pvR0JyUTlOc2puT29yd2xoS1JlYTF1aTV5T2hvRVVDQ3RaWFdTSDctR0Q2V0ZOLTZaMjhra1pIQlZQWUkyY25ZbU1jMHQ3empnR1pseWcxMTk1S05yUnRPWDJFckdJeVVYT2RoZHpCaGQ1M1Z6eTNOaXU2LVlIV0lJVHc?oc=5",
@@ -752,7 +761,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPM1BnN1dtdkpGZG45TldYdC1HMmhWMmJsTGtuN1Yta2VTb2o4cV9UcmlSV0J4MlB2a2RCZGdFa09Nd3YySHpBLUhGVTJFMEMyeXlXNkZKWlhwMmtELUhkRnFCcFZQVkw3ZUFzdWhwbzVwbjBRYTY3b3BVdjhDTFdvcHZGLWE3bzF6MWRIYmpYdkQ3NTJNVW1TX2hzU3hDRGZqcGlUWW5MdWtLNW1lRW53cFJLX1lOM09ORW1kM2ZTR1VTYXluUVJ2OFR6US1PbExvazRYcnFmYVdya0I4?oc=5",
@@ -769,7 +779,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
   },
   {
     "url": "https://online.fliphtml5.com/juqiw/nagradna-igra-2025_FINAL_FINALflaer/",
@@ -1003,7 +1014,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "translated-copy"
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -1163,7 +1175,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -1186,7 +1199,8 @@
         "unavailable": -30
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
   },
   {
     "prize": "Вкупниот награден фонд на наградната игра изнесува 241.742,00 денари (двесте четриесет и една илјада седумстотини четриесет и два денара). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – мотор Веспа Спринт 50 Е5.",
@@ -1217,7 +1231,8 @@
         "prize": 10
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "translated-copy"
   },
   {
     "start": "2022-07-05",
@@ -1269,7 +1284,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "translated-copy"
   },
   {
     "start": "2021-08-25",
@@ -1322,7 +1338,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "translated-copy"
   },
   {
     "start": "2022-05-16",
@@ -1861,7 +1878,8 @@
         "publisher": 25
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
   },
   {
     "pageTitle": "ТРИ шанси за MacBook – ново наградување од Телекабел",
@@ -2050,7 +2068,8 @@
         "publisher": 25
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "archive-index"
   },
   {
     "pageTitle": "Pravila i uslovi učestvovanja u nagradnom konkursu »Za ramazan ispunjen radošću«",
@@ -2072,7 +2091,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradnem natečaju: Prileti v Planico",
@@ -2094,7 +2114,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri » »Kateri športnik/športnica ti je to sezono najbolj vroč?«, objavljeni dne  5.9. 2024",
@@ -2116,7 +2137,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri: “Zakaj bi zamenjal sonce za sneg in si ogledal tekmo svetovnega pokala v alpskem smučanju  4. 1. 2025, v Kranjski Gori«",
@@ -2138,7 +2160,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Pravila nagradne igre „Argeta food korner“",
@@ -2160,7 +2183,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Splošni pogoji sodelovanja in pravila nagradne igre “Osvoji Argeta Junior nogometno žogo«",
@@ -2182,7 +2206,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "other-market"
   },
   {
     "pageTitle": "Novosti Archive - jana",
@@ -2205,7 +2230,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "archive-index"
   },
   {
     "pageTitle": "Pravila nagradnog natječaja: Najdraže nogometne uspomene",
@@ -2228,7 +2254,8 @@
         "promotion": 20
       }
     },
-    "documentType": "rules"
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
   },
   {
     "pageTitle": "Dorina те носи во чокошопингтерапија",
@@ -2274,7 +2301,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
   },
   {
     "url": "https://www.lig-at.com/LUKOIL-Macedonia/mk/News/News/fudbalskiot-tim-na-lukoil-makedonija-shampion-na_1",
@@ -2291,7 +2319,8 @@
       "score": 0,
       "signals": {}
     },
-    "documentType": "campaign"
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
   },
   {
     "pageTitle": "Како да станете и вие добитник?Добитници",

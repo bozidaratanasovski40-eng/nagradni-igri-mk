@@ -137,7 +137,7 @@ async function loadDraws(url) {
   } catch { /* The bundled results remain available offline. */ }
   finally { showDraws(); }
 }
-const feed = 'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/draws.json';
+const feed = 'draws.json';
 loadDraws('draws.json').then(() => loadDraws(feed));
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && location.hash === '#loto') loadDraws(feed);

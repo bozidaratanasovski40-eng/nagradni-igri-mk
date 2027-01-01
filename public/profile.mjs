@@ -1,3 +1,4 @@
+import {ask,notify,calendar} from './ui.mjs';
 import {tr} from './language.mjs';
 import {config} from './connect.mjs';
 import {snapshot,seal,unlock,limit,merge,restore} from './backup.mjs';
@@ -75,7 +76,7 @@ function review(data){
  el(preview,'p',tr('Спојувањето ги задржува локалните измени при судир. Замената ги брише тековните записи.','Bashkimi ruan ndryshimet lokale në konflikt. Zëvendësimi fshin të dhënat aktuale.'));
  action(preview,tr('Спој со моите податоци','Bashko me të dhënat e mia'),async()=>{await restore(merge(await snapshot(),data));location.reload()},'primary');
  action(preview,tr('Замени на уредот','Zëvendëso në pajisje'),async()=>{
-  if(!confirm(tr('Да се заменат сите локални записи?','Të zëvendësohen të gjitha të dhënat lokale?')))return;
+  if(!await ask(tr('Да се заменат сите локални записи?','Të zëvendësohen të gjitha të dhënat lokale?')))return;
   await restore(data);location.reload();
  });
  preview.scrollIntoView({block:'nearest'});
@@ -89,7 +90,7 @@ const inspect=action(vault,tr('Провери копија','Kontrollo kopjen'),
 });
 file.parentElement.after(inspect);
 action(dialog,tr('Избриши локален профил и сметки','Fshi profilin lokal dhe faturat'),async()=>{
- if(!confirm(tr('Ќе се избришат сите локални учества, сметки, избори и зачувани игри. Продолжи?','Do të fshihen pjesëmarrjet, faturat dhe zgjedhjet lokale. Vazhdo?')))return;
+ if(!await ask(tr('Ќе се избришат сите локални учества, сметки, избори и зачувани игри. Продолжи?','Do të fshihen pjesëmarrjet, faturat dhe zgjedhjet lokale. Vazhdo?')))return;
  await restore({personal:{entries:{},following:[],read:[],muted:[]},nickname:'',wallet:[],saved:[],locale:'mk'});location.reload();
 },'danger');
 dialog.onclose=()=>{
@@ -153,7 +154,7 @@ async function account(auth){
   const local=await snapshot();
   const data=file?merge(local,await unlock(file,pass)):local;
   if(!file)confirmSecret();
-  if(!confirm((session.user.email||user)+' · '+tr('Спој и испрати шифрирана копија со сметките? Локалните измени имаат предност. Избришани записи може да се вратат.','Bashko dhe ngarko kopjen e enkriptuar me faturat? Ndryshimet lokale kanë përparësi. Regjistrimet e fshira mund të rikthehen.')))return;
+  if(!await ask((session.user.email||user)+' · '+tr('Спој и испрати шифрирана копија со сметките? Локалните измени имаат предност. Избришани записи може да се вратат.','Bashko dhe ngarko kopjen e enkriptuar me faturat? Ndryshimet lokale kanë përparësi. Regjistrimet e fshira mund të rikthehen.')))return;
   await api('PUT',{revision,file:await seal(data,pass)});
   await restore(data);location.reload();
  },'primary');
@@ -161,7 +162,7 @@ async function account(auth){
   const pass=confirmSecret();
   const {revision,file}=await api();
   if(file)await unlock(file,pass);
-  if(!confirm(tr('Само тековните локални записи ќе останат во облакот. Продолжи?','Vetëm të dhënat lokale aktuale do të mbeten në re. Vazhdo?')))return;
+  if(!await ask(tr('Само тековните локални записи ќе останат во облакот. Продолжи?','Vetëm të dhënat lokale aktuale do të mbeten në re. Vazhdo?')))return;
   await api('PUT',{revision,file:await seal(await snapshot(),pass)});
   status.textContent=tr('Копијата е заменета.','Kopja u zëvendësua.');
  });

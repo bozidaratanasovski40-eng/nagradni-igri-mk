@@ -66,4 +66,6 @@ from winner_codes import attach
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
 reconcile(output,json.loads(Path("public/campaigns.json").read_text()))
 attach(output)
+from quality import audit
+audit(output,json.loads(Path("public/campaigns.json").read_text()),reports)
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

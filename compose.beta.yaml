@@ -1,0 +1,16 @@
+services:
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:?set DNS hostname}
+      PREVIEW_HASH: ${PREVIEW_HASH:?run release/beta.sh}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./release/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - edgeconfig:/config
+volumes:
+  certificates:
+  edgeconfig:

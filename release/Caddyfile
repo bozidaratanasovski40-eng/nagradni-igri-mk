@@ -1,0 +1,12 @@
+{$DOMAIN} {
+    encode zstd gzip
+    header X-Robots-Tag "noindex, nofollow"
+    @dashboard path /dashboard.html /api/admin*
+    respond @dashboard 404
+    basic_auth {
+        tester {$PREVIEW_HASH}
+    }
+    reverse_proxy web:8080 {
+        header_up -Authorization
+    }
+}

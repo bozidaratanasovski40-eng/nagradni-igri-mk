@@ -1,0 +1,1222 @@
+{
+  "date": "2027-01-01",
+  "coverage": {
+    "unchecked": 89,
+    "last-domain-error": 14,
+    "search-only": 97
+  },
+  "held": {
+    "unrelated": 4,
+    "missing-local-evidence": 9,
+    "translated-copy": 4,
+    "undated-rules": 4,
+    "archive-index": 2,
+    "other-market": 6
+  },
+  "reviewedWithoutExactSource": [
+    "max-factor-117"
+  ],
+  "historyDays": 2,
+  "brands": [
+    {
+      "name": "Витаминка",
+      "website": "https://vitaminka.com.mk/novosti/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Краш",
+      "website": "https://www.kras.hr/mk",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кока-Кола",
+      "website": "https://www.coca-cola.com/mk/mk",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Тиквеш",
+      "website": "https://tikves.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Рамстор",
+      "website": "https://ramstore.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Веро",
+      "website": "https://vero.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Скопје Сити Мол",
+      "website": "https://skopjecitymall.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Ист Гејт",
+      "website": "https://eastgatemall.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Стоби Флипс",
+      "website": "https://vitaminka.com.mk/novosti/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Добра Вода",
+      "website": "https://dobravoda.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Јана",
+      "website": "https://www.jana-water.com/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Пивара Скопје",
+      "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Аргета",
+      "website": "https://www.argeta.com/mk",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Комерцијална банка",
+      "website": "https://www.kb.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кроација Осигурување",
+      "website": "https://crosig.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "НЛБ",
+      "website": "https://www.nlb.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Нестле",
+      "website": "https://www.nestle.mk/nagradni-igri",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Ладна",
+      "website": "https://magstore.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "М Кеш",
+      "website": "https://mcash.mk/novosti",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Телеком",
+      "website": "https://www.telekom.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Нептун",
+      "website": "https://www.neptun.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Жито Лукс",
+      "website": "https://zitoluks.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Пепси",
+      "website": "https://prilepskapivarnica.com.mk/pepsi/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Стопанска банка",
+      "website": "https://stb.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Синалко",
+      "website": "https://prilepskapivarnica.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Рио Кафе",
+      "website": "https://www.riocaffe.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Државна лотарија",
+      "website": "https://www.loto.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Браво Кафе",
+      "website": "https://www.riocaffe.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Поли",
+      "website": "https://www.perutnina.com/mk/mk/proizvodi-od-meso/poli-proizvodi",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Дајнерс Клуб",
+      "website": "https://diners.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Техномаркет",
+      "website": "https://tehnomarket.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Милка",
+      "website": "https://www.kolidfoods.com/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "КАМ Маркет",
+      "website": "https://kam.com.mk/pocetna.nspx",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Зур Маркет",
+      "website": "https://zurmarket.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кам Мол",
+      "website": "https://kam.com.mk/pocetna.nspx",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Дајмонд Мол",
+      "website": "https://diamondmall.mk/mk",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Зиа",
+      "website": "https://zia.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Сваровски",
+      "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Макпетрол",
+      "website": "https://www.makpetrol.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Пласет",
+      "website": "https://plaset.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "КФЦ",
+      "website": "https://kfc-mk.com/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Бургер Кинг",
+      "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
+      "status": "last-domain-error",
+      "errorDays": 1
+    },
+    {
+      "name": "Доминос",
+      "website": "https://www.dominos.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Макс Бет",
+      "website": "https://www.maxbet.mk/home",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Тинекс",
+      "website": "https://www.tinex.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Сетек",
+      "website": "https://setec.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Анхоч",
+      "website": "https://www.anhoch.com/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "А1 Македонија",
+      "website": "https://www.a1.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Спорт Вижн",
+      "website": "https://www.sportvision.mk/mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Баз Сникерс",
+      "website": "https://www.buzzsneakers.mk/mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "дм дрогерие маркт",
+      "website": "https://www.dm.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Стокомак",
+      "website": "https://stokomak.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кипер",
+      "website": "https://kipper.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кит Го",
+      "website": "https://www.superkitgo.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Рептил",
+      "website": "https://www.reptilmarketi.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Жито Маркети",
+      "website": "https://zito.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Зегин",
+      "website": "https://www.zegin.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Еурофарм",
+      "website": "https://eurofarm.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Нивеа",
+      "website": "https://ramstore.com.mk/category/nagradni-igri/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Вива",
+      "website": "https://vivaks.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Скопско",
+      "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Горска",
+      "website": "https://kupigorska.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Кожувчанка",
+      "website": "https://kozuvcanka.com.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Ред Бул",
+      "website": "https://www.redbull.com/mk-mk",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Бимилк",
+      "website": "https://bimilk.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Бамби",
+      "website": "https://ramstore.com.mk/category/nagradni-igri/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Винчини",
+      "website": "https://makprogres.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Европа Скопје",
+      "website": "https://evropa.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Свислион",
+      "website": "https://swisslion.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Гранд Кафе",
+      "website": "https://www.grandkafa.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Киндер",
+      "website": "https://www.kinder.com/mk/mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Доритос",
+      "website": "https://ramstore.com.mk/category/nagradni-igri/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Шпаркасе Банка",
+      "website": "https://sparkasse.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "УНИБанка",
+      "website": "https://www.unibank.mk/",
+      "status": "unchecked",
+      "errorDays": 1
+    },
+    {
+      "name": "Халкбанк",
+      "website": "https://www.halkbank.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "ПроКредит Банка",
+      "website": "https://www.pcb.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "ТТК Банка",
+      "website": "https://www.ttk.com.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Виза",
+      "website": "https://www.kb.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Мастеркард",
+      "website": "https://stb.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Лукоил",
+      "website": "https://www.lukoil.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "ОКТА",
+      "website": "https://www.okta-elpe.com/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Галф",
+      "website": "https://gulf.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Фешн Груп",
+      "website": "https://www.fashiongroup.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Офис Шус",
+      "website": "https://www.officeshoes.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Интерспорт",
+      "website": "https://intersport.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Самсунг",
+      "website": "https://www.samsung.com/mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Шаоми",
+      "website": "https://www.neptun.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Меркур",
+      "website": "https://merkurmak.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Капитол Мол",
+      "website": "https://capitolmall.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Специјал",
+      "website": "https://www.specijal.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Мтел",
+      "website": "https://mtel.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Телекабел",
+      "website": "https://telekabel.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Литература.мк",
+      "website": "https://www.literatura.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "ДД Стор",
+      "website": "https://ddstore.mk/",
+      "status": "last-domain-error",
+      "errorDays": 2
+    },
+    {
+      "name": "Ананас",
+      "website": "https://ananas.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Пакомак",
+      "website": "https://pakomak.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Македонија Осигурување",
+      "website": "https://www.insumak.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Електрометал",
+      "website": "https://elektrometal.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Алкалоид",
+      "website": "https://alkaloid.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Виталиа",
+      "website": "https://www.vitalia.com.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Подравка",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Вегета",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Маги",
+      "website": "https://www.maggi.mk/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Фереро",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Нутела",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Рафаело",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Фанта",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Спрајт",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Швепс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Кокта",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Цедевита",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Штрумка",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Пелистерка",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Роса",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Књаз Милош",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Аква Вива",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Здравје Радово",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Динев Снекс",
+      "website": "https://dinevsnacks.com/",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Млекара Бучен Козјак",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Мегле",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Дукат",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Президент",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Брилијант",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Кристал Велес",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Кодак Македонија",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Дониа",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Горенка",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Атлантик Група",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Најлепше жеље",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Штарк",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Смоки",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Чипс Веј",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Лејс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Принглс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Чио",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Орео",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Тоблероне",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Сникерс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Твикс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Марс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Нескафе",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Јакобс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Лаваца",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Баркафе",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Јафа Црвенка",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Бекутан",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Памперс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Виолета",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Факс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Ариел",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Ленор",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Персил",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Силан",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Фери",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Сомат",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Финиш",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Доместос",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Дав",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Рексона",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Гарниер",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Лореал",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Мејбелин",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Макс Фактор",
+      "website": "https://www.dm.mk/marki/max-factor",
+      "status": "unchecked",
+      "errorDays": 0
+    },
+    {
+      "name": "Пантен",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Жилет",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Орал-Б",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Колгејт",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Палмолив",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Еуцерин",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Ла Рош Позе",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Хенкел",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Унилевер",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Проктер и Гембл",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Бош",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Горење",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Беко",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Филипс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Хајсенс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Тефал",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "ЛГ Електроникс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Хуавеј",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Хонор",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Леново",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Асус",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Дел Технолоџис",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "ХП Македонија",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Сони",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Адидас",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Најк",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Пума",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Њу Баланс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Џамбо",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Синеплекс",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Матица Македонска",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Кроација Лајф",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Триглав Осигурување",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Сава Осигурување",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Еуролинк",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Иуте",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    },
+    {
+      "name": "Хип",
+      "website": "",
+      "status": "search-only",
+      "errorDays": 0
+    }
+  ]
+}

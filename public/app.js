@@ -1,6 +1,5 @@
 import {metric,reportAction,config} from './connect.mjs';
-let api=false;
-config.then(c=>api=!!c);
+
 const route=g=>'#game/'+encodeURIComponent(g.id);
 const pageURL=g=>native?g.url:new URL(route(g),location.href).href;
 let lastPage='';
@@ -111,6 +110,7 @@ function catalogue() {
   }
   const targets=new Set([...games.map(g=>g.id),...archives.keys(),...urls]);
   const leads=discoveries.filter(item=>{
+    if(item.reviewReason)return false;
     if(item.duplicateOf && targets.has(item.duplicateOf) && !saved.has(item.url))return false;
     if(item.documentType==='rules' && targets.has(item.relatedTo) && !saved.has(item.url))return false;
     if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;
@@ -151,6 +151,7 @@ function setupSave(button,game,reminder) {
   button.onclick=()=>{
     if(saved.has(game.id))saved.delete(game.id);else saved.add(game.id);
     try {localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));} catch {}
+    notify(saved.has(game.id)?tr('Зачувано','U ruajt'):tr('Отстрането','U hoq'));
     render();
   };
 }
@@ -185,11 +186,14 @@ async function loadDiscoveries(url) {
 
   render();
 }
-const remotePublic = 'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/';
+import {remotePublic} from './runtime.mjs';
+import {notify,expand,dock} from './ui.mjs';
 async function refreshDiscoveries() {
   try {
-    await loadDiscoveries((api?'':remotePublic) + 'discoveries.json');
-    localStorage.setItem('dobivka.discoveries', JSON.stringify(discoveries));
+    await loadDiscoveries(remotePublic + 'discoveries.json');
+    try {
+    localStorage.setItem('dobivka.discoveries', JSON.stringify(discoveries)); } catch {}
+    return true;
   } catch { /* Keep the current list when offline. */ }
 }
 
@@ -209,7 +213,7 @@ async function refreshFeed() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   try {
-    const url = api?'campaigns.json':'https://raw.githubusercontent.com/bozidaratanasovski40-eng/nagradni-igri-mk/main/public/campaigns.json';
+    const url = remotePublic+'campaigns.json';
     const response = await fetch(url, {signal: controller.signal, cache:'no-store'});
     if (!response.ok) return;
     const items = await response.json();
@@ -231,13 +235,13 @@ function showCover(card, game) {
     else if (/^covers\/[a-f0-9]{24}\.webp$/.test(path)) {
       choices.push({src:path, logo}, {src:remotePublic+path, logo});
     } else if (/^banners\/[a-z0-9-]+\.webp$/.test(path)) {
-      choices.push({src:path, logo});
+      choices.push({src:path, logo},{src:remotePublic+path,logo});
     }
   }
   const alternate = game.url.replace('/en/prize_game/', '/prize_game/');
   const translation = game.banner ? null : discoveries.find(item =>
     item.banner && item.url.replace('/en/prize_game/', '/prize_game/') === alternate);
-  if (!/\/MenuImages\/|\/oblaci[^/]*\.png/i.test(game.bannerSource || '')) {
+  if (!game.artworkWarning && !/\/MenuImages\/|\/oblaci[^/]*\.png/i.test(game.bannerSource || '')) {
     add(game.banner || translation?.banner, false);
   }
   let host = new URL(game.url).hostname;
@@ -270,6 +274,7 @@ function showCover(card, game) {
 }
 
 function render() {
+  document.querySelectorAll('.dock button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.dest===tab&&!location.hash.startsWith('#game/'))));
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
 
@@ -305,6 +310,7 @@ function render() {
   const filtered=detail?(selected?[selected]:[]):results.filter(game=>tab==='all'||(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab))
     .sort((a,b)=>tab==='archive'?(b.end||'').localeCompare(a.end||''):(a.end||'9999').localeCompare(b.end||'9999'));
   $('#cards').replaceChildren();
+  $('#status').classList.remove('loading');
   $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
   $('#status').textContent=t($('#status').textContent);
   if(!filtered.length && query && results.length) {
@@ -372,6 +378,7 @@ function render() {
     }
     const title=article.querySelector('h3');
     if(detail){
+      expand(article,game.title);
       const h=document.createElement('h1');h.textContent=game.title;title.replaceWith(h);
       article.querySelector('details').open=true;
       const check=checks.find(x=>x.url===game.url);
@@ -443,12 +450,19 @@ try {
       render();
     }
   } catch {}
+  dock(id=>{
+    clearFilters();$('#search').value='';location.hash=id;tab=id;render();scrollTo(0,0);
+  },async()=>{
+    refreshedAt=0;
+    const [ok]=await Promise.all([refreshDiscoveries(),refreshFeed()]);
+    notify(ok&&refreshedAt&&navigator.onLine?tr('Освежено','U rifreskua'):tr('Прикажани се последните достапни податоци','Të dhënat e fundit të disponueshme'));
+  });
   void config.then(refreshDiscoveries);
   void config.then(refreshFeed);
   window.addEventListener('hashchange',()=>{tab=currentTab();render();});
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); void refreshDiscoveries(); } });
-} catch { $('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
+} catch { $('#status').classList.remove('loading');$('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
 if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
 
 function actions(article,game,today,group){
