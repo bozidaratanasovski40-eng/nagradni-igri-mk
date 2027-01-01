@@ -1,11 +1,10 @@
 [
   {
     "date": "2027-01-01",
-    "sites": 824,
-    "new": 24,
-    "seen": 90,
+    "sites": 826,
+    "new": 40,
+    "seen": 105,
     "failed": [
-      "ananas.mk",
       "becutan.mk",
       "bosch-promocii.mk",
       "cro.mk",
@@ -26,16 +25,14 @@
       "www.neptun.mk",
       "www.nestle.mk",
       "www.newbalance.com",
-      "www.pepsico.com",
+      "www.pepsico.rs",
       "www.pringles.com",
       "www.redbull.com",
-      "www.skopjecitymall.mk",
       "www.sony.com.mk",
       "www.swarovski.com",
       "www.unilever.com"
     ],
     "errors": {
-      "ananas.mk": "HTTP Error 404: Not Found",
       "becutan.mk": "HTTP Error 403: Forbidden",
       "bosch-promocii.mk": "HTTP Error 403: Forbidden",
       "cro.mk": "<urlopen error timed out>",
@@ -56,10 +53,9 @@
       "www.neptun.mk": "HTTP Error 404: Not Found",
       "www.nestle.mk": "HTTP Error 403: Forbidden",
       "www.newbalance.com": "HTTP Error 403: Forbidden",
-      "www.pepsico.com": "HTTP Error 403: Forbidden",
+      "www.pepsico.rs": "HTTP Error 403: Forbidden",
       "www.pringles.com": "HTTP Error 405: Method Not Allowed",
       "www.redbull.com": "HTTP Error 403: Forbidden",
-      "www.skopjecitymall.mk": "HTTP Error 429: Too Many Requests",
       "www.sony.com.mk": "HTTP Error 403: Forbidden",
       "www.swarovski.com": "HTTP Error 403: Forbidden",
       "www.unilever.com": "HTTP Error 403: Forbidden"
@@ -85,10 +81,9 @@
       "www.neptun.mk",
       "www.nestle.mk",
       "www.newbalance.com",
-      "www.pepsico.com",
+      "www.pepsico.rs",
       "www.pringles.com",
       "www.redbull.com",
-      "www.skopjecitymall.mk",
       "www.sony.com.mk",
       "www.swarovski.com",
       "www.unilever.com"

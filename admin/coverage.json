@@ -1,17 +1,17 @@
 {
   "date": "2027-01-01",
   "coverage": {
-    "checked": 164,
+    "checked": 165,
     "news": 4,
-    "partner": 16,
-    "index-only": 10,
+    "partner": 20,
+    "index-only": 5,
     "alternate": 6
   },
   "held": {
     "unrelated": 4,
     "missing-local-evidence": 9,
-    "translated-copy": 4,
     "undated-rules": 4,
+    "translated-copy": 3,
     "archive-index": 2,
     "other-market": 6
   },
@@ -353,10 +353,11 @@
     {
       "name": "Зиа",
       "website": "https://zia.mk/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://eastgatemall.mk/store/zia",
       "indexCandidates": 0
     },
     {
@@ -400,13 +401,11 @@
     {
       "name": "Бургер Кинг",
       "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
-      "status": "partner",
+      "status": "checked",
       "scope": "local",
       "sourceType": "local-partner",
-      "errorDays": 1,
-      "reachable": "https://eastgatemall.mk/store/bk-cafe",
-      "indexCandidates": 0,
-      "primaryError": "HTTP Error 429: Too Many Requests"
+      "errorDays": 0,
+      "reachable": "https://www.skopjecitymall.mk/lokali/burger-king/"
     },
     {
       "name": "Доминос",
@@ -895,7 +894,7 @@
       "status": "checked",
       "scope": "existing",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 0,
       "reachable": "https://ananas.mk/"
     },
     {
@@ -1090,10 +1089,11 @@
     {
       "name": "Здравје Радово",
       "website": "https://www.mlekarazdravje.com.mk/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "historical-unverified",
       "errorDays": 0,
+      "reachable": "https://www.paket.mk/product/zdrave-radovo-mleko-32-1l",
       "indexCandidates": 0
     },
     {
@@ -1153,10 +1153,11 @@
     {
       "name": "Кристал Велес",
       "website": "https://kristal.mk/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error [Errno -2] Name or service not known>"
     },
@@ -1558,20 +1559,22 @@
     {
       "name": "Колгејт",
       "website": "https://www.colgate.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://awt.mk/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Палмолив",
       "website": "https://www.colgatepalmolive.com/en-us/brands",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
       "errorDays": 1,
+      "reachable": "https://awt.mk/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },

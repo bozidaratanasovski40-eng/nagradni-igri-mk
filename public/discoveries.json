@@ -48,6 +48,377 @@
     "reviewReason": "unrelated"
   },
   {
+    "pageTitle": "Наградна игра Colgate",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra/",
+    "title": "nagradna igra",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/3d0d5b47845ab3730de89e53.webp",
+    "bannerSource": "https://awt.mk/media/1562/ff-2016-poster-1920x560.jpg"
+  },
+  {
+    "start": "2019-09-01",
+    "end": "2019-11-30",
+    "dateSource": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
+    "dateExcerpt": "- патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 — 30.11.2019 година. Член 8 ЗАПОЗНАВАЊЕ СО",
+    "pageTitle": "Наградна игра Libresse",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-2/",
+    "title": "nagradna igra 2",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/0eac21b959d10ab6cde95269.webp",
+    "bannerSource": "https://awt.mk/media/1570/librx4.jpg"
+  },
+  {
+    "start": "2019-09-01",
+    "end": "2019-12-31",
+    "dateSource": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
+    "dateExcerpt": "— патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 - 31.12.2019 година. Члек 8 ЗАПОЗНАВАЊЕ СО",
+    "pageTitle": "Наградна игра Арома",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-aroma/",
+    "title": "nagradna igra aroma",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/30af03eee7ec2a18434946d6.webp",
+    "bannerSource": "https://awt.mk/media/1576/aroma2.jpg"
+  },
+  {
+    "pageTitle": "Наградна игра Colgate, Palmolive, Ajax и Tinex",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-colgate-palmolive-ajax-i-tinex/",
+    "title": "nagradna igra colgate palmolive ajax i tinex",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/3ffcb6f8d1b92c75752d5b7b.webp",
+    "bannerSource": "https://awt.mk/media/1737/winning-game-tinex-mak.jpg"
+  },
+  {
+    "start": "2020-09-17",
+    "end": "2020-10-07",
+    "dateSource": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
+    "dateExcerpt": "ool mint или Fresh Burst од 500 мл во наведените маркети во период од 17.09.2020 год. до 07.10.2020 год, купувачите добиваат нагр",
+    "pageTitle": "Наградна игра Listerin",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-listerin/",
+    "title": "nagradna igra listerin",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/97ee6788f2e5bf3807b497c0.webp",
+    "bannerSource": "https://awt.mk/media/1593/listerine-fb-post-01.jpg"
+  },
+  {
+    "start": "2019-04-01",
+    "end": "2019-05-15",
+    "dateSource": "https://awt.mk/media/1166/dozvola-za-prireduvanje-nagradna-igra.pdf",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.04.2019 година до 15.05.2019 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "url": "https://awt.mk/media/1166/dozvola-za-prireduvanje-nagradna-igra.pdf",
+    "title": "Дозвола за приредување на наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2019-05-01",
+    "end": "2019-06-20",
+    "dateSource": "https://awt.mk/media/1565/dozvola-za-nagradna-igra-libresse.pdf",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.05.2019 година до 20.06.2019 година. 6.CE ЗАДОЛЖУВА Друштв",
+    "url": "https://awt.mk/media/1565/dozvola-za-nagradna-igra-libresse.pdf",
+    "title": "Дозвола за приредување на наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2020-09-17",
+    "end": "2020-10-07",
+    "dateSource": "https://awt.mk/media/1594/odobrenie-za-nagradna-igra-listerine.pdf",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 17.09.2020 година до 07.10.2020 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "url": "https://awt.mk/media/1594/odobrenie-za-nagradna-igra-listerine.pdf",
+    "title": "Дозвола за приредување на наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://awt.mk/media/1739/dozvola-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
+    "title": "Дозвола за приредување на наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2019-06-01",
+    "end": "2019-07-31",
+    "dateSource": "https://awt.mk/media/1572/dozvola-za-nagradna-igra-aroma.pdf",
+    "dateExcerpt": "вните игри, наградната игра ќе се приредува без прекин во периодот од 01.06.2019 година до 31.07.2019 година на територијата на Реп",
+    "url": "https://awt.mk/media/1572/dozvola-za-nagradna-igra-aroma.pdf",
+    "title": "дозвола за приредување наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://awt.mk/media/1559/oficijalni-pravila-na-nagradna-igra.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2019-09-01",
+    "end": "2019-11-30",
+    "dateSource": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
+    "dateExcerpt": "- патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 — 30.11.2019 година. Член 8 ЗАПОЗНАВАЊЕ СО",
+    "url": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2019-09-01",
+    "end": "2019-12-31",
+    "dateSource": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
+    "dateExcerpt": "— патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 - 31.12.2019 година. Члек 8 ЗАПОЗНАВАЊЕ СО",
+    "url": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "start": "2020-09-17",
+    "end": "2020-10-07",
+    "dateSource": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
+    "dateExcerpt": "ool mint или Fresh Burst од 500 мл во наведените маркети во период од 17.09.2020 год. до 07.10.2020 год, купувачите добиваат нагр",
+    "url": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://awt.mk/media/1738/pravila-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
     "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
     "banner": "covers/d511994c2486ebefd42c38b2.webp",
     "bannerSource": "https://dinevsnacks.com/baner-nagradna-share.jpg",
@@ -883,6 +1254,11 @@
     "duplicateOf": "https://pivaraskopje.com.mk/prize_game/birra-moretti-nagradna-igra-i-dobitnici/"
   },
   {
+    "prize": "• Главна награда: 1х Печка за пица Ooni • 3 х миксери PHILIPS • 5 х дрвени даски за пица • 10 х дрвени сукала за тесто • 10 х пакет производи (24 лименки 0,5 л) Birra Moretti",
+    "start": "2023-04-10",
+    "end": "2023-06-04",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-dizajnirani-pravila.pdf",
+    "dateExcerpt": "наградната игра започнува на 10 април 2023 година и трае до 04 јуни 2023 година. Испратете ја пораката повторно ",
     "pageTitle": "Birra Moretti наградна игра и добитници",
     "banner": "covers/a50b7c1e2f16735990c11647.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg",
@@ -893,11 +1269,29 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
     "documentType": "winner",
+    "prizes": [
+      {
+        "description": "3 х миксери PHILIPS",
+        "quantity": 3
+      },
+      {
+        "description": "5 х дрвени даски за пица",
+        "quantity": 5
+      },
+      {
+        "description": "10 х дрвени сукала за тесто",
+        "quantity": 10
+      },
+      {
+        "description": "10 х пакет производи (24 лименки 0,5 л) Birra Moretti",
+        "quantity": 10
+      }
+    ],
     "matchReason": "reviewed",
     "archiveGame": {
       "id": "moretti-2023",
@@ -947,6 +1341,8 @@
     "duplicateOf": "https://pivaraskopje.com.mk/prize_game/fanta-wanta-gejming/"
   },
   {
+    "prize": "Потребни податоци за подигање на наградите се: ‐ име и презиме ‐ телефонски број ‐ е-пошта/ е-маил адреса ‐ Техномаркет локација каде сака да ја подигне наградата ‐ единствен код на наградата",
+    "entry": "Со креирање на профил на веб страната на Coca-Cola и прифаќање на условите на истата, и внесување на кодот од под капачето од Производите наведени во член 2 од овие Правила, потрошувачите се регистрираат за учество во наградната игра.",
     "start": "2026-04-06",
     "end": "2026-05-22",
     "endTime": "12:00",
@@ -962,16 +1358,18 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 25,
+      "score": 95,
       "signals": {
         "publisher": 25,
+        "promotion": 20,
         "period": 20,
         "source": 10,
-        "unavailable": -30
+        "prize": 10,
+        "instructions": 10
       }
     },
     "documentType": "campaign"
@@ -1013,6 +1411,7 @@
     "duplicateOf": "https://pivaraskopje.com.mk/prize_game/monster-nagradna-igra-i-dobitnici/"
   },
   {
+    "prize": "На последното извлекување кое ќе се одржи на 31.07.2023 година по доделувањето на 10 пакети производи Монстер и 4 спортски ранци ќе се се организира уште едно извлекување за главната награда - Патување за две лица во Барселона со вклучени трошоци за авионски карти, трансфер од аеродромот до хотелот и назад, 4 ноќевања, храна и присуство со VIP третман на MOTO GP Catalunya од 30 авг.до 3 сеп.2023.",
     "start": "2023-06-07",
     "end": "2023-07-30",
     "endTime": "23:59",
@@ -1028,7 +1427,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
@@ -1047,6 +1446,11 @@
     "relatedTo": "monster-2023"
   },
   {
+    "start": "2025-08-18",
+    "end": "2025-10-02",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
+    "dateMethod": "image",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ЗАПОЧНУВА НА 18.08.2025 ГОДИНА И ТРАЕ ДО 02.10.2025 ГОДИНА оа Во наградната игра учествуваа",
     "pageTitle": "Освежи се и освој вредни награди",
     "banner": "covers/92d03d1e43b9478bca5b93f9.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
@@ -1061,16 +1465,24 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 65,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "image date": -10
       }
     },
     "documentType": "campaign",
-    "reviewReason": "translated-copy"
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/osvezhi-se-i-osvo%d1%98-vredni-nagradi/"
   },
   {
+    "start": "2025-08-18",
+    "end": "2025-10-02",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
+    "dateMethod": "image",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ЗАПОЧНУВА НА 18.08.2025 ГОДИНА И ТРАЕ ДО 02.10.2025 ГОДИНА оа Во наградната игра учествуваа",
     "pageTitle": "Освежи се и освој вредни награди",
     "banner": "covers/92d03d1e43b9478bca5b93f9.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
@@ -1081,14 +1493,17 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 0,
+      "score": 65,
       "signals": {
         "publisher": 25,
-        "unavailable": -30
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "image date": -10
       }
     },
     "documentType": "campaign"
@@ -1134,7 +1549,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
@@ -1191,7 +1606,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
@@ -1242,14 +1657,14 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 0,
+      "score": 45,
       "signals": {
         "publisher": 25,
-        "unavailable": -30
+        "promotion": 20
       }
     },
     "documentType": "rules",
@@ -1288,6 +1703,7 @@
     "reviewReason": "translated-copy"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 241.742,00 денари (двесте четриесет и една илјада седумстотини четриесет и два денара). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – мотор Веспа Спринт 50 Е5.",
     "start": "2022-07-05",
     "end": "2022-09-15",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-pravila-za-organiziraњe-na-nagradna-igra-2022.pdf",
@@ -1302,21 +1718,28 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 25,
+      "score": 85,
       "signals": {
         "publisher": 25,
+        "promotion": 20,
         "period": 20,
         "source": 10,
-        "unavailable": -30
+        "prize": 10
       }
     },
     "documentType": "rules"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 477.680,00 денари (четристотини седумдесет и седум илјади шестотини и осумдесет денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
+    "start": "2021-08-25",
+    "end": "2021-10-10",
+    "endTime": "23:59",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1331,16 +1754,20 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 85,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10
       }
     },
     "documentType": "rules",
     "reviewReason": "translated-copy"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 477.680,00 денари (четристотини седумдесет и седум илјади шестотини и осумдесет денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
     "start": "2021-08-25",
     "end": "2021-10-10",
     "endTime": "23:59",
@@ -1356,16 +1783,17 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 25,
+      "score": 85,
       "signals": {
         "publisher": 25,
+        "promotion": 20,
         "period": 20,
         "source": 10,
-        "unavailable": -30
+        "prize": 10
       }
     },
     "documentType": "rules"
@@ -1404,6 +1832,7 @@
     "reviewReason": "translated-copy"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 546.911,00 денари (петстотини четриест и шест илјади деветстотини и единаест денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
     "start": "2022-05-16",
     "end": "2022-07-20",
     "endTime": "23:59",
@@ -1419,16 +1848,17 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 25,
+      "score": 85,
       "signals": {
         "publisher": 25,
+        "promotion": 20,
         "period": 20,
         "source": 10,
-        "unavailable": -30
+        "prize": 10
       }
     },
     "documentType": "rules"
@@ -1740,6 +2170,9 @@
     "dateSource": "https://sinalco.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
     "dateExcerpt": "Наградната игра ќе се спроведува во периодот од 01.06.2025 година до 31.05.2026 година во секој објект од про",
     "pageTitle": "Правила за наградна игра - Sinalco Macedonia",
+    "banner": "covers/52f62b4743b6efb854c1ad9e.webp",
+    "bannerSource": "https://sinalco.mk/wp-content/themes/sinalco/assets/images/sinalco-single-bottle-filler.webp",
+    "firstSeen": "2027-01-01",
     "url": "https://sinalco.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
     "title": "Правила за наградна игра",
     "source": "sinalco.mk",
@@ -1750,7 +2183,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -1759,9 +2191,7 @@
         "source": 10
       }
     },
-    "documentType": "rules",
-    "banner": "covers/52f62b4743b6efb854c1ad9e.webp",
-    "bannerSource": "https://sinalco.mk/wp-content/themes/sinalco/assets/images/sinalco-single-bottle-filler.webp"
+    "documentType": "rules"
   },
   {
     "pageTitle": "Второ коло добитници од големата наградна игра со Mastercard",
