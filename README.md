@@ -54,3 +54,13 @@ For optional local rendering install Playwright and Chromium, then set RENDER_JS
 The editor ranks campaign leads using evidence points, not probability of authenticity. The breakdown covers the publisher host, promotion text, dates, provenance, prize, instructions and multiple referring hosts. Failed verification and image dates reduce the score. Winner notices are unscored. Nothing is auto-approved based on score.
 
 The Crawler tab shows failed hosts and fallback counts. A host with all checks failing on three consecutive calendar days triggers a dashboard warning and a failed final GitHub Actions step after publishing. Earlier reports only record any failure per host. GitHub notification delivery depends on your Actions preferences. This does not send subscriber alerts.
+
+## Expanded monitoring and editorial review
+
+The roster has 200 brand entries. An empty website marks search-only coverage. All enabled entries have Google News and indexed social queries. Optional metered search is limited to the original website-backed tier and general queries. No account login or private content is used. Failed direct pages can fall back to domain-restricted public index results. The Crawler tab retains the original errors.
+
+Publisher profiles recognize specific links and participation wording for Tikveš, Pivara Skopje, Ramstore, Stopanska banka, Evropa and Vero. The feed preserves raw listings and adds extracted prize descriptions, quantities and MKD amounts when present. Amounts are values quoted in the text. Do not multiply them without verifying the source. Unambiguous matches can point to another campaign via duplicateOf or relatedTo. Winner posts stay in Winners. Check the proposed relationships in the Review tab.
+
+Optional AI review runs locally. Extract review.json from the latest review-candidates artifact in the project root. With a local Ollama instance and a downloaded local model, run
+    DOBIVKA_LOCAL_MODEL=your-local-model python3 scripts/review_ai.py
+Use a local-only model and disable cloud inference. The script queries only loopback, processes at most ten new or changed unresolved excerpts per invocation and retains only verbatim evidence in ignored review-suggestions.json. Refresh the editor to see suggestions. It never publishes AI output.

@@ -343,27 +343,43 @@
   },
   {
     "name": "Сетек",
-    "aliases": ["Setec"],
+    "aliases": [
+      "Setec"
+    ],
     "website": "https://setec.mk/"
   },
   {
     "name": "Анхоч",
-    "aliases": ["Anhoch"],
+    "aliases": [
+      "Anhoch"
+    ],
     "website": "https://www.anhoch.com/"
   },
   {
     "name": "А1 Македонија",
-    "aliases": ["A1", "А1", "A1 Makedonija"],
+    "aliases": [
+      "A1",
+      "А1",
+      "A1 Makedonija"
+    ],
     "website": "https://www.a1.mk/"
   },
   {
     "name": "Спорт Вижн",
-    "aliases": ["Sport Vision", "SportVision", "Спорт Визион"],
+    "aliases": [
+      "Sport Vision",
+      "SportVision",
+      "Спорт Визион"
+    ],
     "website": "https://www.sportvision.mk/mk/"
   },
   {
     "name": "Баз Сникерс",
-    "aliases": ["Buzz", "Buzz Sneakers", "Buzz Македонија"],
+    "aliases": [
+      "Buzz",
+      "Buzz Sneakers",
+      "Buzz Македонија"
+    ],
     "website": "https://www.buzzsneakers.mk/mk/"
   },
   {
@@ -756,5 +772,705 @@
       "Виталија"
     ],
     "website": "https://www.vitalia.com.mk/"
+  },
+  {
+    "name": "Подравка",
+    "aliases": [
+      "Podravka"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Вегета",
+    "aliases": [
+      "Vegeta"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Маги",
+    "aliases": [
+      "Maggi"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Фереро",
+    "aliases": [
+      "Ferrero"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Нутела",
+    "aliases": [
+      "Nutella"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Рафаело",
+    "aliases": [
+      "Raffaello"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Фанта",
+    "aliases": [
+      "Fanta"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Спрајт",
+    "aliases": [
+      "Sprite"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Швепс",
+    "aliases": [
+      "Schweppes"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Кокта",
+    "aliases": [
+      "Cockta"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Цедевита",
+    "aliases": [
+      "Cedevita"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Штрумка",
+    "aliases": [
+      "Strumka"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Пелистерка",
+    "aliases": [
+      "Pelisterka"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Роса",
+    "aliases": [
+      "Rosa voda"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Књаз Милош",
+    "aliases": [
+      "Knjaz Miloš"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Аква Вива",
+    "aliases": [
+      "Aqua Viva"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Здравје Радово",
+    "aliases": [
+      "Zdravje Radovo"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Динев Снекс",
+    "aliases": [
+      "Dinev Snacks"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Млекара Бучен Козјак",
+    "aliases": [
+      "Buchen Kozjak"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Мегле",
+    "aliases": [
+      "Meggle"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Дукат",
+    "aliases": [
+      "Dukat"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Президент",
+    "aliases": [
+      "Président"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Брилијант",
+    "aliases": [
+      "Brilijant"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Кристал Велес",
+    "aliases": [
+      "Kristal Veles"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Кодак Македонија",
+    "aliases": [
+      "Kodak Macedonia"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Дониа",
+    "aliases": [
+      "Donia"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Горенка",
+    "aliases": [
+      "Gorenjka"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Атлантик Група",
+    "aliases": [
+      "Atlantic Grupa"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Најлепше жеље",
+    "aliases": [
+      "Najlepše želje"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Штарк",
+    "aliases": [
+      "Štark"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Смоки",
+    "aliases": [
+      "Smoki"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Чипс Веј",
+    "aliases": [
+      "Chips Way"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Лејс",
+    "aliases": [
+      "Lay's"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Принглс",
+    "aliases": [
+      "Pringles"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Чио",
+    "aliases": [
+      "Chio"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Орео",
+    "aliases": [
+      "Oreo"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Тоблероне",
+    "aliases": [
+      "Toblerone"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Сникерс",
+    "aliases": [
+      "Snickers"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Твикс",
+    "aliases": [
+      "Twix"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Марс",
+    "aliases": [
+      "Mars chocolate"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Нескафе",
+    "aliases": [
+      "Nescafé"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Јакобс",
+    "aliases": [
+      "Jacobs"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Лаваца",
+    "aliases": [
+      "Lavazza"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Баркафе",
+    "aliases": [
+      "Barcaffè"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Јафа Црвенка",
+    "aliases": [
+      "Jaffa Crvenka"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Бекутан",
+    "aliases": [
+      "Becutan"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Памперс",
+    "aliases": [
+      "Pampers"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Виолета",
+    "aliases": [
+      "Violeta"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Факс",
+    "aliases": [
+      "Faks Helizim"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Ариел",
+    "aliases": [
+      "Ariel"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Ленор",
+    "aliases": [
+      "Lenor"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Персил",
+    "aliases": [
+      "Persil"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Силан",
+    "aliases": [
+      "Silan"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Фери",
+    "aliases": [
+      "Fairy"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Сомат",
+    "aliases": [
+      "Somat"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Финиш",
+    "aliases": [
+      "Finish"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Доместос",
+    "aliases": [
+      "Domestos"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Дав",
+    "aliases": [
+      "Dove"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Рексона",
+    "aliases": [
+      "Rexona"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Гарниер",
+    "aliases": [
+      "Garnier"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Лореал",
+    "aliases": [
+      "L'Oréal"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Мејбелин",
+    "aliases": [
+      "Maybelline"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Макс Фактор",
+    "aliases": [
+      "Max Factor"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Пантен",
+    "aliases": [
+      "Pantene"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Жилет",
+    "aliases": [
+      "Gillette"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Орал-Б",
+    "aliases": [
+      "Oral-B"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Колгејт",
+    "aliases": [
+      "Colgate"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Палмолив",
+    "aliases": [
+      "Palmolive"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Еуцерин",
+    "aliases": [
+      "Eucerin"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Ла Рош Позе",
+    "aliases": [
+      "La Roche-Posay"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Хенкел",
+    "aliases": [
+      "Henkel"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Унилевер",
+    "aliases": [
+      "Unilever"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Проктер и Гембл",
+    "aliases": [
+      "Procter & Gamble"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Бош",
+    "aliases": [
+      "Bosch"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Горење",
+    "aliases": [
+      "Gorenje"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Беко",
+    "aliases": [
+      "Beko"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Филипс",
+    "aliases": [
+      "Philips"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Хајсенс",
+    "aliases": [
+      "Hisense"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Тефал",
+    "aliases": [
+      "Tefal"
+    ],
+    "website": ""
+  },
+  {
+    "name": "ЛГ Електроникс",
+    "aliases": [
+      "LG Electronics"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Хуавеј",
+    "aliases": [
+      "Huawei"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Хонор",
+    "aliases": [
+      "Honor"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Леново",
+    "aliases": [
+      "Lenovo"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Асус",
+    "aliases": [
+      "ASUS"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Дел Технолоџис",
+    "aliases": [
+      "Dell Technologies"
+    ],
+    "website": ""
+  },
+  {
+    "name": "ХП Македонија",
+    "aliases": [
+      "HP Macedonia"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Сони",
+    "aliases": [
+      "Sony"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Адидас",
+    "aliases": [
+      "Adidas"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Најк",
+    "aliases": [
+      "Nike"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Пума",
+    "aliases": [
+      "Puma"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Њу Баланс",
+    "aliases": [
+      "New Balance"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Џамбо",
+    "aliases": [
+      "Jumbo"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Синеплекс",
+    "aliases": [
+      "Cineplexx"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Матица Македонска",
+    "aliases": [
+      "Matica Makedonska"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Кроација Лајф",
+    "aliases": [
+      "Croatia Life"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Триглав Осигурување",
+    "aliases": [
+      "Triglav Osiguruvanje"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Сава Осигурување",
+    "aliases": [
+      "Sava Osiguruvanje"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Еуролинк",
+    "aliases": [
+      "Eurolink"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Иуте",
+    "aliases": [
+      "Iute"
+    ],
+    "website": ""
+  },
+  {
+    "name": "Хип",
+    "aliases": [
+      "HiPP"
+    ],
+    "website": ""
   }
 ]

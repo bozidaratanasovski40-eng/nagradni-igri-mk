@@ -78,7 +78,7 @@ function campaign(g={},lead=false){
  });
 }
 function brand(b){
- edit('Monitored company',[['name','Company',b?.name],['website','Website',b?.website,'url'],['aliases','Aliases, comma separated',b?.aliases.join(', '),'text',true]],data=>{
+ edit('Monitored company',[['name','Company',b?.name],['website','Website (blank for search only)',b?.website,'url',true],['aliases','Aliases, comma separated',b?.aliases.join(', '),'text',true]],data=>{
   data.aliases=data.aliases.split(',').map(s=>s.trim()).filter(Boolean);
   if(b)Object.assign(b,data);else state.brands.unshift(data);
  });
@@ -107,7 +107,7 @@ function render(){
   if(tab==='Crawler'){
     el(text,'small',g.sites+' checks · '+g.new+' new · '+g.seen+' seen · '+g.failed.length+' failed hosts');
     if(g.rendered!=null)el(text,'small',g.rendered+' rendered listings · '+g.fallbacks+' fallback sources with results');
-    el(text,'div',g.failed.join(', '));continue;
+    for(const host of g.failed) el(text,'small',host+' · '+(g.errors?.[host]||'Unavailable'));continue;
   }
   const url=g.url||g.website;
   if(url?.startsWith('https://')){
@@ -115,6 +115,14 @@ function render(){
   }
   if(tab==='Review'){
     el(text,'small',[g.kind,g.start,g.end].filter(Boolean).join(' · '));
+    if(g.relatedTo||g.duplicateOf){
+      const id=g.relatedTo||g.duplicateOf;
+      const target=games.find(c=>c.id===id)||leads.find(c=>c.url===id);
+      el(text,'strong',(g.duplicateOf?'Duplicate of ':'Linked to ')+(target?.pageTitle||target?.title||id));
+    }
+    for(const prize of g.prizes||[])el(text,'small',prize.description);
+    for(const [field,quote] of Object.entries(state.suggestions[g.url]?.evidence||{}))
+      el(text,'small','AI suggestion · '+field+' · '+quote);
     if(g.confidence){
       el(text,'strong','Evidence · '+g.confidence.score+'/100');
       el(text,'small',Object.entries(g.confidence.signals).map(([key,n])=>key+' '+(n>0?'+':'')+n).join(' · '));
@@ -134,7 +142,7 @@ function render(){
       send.disabled=!push||!live||!!stack.length;send.title='Requires published changes and OneSignal credentials';
     }
   }else if(tab==='Companies'){
-    button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
+    if(!g.website)el(text,'small','Indexed search only');button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
   }else el(text,'small',games.find(x=>x.id===g.target)?.title||g.url);
  }
  if(!rows.children.length)el(rows,'div',tab==='Crawler'?'No reports yet. The next successful crawl will record the first summary.':'No matching records','row');

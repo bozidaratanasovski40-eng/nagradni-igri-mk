@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: python3 -m pip install Pillow
       - run: node release/check.mjs
       - run: python3 -m unittest discover -s scripts
       - name: Notify only for newly reviewed active games

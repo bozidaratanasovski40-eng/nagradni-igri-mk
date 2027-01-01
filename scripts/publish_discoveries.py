@@ -2,6 +2,7 @@
 import json
 from datetime import date
 from pathlib import Path
+from catalog import enrich
 from reliability import alerts, evidence, health
 from periods import fill_title_period
 from urllib.parse import unquote, urlsplit
@@ -46,15 +47,17 @@ summary = {"date": today, "sites": len(reports),
            "seen": sum(item.get("lastSeen") == today for item in entries.values()),
            "failed": sorted({urlsplit(url).hostname for url, row in reports.items() if row.get("error") and urlsplit(url).hostname})}
 days = [summary] + [row for row in days if row["date"] != today]
+summary["errors"]={urlsplit(k).hostname:str(v["error"])[:100] for k,v in reports.items() if "error" in v and urlsplit(k).hostname}
 summary["outages"]=health(reports)
 summary["alerts"]=alerts(days)
 summary["rendered"]=sum(bool(row.get("rendered")) for row in reports.values())
 summary["fallbacks"]=sum(1 for row in reports.values() if row.get("candidates") and (
-    row.get("fallback")=="Bing RSS" or any(isinstance(c,dict) and c.get("channel") in {"RSS fallback","sitemap"} for c in row["candidates"].values())))
-publishers={urlsplit(b["website"]).hostname for b in json.loads(Path("public/brands.json").read_text())}
+    row.get("fallback") in ("Bing RSS","publisher index") or any(isinstance(c,dict) and c.get("channel") in {"RSS fallback","sitemap"} for c in row["candidates"].values())))
+publishers={urlsplit(b["website"]).hostname for b in json.loads(Path("public/brands.json").read_text()) if b.get("website")}
 stats.write_text(json.dumps(days[:30], indent=2) + "\n")
 for item in entries.values():
     fill_title_period(item, item.get("title"), item.get("pageTitle"))
     item["confidence"]=evidence(item,publishers)
+enrich(list(entries.values()),json.loads(Path("public/campaigns.json").read_text()))
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

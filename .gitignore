@@ -13,3 +13,4 @@ public/native-alerts.js
 *.mobileprovision
 .env
 build/
+review-suggestions.json

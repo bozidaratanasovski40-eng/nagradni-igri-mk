@@ -1,5 +1,6 @@
 """Discover Macedonian promotion announcements and keep evidence for review."""
 import json
+from catalog import profile, publisher_fields
 from media import pdf_blocks, recognize
 import os
 import subprocess
@@ -21,7 +22,7 @@ from xml.etree import ElementTree as ET
 BRANDS = json.loads(Path("public/brands.json").read_text())
 BRANDS = [b for b in BRANDS if not b.get("paused")]
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
-SITES = sorted({b["website"] for b in BRANDS} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
+SITES = sorted({b["website"] for b in BRANDS if b.get("website")} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
 PHRASES = [
     ("наградна игра", "nagradna igra", "giveaway", "lojë shpërblyese"),
@@ -51,7 +52,7 @@ def canonical(url):
 
 
 def read(url):
-    with urlopen(Request(quote(url,safe=":/%&=?+"),headers={"User-Agent":AGENT}),timeout=8) as response:
+    with urlopen(Request(quote(url,safe=":/%&=?+"),headers={"User-Agent":AGENT}),timeout=18 if urlsplit(url).hostname=="crosig.mk" else 8) as response:
         data = response.read(3_000_001)
         if len(data)>3_000_000: raise ValueError("response too large")
         return data.decode(response.headers.get_content_charset() or "utf-8",errors="replace")
@@ -133,10 +134,12 @@ def tasks():
     jobs=[("website",url,"") for url in SITES]
     queries = [alternatives(group) + " Македонија" for group in PHRASES[:-1]]
     queries.append(alternatives(PHRASES[-1]) + " Maqedoni")
+    paid=set(queries)
     for brand in BRANDS:
         names = alternatives([brand["name"], *brand["aliases"]])
         terms = f'{names} {alternatives((*PHRASES[0], "освои", "подаруваме", "fito dhurata"))} Македонија'
         queries.append(terms)
+        if brand.get("website"): paid.add(terms)
         for host in ("facebook.com", "instagram.com"):
             social_query = f"site:{host} {terms}"
             params = urlencode({"format": "rss", "q": social_query})
@@ -144,11 +147,12 @@ def tasks():
     for host in ("instagram.com","facebook.com"):
         q=f'site:{host} ("наградна игра" OR giveaway) Македонија'
         queries.append(q)
+        paid.add(q)
         jobs.append(("Bing RSS","https://www.bing.com/search?"+urlencode({"format":"rss","q":q}),q))
     for q in queries:
         params={"q":q+" when:90d","hl":"mk","gl":"MK","ceid":"MK:mk"}
         jobs.append(("Google News","https://news.google.com/rss/search?"+urlencode(params),q))
-        if os.getenv("SERPER_API_KEY"):
+        if os.getenv("SERPER_API_KEY") and q in paid:
             jobs.append(("Google","Google: "+q,q))
     return jobs
 
@@ -168,9 +172,13 @@ def inspect(job):
         if re.search(r"/(?:nagradni-igri|prize-games)(?:/page/\d+)?/?$", path, re.I): return
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
-        elif not PROMO.search(title+" "+path): return
+        elif not (PROMO.search(title+" "+path) or profile(urlsplit(source).hostname,url)): return
+        if channel=="website" and profile(urlsplit(source).hostname,url):
+            channel="publisher profile"
+            if not title: title=path.rstrip("/").split("/")[-1].replace("-"," ")
         if WARNING.search(title+" "+path): return
         if kind=="Bing RSS" and query.startswith("site:") and not social(url): return
+        if query and re.search(r"macedonia new life church|north minneapolis|toys for tots|turkey giveaway",title,re.I):return
         if query and not LOCAL.search(title+" "+url) and not any(
                 re.search(r"(?<!\w)"+re.escape(name)+r"(?!\w)", title, re.I)
                 for b in BRANDS for name in [b["name"], *b["aliases"]]): return
@@ -213,7 +221,8 @@ def inspect(job):
             for url,title in xml_links(read(source)): add(url,title,kind)
     except ERRORS as exc:
         result["error"]=str(exc)
-    if kind=="website" and not result["candidates"] and source!=DIRECTORY:
+    if kind=="website" and not result["candidates"] and source!=DIRECTORY and not any(
+            x in result.get("error","") for x in ("403","429","robots","TLS","SSL","timed out")):
         origin="https://"+urlsplit(source).netloc
         try:
             policy(origin)
@@ -233,6 +242,16 @@ def inspect(job):
                     result["warnings"].append(str(exc))
         except ERRORS:
             pass
+    if kind=="website" and "error" in result and not result["candidates"]:
+        host=urlsplit(source).hostname
+        q=f'site:{host} ("наградна игра" OR "добитници" OR "nagradna igra") Македонија'
+        try:
+            feed=read("https://www.bing.com/search?"+urlencode({"format":"rss","q":q}))
+            for link,title in xml_links(feed):
+                if urlsplit(link).hostname==host: add(link,title,"publisher index")
+            result["fallback"]="publisher index"
+        except ERRORS as exc:
+            result["warnings"].append(str(exc))
     if kind=="Google News" and "error" in result:
         fallback="https://www.bing.com/search?"+urlencode({"format":"rss","q":query})
         backup=inspect(("Bing RSS",fallback,query))
@@ -288,7 +307,17 @@ def check(url):
             field={"kako učestvovati":"entry","како се учествува":"entry",
                    "како да учествувате":"entry","nagrade":"prize","награди":"prize"}.get(label.strip(" ?:").lower())
             if field and 10<len(value)<1000: result[field]=value
+        if result.get("kind")!="result":
+            for field,value in publisher_fields(url,blocks).items():
+                result.setdefault(field,value)
+        if not result.get("prize"):
+            prizes=[b for b in blocks if 10<len(b)<240 and re.search(
+                r"(?:главна|парична|прва) награда.{0,60}\d[\d. ]+\s*(?:денари|ден\.|МКД)",b,re.I)]
+            if prizes: result["prize"]="; ".join(prizes[:5])
         dates=period([heading]+blocks)
+        if not dates and result.get("kind")!="result" and PROMO.search(heading+" "+unquote(urlsplit(url).path)):
+            result["reviewText"]="\n".join(b for b in blocks if re.search(
+                r"правила|трае|период|учеств|награда|пријав|извлек|рок|денари",b,re.I))[:6000]
         if dates:
             result.update(dates,dateSource=url)
             # A rules attachment may give a more precise closing time.
@@ -300,6 +329,11 @@ def check(url):
             try:
                 _, _, rule_blocks = read_detail(rule)
                 rule_dates = period(rule_blocks)
+                if not dates and not rule_dates and result.get("kind")!="result":
+                    result["reviewText"]=" ".join(rule_blocks)[:6000]
+                if rule_dates and not dates:
+                    for field,value in publisher_fields(url,rule_blocks).items():
+                        result.setdefault(field,value)
                 if not rule_dates: continue
                 if dates:
                     if rule_dates.get("end") != dates.get("end"): continue

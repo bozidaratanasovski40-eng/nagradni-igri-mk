@@ -22,7 +22,11 @@ const read=(path,fallback)=>existsSync(join(dir,path))?JSON.parse(readFileSync(j
 const paths={games:'public/campaigns.json',brands:'public/brands.json',decisions:'admin/decisions.json',leads:'public/discoveries.json'};
 const push=Boolean(process.env.ONESIGNAL_APP_ID && process.env.ONESIGNAL_KEY);
 let version=randomUUID();
-const state=()=>({live,push,version,stats:read('admin/stats.json',[]),
+function suggestions(){
+  const path=join(root,'review-suggestions.json');
+  return existsSync(path)?JSON.parse(readFileSync(path)):{};
+}
+const state=()=>({live,push,version,suggestions:suggestions(),stats:read('admin/stats.json',[]),
   ...Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,read(p,[])]))});
 function https(url){
   const u=new URL(url);
@@ -40,7 +44,7 @@ function validate({games,brands,decisions}){
     if(g.banner && !/^(covers|banners)\/[\w-]+\.webp$/.test(g.banner)) https(g.banner);
   }
   for(const b of brands){
-    https(b.website);
+    if(b.website)https(b.website);
     assert(b.name.trim() && b.aliases.every(a=>typeof a==='string'));
   }
   for(const d of decisions){

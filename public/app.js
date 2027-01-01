@@ -84,7 +84,10 @@ function catalogue() {
   if(migrated)try{localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));}catch{}
   const today=localDay.format(new Date());
   const urls = new Set(discoveries.map(item => item.url));
+  const targets=new Set([...games.map(g=>g.id),...urls]);
   const leads=discoveries.filter(item=>{
+    if(item.duplicateOf && targets.has(item.duplicateOf) && !saved.has(item.url))return false;
+    if(item.documentType==='rules' && targets.has(item.relatedTo) && !saved.has(item.url))return false;
     if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;
     if (/^(Novosti Archive - jana|Известување за правила на пополнување на стари изданија)/i.test(item.pageTitle || item.title)) return false;
     if (item.source === 'vivaks.com.mk' && decodeURI(item.url).endsWith('/Новости_и_настани.aspx')) return false;
@@ -277,6 +280,17 @@ function render() {
       link.after(rules);
     }else if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
       const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
+    }
+    const attachments=discoveries.filter(row=>row.relatedTo===game.id && ['rules','winner'].includes(row.documentType));
+    const linked=new Set([game.url,game.rulesUrl,game.rulesPage,game.dateSource]);
+    for(const row of attachments){
+      const url=row.documentType==='rules' && /\.pdf$/i.test(row.dateSource||'')?row.dateSource:row.url;
+      if(linked.has(url)||!/^https:\/\//.test(url))continue;
+      linked.add(url);
+      const a=link.cloneNode(false);
+      a.className='secondary';a.href=url;
+      a.textContent=row.documentType==='winner'?discoveryTitle(row):'Правила за учество';
+      card.querySelector('.sources').append(a);
     }
     const reminder=actions(article,game,today,group);
     setupSave(card.querySelector('.save'),game,reminder);
