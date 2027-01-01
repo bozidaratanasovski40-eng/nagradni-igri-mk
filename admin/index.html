@@ -151,7 +151,7 @@ function render(){
     }
   }else if(tab==='Companies'){
     const status=result?.website===g.website?result.status:'awaiting check';
-    el(text,'small',[g.scope,g.sourceType,g.indexOnly?'indexed search only':status].filter(Boolean).join(' · '));
+    el(text,'small',[g.scope,g.sourceType,g.indexOnly?'domain index only · '+status:status].filter(Boolean).join(' · '));
     if(result?.primaryError)el(text,'small','Primary · '+result.primaryError);
     if(result?.indexError)el(text,'small','Index · '+result.indexError);
     if(result?.indexCandidates!=null)el(text,'small','Index candidates · '+result.indexCandidates);

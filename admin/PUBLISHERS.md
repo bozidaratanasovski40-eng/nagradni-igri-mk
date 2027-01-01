@@ -9,13 +9,13 @@ See [latest coverage](coverage.json) for the last completed job and [daily disco
 | Кроација Осигурување | [crosig.mk](https://crosig.mk/) | Timeout. Keep insurer URL, search its domain and check local financial news. |
 | Нестле | [www.nestle.mk](https://www.nestle.mk/nagradni-igri) | 403. Retain the official campaign page and supplement with Maggi and Ramstore. |
 | Нептун | [www.neptun.mk](https://www.neptun.mk/) | 404. Keep the retailer domain in search and check East Gate's store page. |
-| Зиа | [zia.mk](https://zia.mk/) | Robots policy. No direct requests to ZIA. Check indexed results and City Mall. |
+| Зиа | [zia.mk](https://zia.mk/) | Robots policy. No direct requests to ZIA. Check indexed results and East Gate and City Mall. |
 | Сваровски | [www.swarovski.com](https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje) | 403. Check Royal House, the local distributor, alongside the official store. |
 | Бургер Кинг | [www.skopjecitymall.mk](https://www.skopjecitymall.mk/lokali/burger-king/) | 429. Keep the backoff and add East Gate as a second location. |
 | Анхоч | [www.anhoch.com](https://www.anhoch.com/) | 403. Add the Diamond Mall store page. |
 | Кит Го | [spar.mk](https://spar.mk/) | TLS failure on old Kit-Go domain. Use SPAR and preserve Kit-Go aliases. |
 | Кожувчанка | [kozuvcanka.com.mk](https://kozuvcanka.com.mk/) | 403. Add the producer’s Sinalco site. |
-| Ред Бул | [www.redbull.com](https://www.redbull.com/mk-mk) | 403. Add Ananas and Lukoil promotion pages. |
+| Ред Бул | [www.redbull.com](https://www.redbull.com/mk-mk) | 403. Add Lukoil promotions. |
 | Киндер | [www.kinder.com](https://www.kinder.com/int/en/) | 404 on the old country path. Use Kinder International and Ferrero. |
 | ТТК Банка | [ttk.com.mk](https://ttk.com.mk/) | Timeout. Use the bank’s canonical host plus local financial news. |
 | Шаоми | [mi-store.mk](https://mi-store.mk/) | Formerly shared Neptun’s 404. Use Xiaomi Store Macedonia. |
@@ -23,7 +23,7 @@ See [latest coverage](coverage.json) for the last completed job and [daily disco
 
 ## Formerly search-only brands
 
-The daily task retains Macedonian, Latin and Albanian search terms. International sources require local evidence before accepting a link. The local column includes manufacturer country pages and local operators or distributors. One historical dairy domain is kept for indexed searches only. Changes to this table do not configure the crawler. Edit [brands.json](../public/brands.json) to change the live list.
+The daily task retains Macedonian, Latin and Albanian search terms. International sources require local evidence before accepting a link. The local column includes manufacturer country pages and local operators or distributors. One historical dairy domain is kept for indexed searches only, with a separate retailer lookup. Changes to this table do not configure the crawler. Edit [brands.json](../public/brands.json) to change the live list.
 
 | Brand | Website | Scope | Extra sources |
 |---|---|---|---|
@@ -42,13 +42,13 @@ The daily task retains Macedonian, Latin and Albanian search terms. Internationa
 | Роса | [www.coca-cola.com](https://www.coca-cola.com/mk/mk/brands/rosa-homolje) | local · brand |  |
 | Књаз Милош | [knjaz.rs](https://knjaz.rs/) | international · brand |  |
 | Аква Вива | [prilepskapivarnica.com.mk](https://prilepskapivarnica.com.mk/aqua-viva/) | local · publisher |  |
-| Здравје Радово | [www.mlekarazdravje.com.mk](https://www.mlekarazdravje.com.mk/) | local · historical-unverified · index only |  |
+| Здравје Радово | [www.mlekarazdravje.com.mk](https://www.mlekarazdravje.com.mk/) | local · historical-unverified · domain index only | [www.paket.mk](https://www.paket.mk/product/zdrave-radovo-mleko-32-1l) |
 | Млекара Бучен Козјак | [bucenkozjak.mk](https://bucenkozjak.mk/) | local · brand | [bucenkozjak.mk](https://bucenkozjak.mk/en/about-us/) |
 | Мегле | [meggle.rs](https://meggle.rs/) | international · brand |  |
 | Дукат | [dukat.hr](https://dukat.hr/) | international · brand |  |
 | Президент | [www.lactalis-international.com](https://www.lactalis-international.com/en/brands/president) | international · publisher |  |
 | Брилијант | [vitaminka.com.mk](https://vitaminka.com.mk/products/brili-ant-2/) | local · publisher |  |
-| Кристал Велес | [kristal.mk](https://kristal.mk/) | local · brand |  |
+| Кристал Велес | [kristal.mk](https://kristal.mk/) | local · brand | [ramstore.com.mk](https://ramstore.com.mk/category/nagradni-igri/) |
 | Кодак Македонија | [www.kodak.com](https://www.kodak.com/en/) | international · brand |  |
 | Дониа | [donia.com.mk](https://donia.com.mk/) | local · brand |  |
 | Горенка | [gorenjka.si](https://gorenjka.si/) | international · brand |  |
@@ -57,7 +57,7 @@ The daily task retains Macedonian, Latin and Albanian search terms. Internationa
 | Штарк | [stark.rs](https://stark.rs/) | international · brand | [www.atlanticgrupa.com](https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/) |
 | Смоки | [smoki.rs](https://smoki.rs/) | international · brand | [www.atlanticgrupa.com](https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/) |
 | Чипс Веј | [chipsway.rs](https://chipsway.rs/) | international · brand |  |
-| Лејс | [www.lays.com](https://www.lays.com/) | international · brand | [www.pepsico.com](https://www.pepsico.com/en/brands/lays) |
+| Лејс | [www.lays.com](https://www.lays.com/) | international · brand | [www.pepsico.rs](https://www.pepsico.rs/who-we-are/about-pepsico-west-balkans) |
 | Принглс | [www.pringles.com](https://www.pringles.com/) | international · brand | [www.mars.com](https://www.mars.com/our-brands/mars-snacking) |
 | Чио | [www.chio.de](https://www.chio.de/) | international · brand |  |
 | Орео | [www.mondelezinternational.com](https://www.mondelezinternational.com/our-brands/oreo/) | international · publisher |  |
@@ -90,8 +90,8 @@ The daily task retains Macedonian, Latin and Albanian search terms. Internationa
 | Пантен | [pantene.com](https://pantene.com/en-us/) | international · brand |  |
 | Жилет | [gillette.com](https://gillette.com/) | international · brand |  |
 | Орал-Б | [oralb.com](https://oralb.com/) | international · brand |  |
-| Колгејт | [www.colgate.com](https://www.colgate.com/) | international · brand | [www.dm.mk](https://www.dm.mk/dm-asortiman/nega-i-parfemi/colgate-ultra) |
-| Палмолив | [www.colgatepalmolive.com](https://www.colgatepalmolive.com/en-us/brands) | international · publisher |  |
+| Колгејт | [www.colgate.com](https://www.colgate.com/) | international · brand | [awt.mk](https://awt.mk/nagradni-igri/), [ramstore.com.mk](https://ramstore.com.mk/category/nagradni-igri/) |
+| Палмолив | [www.colgatepalmolive.com](https://www.colgatepalmolive.com/en-us/brands) | international · publisher | [awt.mk](https://awt.mk/nagradni-igri/), [ramstore.com.mk](https://ramstore.com.mk/category/nagradni-igri/) |
 | Еуцерин | [int.eucerin.com](https://int.eucerin.com/) | international · brand |  |
 | Ла Рош Позе | [www.laroche-posay.rs](https://www.laroche-posay.rs/) | international · brand |  |
 | Хенкел | [www.henkel.com](https://www.henkel.com/) | international · brand |  |
@@ -116,7 +116,7 @@ The daily task retains Macedonian, Latin and Albanian search terms. Internationa
 | Пума | [eu.puma.com](https://eu.puma.com/) | international · brand |  |
 | Њу Баланс | [www.newbalance.com](https://www.newbalance.com/) | international · brand | [www.sportvision.mk](https://www.sportvision.mk/mk/proizvodi/new-balance) |
 | Џамбо | [vero.com.mk](https://vero.com.mk/mk/marketi/) | local · local-partner | [vero.com.mk](https://vero.com.mk/) |
-| Синеплекс | [www.cineplexx.mk](https://www.cineplexx.mk/) | local · brand |  |
+| Синеплекс | [www.cineplexx.mk](https://www.cineplexx.mk/) | local · brand | [www.skopjecitymall.mk](https://www.skopjecitymall.mk/lokali/cineplexx/) |
 | Матица Македонска | [matica.com.mk](https://matica.com.mk/) | local · brand |  |
 | Кроација Лајф | [cro.mk](https://cro.mk/) | local · brand | [bankarstvo.mk](https://bankarstvo.mk/) |
 | Триглав Осигурување | [www.triglav.mk](https://www.triglav.mk/) | local · brand |  |
