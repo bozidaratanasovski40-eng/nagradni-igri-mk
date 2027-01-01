@@ -1,4 +1,4 @@
-import {ask,notify,calendar} from './ui.mjs';
+import {ask,notify} from './ui.mjs';
 import {scanner} from './scan.mjs';
 import {tr} from './language.mjs';
 import {instant,receiptFields,containsCode,aggregate,checkCodes} from './planner.mjs';
@@ -157,16 +157,26 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
   form.onsubmit=async e=>{
    e.preventDefault();if(submit.disabled)return;
    const record={key:r.key||crypto.randomUUID(),number:number.value.trim(),date:date.value,cost:Number(cost.value),count:Number(count.value),code:code.value.trim(),won:won.value.trim(),blob};
+   if(rows.some(x=>x.key!==r.key&&((record.number&&record.number===x.number&&record.date===x.date)||(record.code&&record.code===x.code)))){
+    if(!await ask(tr('Веќе постои запис со оваа сметка или код. Сепак да се зачува?','Kjo faturë ose ky kod ekziston. Të ruhet përsëri?')))return;
+   }
    submit.disabled=true;
-   try{await transaction(id,old=>[record,...old.filter(x=>x.key!==record.key)]);redraw()}
+   try{await transaction(id,old=>[record,...old.filter(x=>x.key!==record.key)]);await redraw();notify(tr('Записот е зачуван','Regjistrimi u ruajt'))}
    catch{fail();submit.disabled=false}
   };
   form.scrollIntoView({block:'nearest'});
  }
  button(panel,tr('+ Додај сметка или учество','+ Shto faturë ose pjesëmarrje'),()=>edit(),'primary');
  winnerCheck(panel,winners,rows);
+ const search=rows.length>1?field(panel,tr('Пребарај сметка, код или награда','Kërko faturë, kod ose çmim'),'search'):null;
+ const cards=[];
+ if(search)search.oninput=()=>{
+  const query=search.value.trim().toLowerCase();
+  for(const [card,text] of cards)card.hidden=!text.includes(query);
+ };
  for(const r of rows.sort((a,b)=>b.date.localeCompare(a.date))){
   const card=add(panel,'section');
+  cards.push([card,[r.date,r.number,r.code,r.won].join(' ').toLowerCase()]);
   add(card,'strong',r.date.split('-').reverse().join('.')+' · '+r.cost+' MKD · ×'+r.count);
   if(r.number)add(card,'p','#'+r.number);
   if(r.code)add(card,'p',tr('Код · ','Kodi · ')+r.code);

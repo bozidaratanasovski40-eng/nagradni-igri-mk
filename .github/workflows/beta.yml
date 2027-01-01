@@ -23,8 +23,9 @@ jobs:
           dc=(docker compose -f compose.yaml -f compose.beta.yaml)
           "${dc[@]}" config --quiet
           "${dc[@]}" up --build -d --wait --wait-timeout 180
+          set -x
           curl -fsS http://127.0.0.1:8080/api/config | grep '"version":1'
           curl -fsS http://127.0.0.1:8080/campaigns.json | node -e 'if(!JSON.parse(require("fs").readFileSync(0)).length)process.exit(1)'
           test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/)" = 401
           curl -kfsS -u tester:smoke https://localhost/ui.mjs >/dev/null
-          test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/dashboard.html)" = 404
+          test "$(curl -ks -o /dev/null -w '%{http_code}' -u tester:smoke https://localhost/dashboard.html)" = 404

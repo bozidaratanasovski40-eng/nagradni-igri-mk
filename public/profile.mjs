@@ -1,4 +1,4 @@
-import {ask,notify,calendar} from './ui.mjs';
+import {ask} from './ui.mjs';
 import {tr} from './language.mjs';
 import {config} from './connect.mjs';
 import {snapshot,seal,unlock,limit,merge,restore} from './backup.mjs';

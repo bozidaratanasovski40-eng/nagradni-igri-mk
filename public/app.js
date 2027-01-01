@@ -37,7 +37,9 @@ function drawFeature(today) {
   $('#feature-brand').replaceChildren(game.brand,deadline);
   $('#feature-title').textContent = game.title;
   $('#feature-prize').textContent = game.prize;
-  $('#feature-img').src = game.banner;
+  const hero=$('#feature-img');
+  hero.onerror=()=>{hero.onerror=null;if(native&&remotePublic!=='./'&&/^banners\/[a-z0-9-]+\.webp$/.test(game.banner))hero.src=remotePublic+game.banner};
+  hero.src = game.banner;
   $('#feature-open').onclick=()=>location.hash=route(game);
   area.onclick=e=>{if(!e.target.closest('button')&&!window.getSelection()?.toString())$('#feature-open').click()};
 }
@@ -150,7 +152,10 @@ function setupSave(button,game,reminder) {
   sync();
   button.onclick=()=>{
     if(saved.has(game.id))saved.delete(game.id);else saved.add(game.id);
-    try {localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));} catch {}
+    try {localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));} catch {
+      if(saved.has(game.id))saved.delete(game.id);else saved.add(game.id);
+      return notify(tr('Не може да се зачува. Проверете го просторот.','Ruajtja dështoi. Kontrollo hapësirën.'));
+    }
     notify(saved.has(game.id)?tr('Зачувано','U ruajt'):tr('Отстрането','U hoq'));
     render();
   };
@@ -313,6 +318,15 @@ function render() {
   $('#status').classList.remove('loading');
   $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
   $('#status').textContent=t($('#status').textContent);
+  if(!filtered.length&&!detail&&!(query&&results.length)){
+    const reset=document.createElement('button');
+    if(!query&&!hasFilters()&&tab==='saved'){
+      $('#status').textContent=tr('Допрете ја ознаката на играта за да ја зачувате тука.','Prek shenjën te loja për ta ruajtur këtu.');
+    }
+    reset.textContent=query||hasFilters()?tr('Исчисти филтри','Pastro filtrat'):tr('Сите игри','Të gjitha lojërat');
+    reset.onclick=()=>{clearFilters();$('#search').value='';$('[data-tab=all]').click()};
+    $('#status').append(document.createElement('br'),reset);
+  }
   if(!filtered.length && query && results.length) {
     const more=document.createElement('button');
     more.textContent='Прикажи ги сите резултати ('+results.length+')';
@@ -462,7 +476,9 @@ try {
   window.addEventListener('hashchange',()=>{tab=currentTab();render();});
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); void refreshDiscoveries(); } });
-} catch { $('#status').classList.remove('loading');$('#status').textContent = 'Вчитувањето не успеа. Освежете ја страницата.'; }
+} catch { $('#status').classList.remove('loading');$('#status').textContent=tr('Не може да се вчитаат игрите.','Lojërat nuk u ngarkuan.');
+  const retry=document.createElement('button');retry.textContent=tr('Обиди се повторно','Provo sërish');
+  retry.onclick=()=>location.reload();$('#status').append(document.createElement('br'),retry); }
 if (!native && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
 
 function actions(article,game,today,group){

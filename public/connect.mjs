@@ -1,4 +1,4 @@
-import {ask,notify,calendar} from './ui.mjs';
+import {ask} from './ui.mjs';
 import {tr} from './language.mjs';
 const native=window.Capacitor?.isNativePlatform?.();
 const settings=document.querySelector('#options');
