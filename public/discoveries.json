@@ -1,5 +1,49 @@
 [
   {
+    "pageTitle": "Insert Title Here",
+    "url": "https://alkaloid.com.mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov",
+    "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov",
+    "source": "alkaloid.com.mk",
+    "foundVia": [
+      "https://alkaloid.com.mk/"
+    ],
+    "channel": "sitemap",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png"
+  },
+  {
+    "pageTitle": "Insert Title Here",
+    "url": "https://alkaloid.com.mk/mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov-mk",
+    "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov mk",
+    "source": "alkaloid.com.mk",
+    "foundVia": [
+      "https://alkaloid.com.mk/"
+    ],
+    "channel": "sitemap",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png"
+  },
+  {
     "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
     "banner": "covers/d511994c2486ebefd42c38b2.webp",
     "bannerSource": "https://dinevsnacks.com/baner-nagradna-share.jpg",
@@ -12,7 +56,13 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    }
   },
   {
     "end": "2027-02-07",
@@ -28,7 +78,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 65,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "deadline": 10,
+        "source": 10
+      }
+    }
   },
   {
     "pageTitle": "Наградна игра на АД Европа Скопје “Во Европа дојди, со скутер во авантура појди!” - добитници од второ извлекување на 07.08.2024 | Evropa",
@@ -41,7 +100,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Наградна игра “Во Европа дојди, со скутер во авантура појди!” - Добитници од првото извлекување на 26.06.2024 год. | Evropa",
@@ -54,9 +114,15 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
+    "start": "2026-05-21",
+    "end": "2026-09-21",
+    "dateSource": "https://evropa.com.mk/sites/default/files/2026-05/baner_nagradna_igra_2026_za_sajt.jpg",
+    "dateMethod": "image",
+    "dateExcerpt": "авени на нашите социјални мрежи N yf \"Времетраење на наградната игра: 21.05.2026 - 21.09.2026 SE \"Во наградната игра може д",
     "pageTitle": "Решение за наградна игра \"Купи, вкуси, вози!\"  | Evropa",
     "banner": "covers/0eab2ee0ee0dd991704ee8ca.webp",
     "bannerSource": "https://evropa.com.mk/sites/default/files/2026-05/baner_nagradna_igra_2026_za_sajt.jpg",
@@ -69,7 +135,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 65,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "image date": -10
+      }
+    }
   },
   {
     "start": "2022-11-21",
@@ -88,7 +164,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-12-14",
@@ -124,7 +209,45 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
+  },
+  {
+    "entry": "Купи кои било Maggi производи во вредност од најмалку 99 денари. Испрати СМС-порака на бројот 149941 со бројот на фискалната сметка испишан на горниот дел од сметката, празно место, датумот (ден.месец), празно место и времето на купување (час:минути) и учествуваj во НАГРАДНАТА ИГРА.",
+    "start": "2026-11-17",
+    "end": "2027-01-07",
+    "dateSource": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246",
+    "dateExcerpt": "Период: 2026-11-17 — 2027-01-07",
+    "pageTitle": "СО СРЦЕ ДО ПОБЕДА! ЗАЕДНО ВО ГЕРМАНИЈА!",
+    "banner": "covers/0c0940c72d3a12643a2c61b3.webp",
+    "bannerSource": "https://nagradnaigra.net/media/promotions/57678987-3c5a-4ac0-87d6-b80033dff8fc.png",
+    "url": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246",
+    "title": "Maggi Наградна игра Наскоро завршува Северна Македонија Наградна игра Maggi СО СРЦЕ ДО ПОБЕДА! ЗАЕДНО ВО ГЕРМАНИЈА! Уште 6 дена",
+    "source": "nagradnaigra.net",
+    "foundVia": [
+      "https://nagradnaigra.net/mk/severna-makedonija"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 60,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "prize": "Се доделуваат 33 награди: патување во Дизниленд во Париз за две лица, iPhone 16 128GB White, паметен часовник Fuego HKY1532 и пакет производи Dinev 4U со шолја.",
@@ -137,7 +260,7 @@
     "banner": "covers/571dfed7f0c306569174c148.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/11872d45-523c-44c0-b3aa-07b20337f45d.png",
     "url": "https://nagradnaigra.net/promocija/vkusi-ja-srekjata-b08c8001",
-    "title": "Активна Северна Македонија Наградна игра Dinev 4U Вкуси ја среќата до 1 март 2027 г.",
+    "title": "Активна Северна Македонија Наградна игра Dinev 4U Вкуси ја среќата до March 1, 2027",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -145,7 +268,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "prize": "Главна награда: организирано патување во Исланд за две лица, од 10 до 16 април 2027 година. Пакетот вклучува повратни авионски билети, трансфери, сместување и факултативни излети според понудата на туристичката агенција. Личните трошоци, патните исправи, визите и осигурувањето се на товар на патниците. Наградата не може да се замени за пари или друга награда.",
@@ -158,7 +291,7 @@
     "banner": "covers/1c48b730e9be3e992dabf50e.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/44d34666-4c71-459f-83a8-9aacba435635.png",
     "url": "https://nagradnaigra.net/promocija/dobra-avantura-island-za-dvajca-6e9e3cb9",
-    "title": "Активна Северна Македонија Наградна игра Dobra Voda Добра авантура: Исланд за двајца! до 7 февруари 2027 г.",
+    "title": "Активна Северна Македонија Наградна игра Dobra Voda Добра авантура: Исланд за двајца! до February 7, 2027",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -166,28 +299,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
-  },
-  {
-    "prize": "Вкупно 105 награди во вредност од 722.535 денари со вклучен ДДВ: 1 парична награда – вредносен ваучер од 150.000 денари; 1 паметен телефон Apple iPhone 18 Pro 256GB Black; 3 лаптопи NB HP 250R G10 Core 3 100U/8GB/256GB; 2 уреди за стилизирање коса Dyson ceramic pink/rose gold; 3 камери Go pro max 360; 15 Gift Card City Mall; 15 Gift Card East Gate; 15 LEGO Star Wars; 50 Milka X-Mass Packs.",
-    "entry": "За учество, лицата над 18 години кои се граѓани на Северна Македонија треба да купат новогодишно пакетче од брендот Милка и да го испратат кодот од внатрешноста на пакетчето со СМС-порака на 148-900. Секој код може да се искористи само еднаш. Еден учесник може да испраќа неограничен број СМС-пораки со различни кодови. Учесниците треба да го зачуваат картончето со кодот до објавувањето на добитниците. Секоја СМС-порака се тарифира 5,9 денари со вклучен ДДВ. Вработените на организаторот и на ТД ТЕРА КОМУНИКЕЈШНС ДООЕЛ СКОПЈЕ, како и нивните деца, сопружници и родители, немаат право на учество.",
-    "start": "2026-11-15",
-    "end": "2027-01-15",
-    "dateSource": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19",
-    "dateExcerpt": "Период: 2026-11-15 — 2027-01-15",
-    "pageTitle": "Официјални правила на наградната игра",
-    "banner": "covers/05fa957a89356995b1f6816e.webp",
-    "bannerSource": "https://nagradnaigra.net/media/promotions/85ebf027-ded2-41a5-a83c-d32395146592.png",
-    "url": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19",
-    "title": "Активна Северна Македонија Наградна игра Милка Официјални правила на наградната игра до 15 јануари 2027 г.",
-    "source": "nagradnaigra.net",
-    "foundVia": [
-      "https://nagradnaigra.net/mk/severna-makedonija"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "prize": "Вкупниот награден фонд изнесува 3.648.544 денари: 1 парична награда од 1.000.000 денари; 3 парични награди од 100.000 денари; 5 парични награди од 20.000 денари; 5 парични награди од 10.000 денари; 12 телефони iPhone 18 Pro; 6 часовници Garmin; 24 слушалки JBL; 12 ваучери за ручек во винарија за две лица; 138 пакети вино; 114 пакети вино Т'га за југ; 120 вински аксесоари; и 60 Lyxa VS. Главната награда од 1.000.000 денари се извлекува на 19 март 2027 година.",
@@ -200,7 +322,7 @@
     "banner": "covers/b125072650e2fdcad2d6d499.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/2ad49a1f-6f7d-4fa9-ae9d-74bdcffe59e6.png",
     "url": "https://nagradnaigra.net/promocija/tikves-nagradna-igra-2026-12-15-2027-03-15-e67bdb60",
-    "title": "Активна Северна Македонија Наградна игра Тиквеш Тиквеш – Наградна игра (2026-12-15 – 2027-03-15) до 15 март 2027 г.",
+    "title": "Активна Северна Македонија Наградна игра Тиквеш Тиквеш – Наградна игра (2026-12-15 – 2027-03-15) до March 15, 2027",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -208,7 +330,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "prize": "1. Ловечка јакна и панталони Percussion Bristol — вредност 13.000 денари. 2. Јакна Percussion Imperlight Evo и капа Grand Nord — вредност 9.000 денари. 3. Ловечка јакна Percussion Tradition — вредност 6.000 денари.",
@@ -221,7 +353,7 @@
     "banner": "covers/73d72e03c271831d204f2703.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/0be39ae9-a5be-4fef-bdd0-71966a682505.png",
     "url": "https://nagradnaigra.net/promocija/nagradna-igra-na-arsenal-2dd1de97",
-    "title": "Завршена Северна Македонија Наградна игра Arsenal Наградна игра на Arsenal до 25 декември 2026 г.",
+    "title": "Завршена Северна Македонија Наградна игра Arsenal Наградна игра на Arsenal до December 25, 2026",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -229,7 +361,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "prize": "Месечно се доделуваат две награди од 100.000 денари, две од 50.000 денари и две од 30.000 денари. Главните награди се 1.000.000, 500.000 и 300.000 денари. Вкупниот награден фонд е 3.960.000 денари.",
@@ -242,7 +384,7 @@
     "banner": "covers/64900444464ece51fe129cbb.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/ab182394-9d1d-48b3-bd3d-215d5674966d.png",
     "url": "https://nagradnaigra.net/promocija/master-dobivka-od-stopanska-banka-c1754adc",
-    "title": "Завршена Северна Македонија Наградна игра Mastercard „MASTER ДОБИВКА“ од Стопанска банка до 31 декември 2026 г.",
+    "title": "Завршена Северна Македонија Наградна игра Mastercard „MASTER ДОБИВКА“ од Стопанска банка до December 31, 2026",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -250,7 +392,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "entry": "Право на учество имаат полнолетни државјани на Северна Македонија со живеалиште во земјата, освен вработените во Рамстор Македонија ДОО и членовите на нивните потесни семејства. Во периодот од 26 октомври до 20 декември 2026 година, купете производи во вредност од најмалку 1.000 денари на една фискална сметка во продажен објект на Рамстор, во онлајн продавницата Рамстор до дома или во продавница во Рамстор Мол. За секои потрошени 1.000 денари се добива еден купон. Приложете ја сметката на каса или на означен пулт, побарајте купон, пополнете ги задолжителните податоци и ставете го купонот во означената кутија во продажниот објект каде што е направено купувањето. Зачувајте ја оригиналната сметка до главното извлекување, бидејќи е потребна за преземање на наградата. Секој купон мора да се однесува на различна квалификувана фискална сметка; може да се учествува со неограничен број купони. Извлекувањето е на 24 декември 2026 година.",
@@ -262,7 +414,7 @@
     "banner": "covers/8b52b0ead79fdddc01629979.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg",
     "url": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba",
-    "title": "Завршена Северна Македонија Наградна игра Ramstore 21 година Рамстор – растеме со вас! до 20 декември 2026 г.",
+    "title": "Завршена Северна Македонија Наградна игра Ramstore 21 година Рамстор – растеме со вас! до December 20, 2026",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -270,19 +422,29 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 60,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "instructions": 10
+      }
+    }
   },
   {
-    "entry": "Купи кои било Maggi производи во вредност од најмалку 99 денари. Испрати СМС-порака на бројот 149941 со бројот на фискалната сметка испишан на горниот дел од сметката, празно место, датумот (ден.месец), празно место и времето на купување (час:минути) и учествуваj во НАГРАДНАТА ИГРА.",
-    "start": "2026-11-17",
-    "end": "2027-01-07",
-    "dateSource": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246",
-    "dateExcerpt": "Период: 2026-11-17 — 2027-01-07",
-    "pageTitle": "СО СРЦЕ ДО ПОБЕДА! ЗАЕДНО ВО ГЕРМАНИЈА!",
-    "banner": "covers/0c0940c72d3a12643a2c61b3.webp",
-    "bannerSource": "https://nagradnaigra.net/media/promotions/57678987-3c5a-4ac0-87d6-b80033dff8fc.png",
-    "url": "https://nagradnaigra.net/promocija/promocija-092feec0-789e-4929-8df0-14d5fe1d0246",
-    "title": "Наскоро завршува Северна Македонија Наградна игра Maggi СО СРЦЕ ДО ПОБЕДА! ЗАЕДНО ВО ГЕРМАНИЈА! Уште 6 дена",
+    "prize": "Вкупно 105 награди во вредност од 722.535 денари со вклучен ДДВ: 1 парична награда – вредносен ваучер од 150.000 денари; 1 паметен телефон Apple iPhone 18 Pro 256GB Black; 3 лаптопи NB HP 250R G10 Core 3 100U/8GB/256GB; 2 уреди за стилизирање коса Dyson ceramic pink/rose gold; 3 камери Go pro max 360; 15 Gift Card City Mall; 15 Gift Card East Gate; 15 LEGO Star Wars; 50 Milka X-Mass Packs.",
+    "entry": "За учество, лицата над 18 години кои се граѓани на Северна Македонија треба да купат новогодишно пакетче од брендот Милка и да го испратат кодот од внатрешноста на пакетчето со СМС-порака на 148-900. Секој код може да се искористи само еднаш. Еден учесник може да испраќа неограничен број СМС-пораки со различни кодови. Учесниците треба да го зачуваат картончето со кодот до објавувањето на добитниците. Секоја СМС-порака се тарифира 5,9 денари со вклучен ДДВ. Вработените на организаторот и на ТД ТЕРА КОМУНИКЕЈШНС ДООЕЛ СКОПЈЕ, како и нивните деца, сопружници и родители, немаат право на учество.",
+    "start": "2026-11-15",
+    "end": "2027-01-15",
+    "dateSource": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19",
+    "dateExcerpt": "Период: 2026-11-15 — 2027-01-15",
+    "pageTitle": "Официјални правила на наградната игра",
+    "banner": "covers/05fa957a89356995b1f6816e.webp",
+    "bannerSource": "https://nagradnaigra.net/media/promotions/85ebf027-ded2-41a5-a83c-d32395146592.png",
+    "url": "https://nagradnaigra.net/promocija/oficijalni-pravila-na-nagradnata-igra-9babaa19",
+    "title": "Милка Наградна игра Активна Северна Македонија Наградна игра Милка Официјални правила на наградната игра до January 15, 2027",
     "source": "nagradnaigra.net",
     "foundVia": [
       "https://nagradnaigra.net/mk/severna-makedonija"
@@ -290,7 +452,17 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 70,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
+      }
+    }
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbHB1Mk5FTGluWDBzQWltcWxNQWJaOEFjWTZiU1RNY19mMVdwa2lGUnhFMU5aT29peG4yV194M1ZIclRQS3NKaGh4dUZfUHVsaFpIWEIyZC1pYnBYckw1UFRoMVBsZXpVUF9WWFh1cWNUdmR2RlZvUnR0TlZTU0hjVVJMelBqenVNVWpoWXNhMzBKaVdEZHRuRXAwYkVGbERFaHA4d2NJWll3QmZDeHRBQ2ZMektMYTdjRXhZUzlQWUtiOEllcEpVTmJFRm1OMzZKUkJ0eU5rclJ0LUVldThIbg?oc=5",
@@ -302,7 +474,11 @@
     "channel": "Google News",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
@@ -314,7 +490,11 @@
     "channel": "Google News",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-30"
+    "lastSeen": "2026-12-30",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORk1hdFJBWkFXcG9xaEF1N1FPbldSUE9seEZhd3J2dmdCbmxva1k4bC0yLUFOTGhDYmd5M3BMN3ROanhHZWZhMk94OXhnbFh0ZjJ0UmdRa0pvR0JyUTlOc2puT29yd2xoS1JlYTF1aTV5T2hvRVVDQ3RaWFdTSDctR0Q2V0ZOLTZaMjhra1pIQlZQWUkyY25ZbU1jMHQ3empnR1pseWcxMTk1S05yUnRPWDJFckdJeVVYT2RoZHpCaGQ1M1Z6eTNOaXU2LVlIV0lJVHc?oc=5",
@@ -326,7 +506,11 @@
     "channel": "Google News",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPM1BnN1dtdkpGZG45TldYdC1HMmhWMmJsTGtuN1Yta2VTb2o4cV9UcmlSV0J4MlB2a2RCZGdFa09Nd3YySHpBLUhGVTJFMEMyeXlXNkZKWlhwMmtELUhkRnFCcFZQVkw3ZUFzdWhwbzVwbjBRYTY3b3BVdjhDTFdvcHZGLWE3bzF6MWRIYmpYdkQ3NTJNVW1TX2hzU3hDRGZqcGlUWW5MdWtLNW1lRW53cFJLX1lOM09ORW1kM2ZTR1VTYXluUVJ2OFR6US1PbExvazRYcnFmYVdya0I4?oc=5",
@@ -338,7 +522,11 @@
     "channel": "Google News",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "url": "https://online.fliphtml5.com/juqiw/nagradna-igra-2025_FINAL_FINALflaer/",
@@ -350,7 +538,11 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "pageTitle": "Birra Moretti наградна игра и добитници",
@@ -365,7 +557,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Birra Moretti наградна игра и добитници",
@@ -378,9 +571,10 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "start": "2026-04-06",
@@ -400,7 +594,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-04-06",
@@ -418,9 +621,18 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10,
+        "unavailable": -30
+      }
+    }
   },
   {
     "start": "2023-06-07",
@@ -440,7 +652,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "start": "2023-06-07",
@@ -458,9 +671,10 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -475,7 +689,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -488,9 +709,16 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {
+        "publisher": 25,
+        "unavailable": -30
+      }
+    }
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -505,7 +733,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -518,9 +747,10 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -535,7 +765,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -548,9 +779,10 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -565,7 +797,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -578,9 +817,16 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {
+        "publisher": 25,
+        "unavailable": -30
+      }
+    }
   },
   {
     "start": "2022-07-05",
@@ -599,7 +845,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2022-07-05",
@@ -616,16 +871,20 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10,
+        "unavailable": -30
+      }
+    }
   },
   {
-    "start": "2021-08-25",
-    "end": "2021-10-10",
-    "endTime": "23:59",
-    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -636,9 +895,16 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "start": "2021-08-25",
@@ -658,7 +924,16 @@
     "channel": "website",
     "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10,
+        "unavailable": -30
+      }
+    }
   },
   {
     "start": "2022-05-16",
@@ -678,7 +953,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2022-05-16",
@@ -698,7 +982,16 @@
     "channel": "website",
     "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10,
+        "unavailable": -30
+      }
+    }
   },
   {
     "banner": "covers/8b52b0ead79fdddc01629979.webp",
@@ -713,9 +1006,11 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
+    "dateMethod": "image",
     "banner": "covers/f21d9419201ce4500d5d466a.webp",
     "bannerSource": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitnici.png",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitnici.png",
@@ -728,7 +1023,8 @@
     "channel": "RSS",
     "check": "unconfirmed",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "start": "2026-05-14",
@@ -745,7 +1041,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/11/so-nivea-i-ramstor-do-podaroczi-za-naјloјalnite-potroshuvachi-od-01.pdf",
@@ -758,7 +1055,8 @@
     "channel": "RSS",
     "check": "unconfirmed",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "start": "2026-07-28",
@@ -775,7 +1073,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/08/tuk.pdf",
@@ -792,13 +1099,21 @@
     "end": "2026-08-31",
     "dateExcerpt": "Наградна игра “Tuk & Bake Rolls” (01.08-31.08.2026)",
     "start": "2026-08-01",
-    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/08/tuk.pdf"
+    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/08/tuk.pdf",
+    "confidence": {
+      "score": 55,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-11-17",
     "end": "2026-12-16",
     "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/11/pravila-nagradna-igra-f1.pdf",
-    "dateExcerpt": "EMETPAEHE НА НАГРАДНАТА ИГРА Наградната игра ќе се одржи во период од 17.11.2026 до 16.12.2026. Член 3 ЦЕЛ НА НАГРАДНАТА ИГР",
+    "dateExcerpt": "ЕМЕТРАЕЊЕ HA НАГРАДНАТА ИГРА Наградната игра ќе се одржи во период од 17.11.2026 до 16.12.2026. Член 3 ЦЕЛ НА НАГРАДНАТА ИГР",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/11/pravila-nagradna-igra-f1.pdf",
     "title": "Наградна игра “ДОРИТОС И ФОРМУЛА 1 2026” (17.11.2026-16.12.2026)",
     "source": "ramstore.com.mk",
@@ -809,7 +1124,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-05-15",
@@ -826,7 +1150,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "start": "2026-10-01",
@@ -843,7 +1168,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-11-01",
@@ -859,9 +1193,22 @@
     "channel": "website",
     "check": "unavailable",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25,
+        "period": 20,
+        "source": 10,
+        "unavailable": -30
+      }
+    }
   },
   {
+    "start": "2026-10-26",
+    "end": "2026-12-20",
+    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/10/pravila-na-nagradna-igra-2026.pdf",
+    "dateExcerpt": "ство, потрошувачот треба во периодот на траење на Наградната игра (од 26.10.2026 до 20.12.2026 година) да ги исполни следнив",
     "banner": "covers/8b52b0ead79fdddc01629979.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/10/pravila-na-nagradna-igra-2026.pdf",
@@ -874,7 +1221,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "pageTitle": "Второ коло добитници од големата наградна игра со Mastercard",
@@ -889,7 +1245,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Добитници од четвртото извлекување од наградната игра „Мастерплан“",
@@ -904,7 +1261,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Наградна игра со Mastercard",
@@ -917,7 +1275,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Први добитници од големата наградна игра со Mastercard",
@@ -932,7 +1297,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Соопштение за добитници од петтото извлекување на наградната игра со Mastercard",
@@ -947,7 +1313,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Соопштение за добитници од шестото извлекување на наградната игра со Mastercard",
@@ -962,7 +1329,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Трето коло добитници од големата наградна игра со Mastercard",
@@ -977,7 +1345,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "Заврши наградно доделување на шест iPhone 16 PRO MAX од Телекабел",
@@ -992,7 +1361,14 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Наградна игра - Telekabel",
@@ -1007,7 +1383,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "url": "https://telekabel.com.mk/wp-content/uploads/2026/06/Правила-за-наградната-игра-30-години-лојалност-вози-со-стил.pdf",
@@ -1019,7 +1402,13 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    }
   },
   {
     "pageTitle": "ТРИ шанси за MacBook – ново наградување од Телекабел",
@@ -1034,7 +1423,14 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "end": "2025-11-09",
@@ -1052,7 +1448,16 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 65,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "deadline": 10,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2026-12-15",
@@ -1071,9 +1476,23 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
+    "start": "2026-12-15",
+    "end": "2027-03-15",
+    "endTime": "23:59",
+    "dateSource": "https://tikves.com.mk/wp-content/uploads/2026/12/Правила-на-наградната-игра.pdf",
+    "dateExcerpt": "о наградната игра ќе можат да испраќаат пораки преку СМС или Вибер од 15.12.2026 година од 00:00:01 часот до 15.03.2027 година до 23:59:59 часот. Со",
     "pageTitle": "Правила за наградна игра",
     "banner": "covers/f127bd0d1f2376bb372873f9.webp",
     "bannerSource": "https://tikves.com.mk/wp-content/uploads/2026/12/Правила-на-наградната-игра-pdf-424x6001-1-300x300.jpg",
@@ -1086,7 +1505,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "pageTitle": "Верна",
@@ -1101,7 +1529,11 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "start": "2026-11-11",
@@ -1120,7 +1552,16 @@
     "channel": "RSS",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "pageTitle": "Витаминка ја додели главната награда од големата наградна игра „Крцкај си награди со Стоби Флипс и Чоко Стоби“ - Vitaminka",
@@ -1135,7 +1576,8 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "result",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": null
   },
   {
     "pageTitle": "VIVA",
@@ -1148,7 +1590,139 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    }
+  },
+  {
+    "pageTitle": "Pravila i uslovi učestvovanja u nagradnom konkursu »Za ramazan ispunjen radošću«",
+    "url": "https://www.argeta.com/ba/pravila/pravila-i-uslovi-ucestvovanja-u-nagradnom-konkursu-za-ramazan-ispunjen-radoscu",
+    "title": "pravila i uslovi ucestvovanja u nagradnom konkursu za ramazan ispunjen radoscu",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradnem natečaju: Prileti v Planico",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradnem-natecaju-prileti-v-planico",
+    "title": "pravila in pogoji sodelovanja v nagradnem natecaju prileti v planico",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri » »Kateri športnik/športnica ti je to sezono najbolj vroč?«, objavljeni dne  5.9. 2024",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-kateri-sportnik-sportnica-ti-je-to-sezono-najbolj-vroc-objavljeni-dne-5-9-2024",
+    "title": "pravila in pogoji sodelovanja v nagradni igri kateri sportnik sportnica ti je to sezono najbolj vroc objavljeni dne 5 9 2024",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri: “Zakaj bi zamenjal sonce za sneg in si ogledal tekmo svetovnega pokala v alpskem smučanju  4. 1. 2025, v Kranjski Gori«",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-zakaj-bi-zamenjal-sonce-za-sneg",
+    "title": "pravila in pogoji sodelovanja v nagradni igri zakaj bi zamenjal sonce za sneg",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
+  },
+  {
+    "pageTitle": "Pravila nagradne igre „Argeta food korner“",
+    "url": "https://www.argeta.com/ba/pravila/pravila-nagradne-igre-argeta-food-korner",
+    "title": "pravila nagradne igre argeta food korner",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
+  },
+  {
+    "pageTitle": "Splošni pogoji sodelovanja in pravila nagradne igre “Osvoji Argeta Junior nogometno žogo«",
+    "url": "https://www.argeta.com/pravila/splosni-pogoji-sodelovanja-in-pravila-nagradne-igre-osvoji-argeta-junior-nogometno-zogo",
+    "title": "splosni pogoji sodelovanja in pravila nagradne igre osvoji argeta junior nogometno zogo",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Novosti Archive - jana",
@@ -1163,7 +1737,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Pravila nagradnog natječaja: Najdraže nogometne uspomene",
@@ -1178,7 +1759,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Dorina те носи во чокошопингтерапија",
@@ -1193,7 +1781,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Известување за правила на пополнување на стари изданија од албумот Životinjsko carstvo",
@@ -1208,7 +1803,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "url": "https://www.lig-at.com/LUKOIL-Macedonia/mk/News/News/fudbalskiot-tim-na-lukoil-makedonija-shampion-na_1",
@@ -1220,7 +1822,11 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2026-12-31"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    }
   },
   {
     "pageTitle": "Како да станете и вие добитник?Добитници",
@@ -1233,12 +1839,21 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "pageTitle": "Сподели го задоволството - Доведи пријател и освој бонус!",
+    "banner": "covers/072fb2ca9e90f26c3464f9ee.webp",
+    "bannerSource": "https://www.unibank.mk/2024%2f06%2f07%2fUni_roditeli_630_x_300.jpg",
     "url": "https://www.unibank.mk/pocetna/vesti-i-mediumi/promocii/ns-newsarticle-spodeli-go-zadovolstvoto---dovedi-prijatel-i-osvoj-bonus.nspx",
-    "title": "Сподели го задоволството - Доведи пријател и освој бонус!",
+    "title": "ns newsarticle spodeli go zadovolstvoto   dovedi prijatel i osvoj bonus.nspx",
     "source": "www.unibank.mk",
     "foundVia": [
       "https://www.unibank.mk/"
@@ -1246,9 +1861,14 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2026-12-31",
-    "banner": "covers/072fb2ca9e90f26c3464f9ee.webp",
-    "bannerSource": "https://www.unibank.mk/2024%2f06%2f07%2fUni_roditeli_630_x_300.jpg"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    }
   },
   {
     "start": "2026-03-04",
@@ -1267,7 +1887,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2025-09-01",
@@ -1286,7 +1915,16 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   },
   {
     "start": "2025-10-01",
@@ -1305,6 +1943,15 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01"
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    }
   }
 ]
