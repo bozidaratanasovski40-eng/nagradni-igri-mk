@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['service/rewards.mjs','release/push.sh','release/alerts.js','release/play.mjs', 'public/**', 'package*.json', 'capacitor.config.json', 'scripts/mobile.mjs', '.github/workflows/mobile.yml']
+    paths: ['release/VerifyBundle.java','release/test-sign.sh','service/rewards.mjs','release/push.sh','release/alerts.js','release/play.mjs', 'public/**', 'package*.json', 'capacitor.config.json', 'scripts/mobile.mjs', '.github/workflows/mobile.yml']
 permissions:
   contents: read
 jobs:
@@ -35,6 +35,7 @@ jobs:
           sed -i -E "s/versionCode [0-9]+/versionCode $GITHUB_RUN_NUMBER/" app/build.gradle
           grep -q "versionCode $GITHUB_RUN_NUMBER" app/build.gradle
           bash gradlew assembleDebug bundleRelease
+      - run: bash release/test-sign.sh android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: Dobivka-unsigned-${{ github.run_number }}

@@ -15,4 +15,5 @@ out="${input%.aab}-signed.aab"
 jarsigner -keystore "$key" -signedjar "$out" "$input" upload
 jarsigner -verify "$out"
 keytool -exportcert -rfc -keystore "$key" -alias upload -file "$dir/upload.pem"
+java "$(dirname "$0")/VerifyBundle.java" "$out" "$dir/upload.pem"
 echo "Back up $key and its password separately. Upload $out."
