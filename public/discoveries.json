@@ -1631,6 +1631,7 @@
   },
   {
     "pageTitle": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
+    "firstSeen": "2027-01-01",
     "url": "https://stb.com.mk/novosti/dobitnici-na-grantovi-sonmen-vol8/",
     "title": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
     "source": "stb.com.mk",
@@ -1641,7 +1642,6 @@
     "check": "unconfirmed",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": null,
     "documentType": "winner"
   },

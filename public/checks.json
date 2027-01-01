@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
+    "date": "2027-01-01",
+    "state": "unconfirmed",
+    "observedEnd": null
+  },
+  {
+    "url": "https://www.dm.mk/marki/max-factor/nagradna-igra-3282862",
+    "date": "2027-01-01",
+    "state": "unconfirmed",
+    "observedEnd": null
+  },
+  {
+    "url": "https://www.kolidfoods.com/uploads/pravilaxmas.pdf",
+    "date": "2027-01-01",
+    "state": "deadline-match",
+    "observedEnd": "2027-01-15"
+  },
+  {
+    "url": "https://dobravoda.com.mk/island/",
+    "date": "2027-01-01",
+    "state": "deadline-match",
+    "observedEnd": "2027-02-07"
+  },
+  {
+    "url": "https://dinevsnacks.com/vkusi-ja-srekjata/pravila/",
+    "date": "2027-01-01",
+    "state": "unconfirmed",
+    "observedEnd": null
+  },
+  {
+    "url": "https://www.maggi.mk/statija/srce-do-pobeda-zaedno-vo-germanija/",
+    "date": "2027-01-01",
+    "state": "deadline-match",
+    "observedEnd": "2027-01-07"
+  },
+  {
+    "url": "https://tikves.com.mk/наградна-игра/",
+    "date": "2027-01-01",
+    "state": "deadline-match",
+    "observedEnd": "2027-03-15"
+  }
+]
