@@ -21,6 +21,9 @@ services:
         condition: service_healthy
     environment:
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set a random token}
+      AUTH_URL: ${AUTH_URL:-}
+      AUTH_PUBLIC: ${AUTH_PUBLIC:-}
+      AUTH_SECRET: ${AUTH_SECRET:-}
       DATABASE_URL: postgres://postgres:${DB_PASS}@db:5432/dobivka
       VAPID_PUBLIC: ${VAPID_PUBLIC:-}
       VAPID_PRIVATE: ${VAPID_PRIVATE:-}

@@ -9,3 +9,13 @@ Use the repository root. The static preview retains email reports, local prefere
 5. Native push uses release/push.sh and the existing reviewed workflow. Configure OneSignal with FCM and APNs and supply ONESIGNAL_APP_ID and ONESIGNAL_KEY only in the appropriate build and workflow settings. Verify enrollment, opt-out, and receipt on physical devices. Normal debug builds omit this plugin.
 
 GET /api/campaigns, /api/discoveries, /api/logos, /api/draws and /api/brands expose feed snapshots. Nginx also routes the existing JSON paths to these handlers. POST /api/report takes id and reason. POST /api/event accepts only predefined counters. GET /api/admin and POST /api/admin/resolve require the bearer token. The local test uses temporary SQLite and never sends push.
+
+## Optional accounts and manual sync
+
+Deploy only behind HTTPS. Use a separate Supabase Auth project for staging. Configure AUTH_URL (https://PROJECT.supabase.co), AUTH_PUBLIC (anon key) and AUTH_SECRET (server-only service role key) through the deployment environment. Keep the service role key out of client builds and public files. Configure the exact web root as the allowed redirect, email login, Google and Apple in that project. Test the authorization callbacks and account deletion on staging. The static preview and native builds stay in guest mode.
+
+The API checks each bearer token against the provider and uses the returned subject as the vault owner. GET /api/vault returns the current encrypted file and revision. PUT requires that revision and accepts up to 32 MiB of encrypted file data. An intervening write returns 409. DELETE removes the auth user and then the encrypted database row. If database cleanup fails after identity deletion, remove orphaned rows administratively. The passphrase cannot be recovered by restoring an auth account.
+
+Signing in never uploads data. Sync merges lists and receipt IDs with local values taking priority, so an older local edit can win, and deletions can reappear. Use explicit replacement for a one-way copy. There is no background sync. Local data is shared within a browser profile, including after sign-out. Before switching people, download a backup, sign out, clear the local profile and disable browser push. Apply followed-brand web push preferences again after changing the followed list. Only those selected names are sent with that subscription. Deleting the account does not remove independent web push subscriptions.
+
+Run node service/accounts.test.mjs for the mock identity and SQLite tests. Before any public release, exercise real provider logins, concurrent sync, PostgreSQL restore and deletion, and Web Push with a staging device.

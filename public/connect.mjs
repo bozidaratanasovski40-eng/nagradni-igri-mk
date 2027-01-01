@@ -31,7 +31,21 @@ config.then(async c=>{
  const reg=await navigator.serviceWorker.ready;
  let sub=await reg.pushManager.getSubscription();
  const btn=document.querySelector('#alerts'),msg=document.querySelector('#notice');
+ const scope=document.createElement('button');
+ scope.id='brand-alerts';
+ btn.after(scope);
+ scope.textContent=tr('Избери брендови за известувања','Zgjidh markat për njoftime');
+ scope.onclick=async()=>{
+  const names=JSON.parse(localStorage.getItem('dobivka.personal.v1')||'{}').following||[];
+  const selected=names.length&&confirm(tr('Испрати ги следените брендови за да примаш само нивни известувања? Откажи за повеќе опции.','Dërgo markat e ndjekura për të marrë njoftime vetëm për to? Anulo për opsione të tjera.')+' '+names.join(', '));
+  if(!selected&&!confirm(tr('Примај за сите брендови и отстрани го филтерот од серверот?','Merr për të gjitha markat dhe hiq filtrin nga serveri?')))return;
+  try{
+   await post('push',{...sub.toJSON(),brands:selected?names:[]});
+   msg.textContent=selected?tr('Избрани брендови · ','Markat e zgjedhura · ')+names.length:tr('Сите брендови','Të gjitha markat');
+  }catch{msg.textContent=tr('Промената не успеа.','Ndryshimi dështoi.')}
+ };
  function display(){
+  scope.hidden=!sub;
   btn.hidden=false;
   btn.textContent=sub?tr('Исклучи известувања','Çaktivizo njoftimet'):tr('Вклучи известувања','Aktivizo njoftimet');
   msg.textContent=sub?tr('Вклучени за нови проверени игри','Aktive për lojëra të verifikuara'):tr('Добиј известување за нова проверена игра.','Merr njoftime për lojëra të verifikuara.');

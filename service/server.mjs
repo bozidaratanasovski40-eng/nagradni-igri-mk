@@ -1,3 +1,5 @@
+import {interested} from './accounts.mjs';
+import {accounts} from './accounts.mjs';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
@@ -21,6 +23,8 @@ await query('CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY, created TEX
 await query('CREATE TABLE IF NOT EXISTS events(day TEXT, name TEXT, total INTEGER, PRIMARY KEY(day,name))');
 await query('CREATE TABLE IF NOT EXISTS subscriptions(endpoint TEXT PRIMARY KEY, body TEXT)');
 await query('CREATE TABLE IF NOT EXISTS deliveries(endpoint TEXT, campaign TEXT, PRIMARY KEY(endpoint,campaign))');
+const vault=await accounts(query,env);
+await query('CREATE TABLE IF NOT EXISTS interests(endpoint TEXT PRIMARY KEY, brands TEXT)');
 const names=['campaigns','discoveries','brands','logos','draws'];
 const read=name=>JSON.parse(readFileSync('public/'+name+'.json'));
 const games=read('campaigns');
@@ -37,7 +41,8 @@ async function notify(){
   const now=new Date(),timeZone='Europe/Skopje';
   for(const g of pending){
     if(category(g,now.toLocaleDateString('en-CA',{timeZone}),now.toLocaleTimeString('en-GB',{timeZone}))!=='active')continue;
-    for(const {endpoint,body} of await query('SELECT * FROM subscriptions')){
+    for(const {endpoint,body,brands} of await query('SELECT subscriptions.endpoint,body,brands FROM subscriptions LEFT JOIN interests ON subscriptions.endpoint=interests.endpoint')){
+      if(brands&&!interested(g,JSON.parse(brands),read('brands')))continue;
       if((await query('SELECT 1 FROM deliveries WHERE endpoint=$1 AND campaign=$2',endpoint,g.id)).length)continue;
       try{
         await push.sendNotification(JSON.parse(body),JSON.stringify({title:g.title,id:g.id}),{TTL:86400,timeout:8000});
@@ -50,6 +55,7 @@ async function notify(){
   }
 }
 async function unsubscribe(endpoint){
+  await query('DELETE FROM interests WHERE endpoint=$1',endpoint);
   await query('DELETE FROM subscriptions WHERE endpoint=$1',endpoint);
   await query('DELETE FROM deliveries WHERE endpoint=$1',endpoint);
 }
@@ -61,12 +67,13 @@ createServer(async(req,res)=>{
  const path=req.url.split('?')[0];
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
  try{
+  if(path==='/api/vault')return vault?await vault.handle(req,send):send(404,{});
   const name=path.split('/').pop().replace(/\.json$/,'');
   if(req.method==='GET'&&names.includes(name)){
    const [feed]=await query('SELECT body FROM feeds WHERE name=$1',name);
    res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'public,max-age=120'});return res.end(feed.body);
   }
-  if(path==='/api/config')return send(200,{version:1,key:push?env.VAPID_PUBLIC:null});
+  if(path==='/api/config')return send(200,{version:1,auth:vault?.config,key:push?env.VAPID_PUBLIC:null});
   if(path.startsWith('/api/admin')){
    if(req.headers.authorization!=='Bearer '+token)return send(401,{});
    if(req.method==='GET')return send(200,{
@@ -90,8 +97,11 @@ createServer(async(req,res)=>{
    if(url.protocol!=='https:'||!hosts.includes(url.host)||url.username||url.password)return send(400,{});
    if(data.remove)await unsubscribe(url.href);
    else{
+    if(data.brands!==undefined&&(!Array.isArray(data.brands)||data.brands.length>300||!data.brands.every(x=>typeof x==='string')))return send(400,{});
     if(!data.keys?.auth||!data.keys.p256dh)return send(400,{});
     await query('INSERT INTO subscriptions VALUES($1,$2) ON CONFLICT(endpoint) DO UPDATE SET body=excluded.body',url.href,JSON.stringify({endpoint:url.href,keys:data.keys}));
+    if(data.brands?.length)await query('INSERT INTO interests VALUES($1,$2) ON CONFLICT(endpoint) DO UPDATE SET brands=excluded.brands',url.href,JSON.stringify(data.brands));
+    else await query('DELETE FROM interests WHERE endpoint=$1',url.href);
    }
   }else return send(400,{});
   send(200,{ok:true});
