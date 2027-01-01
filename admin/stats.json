@@ -1,9 +1,9 @@
 [
   {
     "date": "2027-01-01",
-    "sites": 403,
-    "new": 8,
-    "seen": 82,
+    "sites": 703,
+    "new": 18,
+    "seen": 92,
     "failed": [
       "crosig.mk",
       "ddstore.mk",
@@ -19,6 +19,21 @@
       "www.ttk.com.mk",
       "zia.mk"
     ],
+    "errors": {
+      "crosig.mk": "<urlopen error timed out>",
+      "ddstore.mk": "HTTP Error 403: Forbidden",
+      "kozuvcanka.com.mk": "HTTP Error 403: Forbidden",
+      "www.anhoch.com": "HTTP Error 403: Forbidden",
+      "www.kinder.com": "HTTP Error 404: Not Found",
+      "www.neptun.mk": "HTTP Error 404: Not Found",
+      "www.nestle.mk": "HTTP Error 403: Forbidden",
+      "www.redbull.com": "HTTP Error 403: Forbidden",
+      "www.skopjecitymall.mk": "HTTP Error 429: Too Many Requests",
+      "www.superkitgo.mk": "<urlopen error [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1081)>",
+      "www.swarovski.com": "HTTP Error 403: Forbidden",
+      "www.ttk.com.mk": "<urlopen error timed out>",
+      "zia.mk": "disallowed by robots.txt"
+    },
     "outages": [
       "crosig.mk",
       "ddstore.mk",

@@ -19,7 +19,8 @@
       "signals": {
         "publisher": 25
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Insert Title Here",
@@ -41,7 +42,8 @@
       "signals": {
         "publisher": 25
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
@@ -62,7 +64,8 @@
       "signals": {
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "end": "2027-02-07",
@@ -87,9 +90,12 @@
         "deadline": 10,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "duplicateOf": "dobra-voda-island-2026"
   },
   {
+    "prize": "- Главна награда Скутер ..Vespa Sprint'' – Иван Ѓорѓиев",
     "pageTitle": "Наградна игра на АД Европа Скопје “Во Европа дојди, со скутер во авантура појди!” - добитници од второ извлекување на 07.08.2024 | Evropa",
     "url": "https://evropa.com.mk/mk/nagradna-igra-na-ad-evropa-skopje-vo-evropa-dojdi-so-skuter-vo-avantura-pojdi-dobitnici-od-vtoro",
     "title": "Наградна игра на АД Европа Скопје “Во Европа дојди, со скутер во авантура појди!” - добитници од второ извлекување на 07.08.2024",
@@ -97,11 +103,12 @@
     "foundVia": [
       "https://evropa.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Наградна игра “Во Европа дојди, со скутер во авантура појди!” - Добитници од првото извлекување на 26.06.2024 год. | Evropa",
@@ -111,11 +118,12 @@
     "foundVia": [
       "https://evropa.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unconfirmed",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "start": "2026-05-21",
@@ -132,7 +140,7 @@
     "foundVia": [
       "https://evropa.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -145,7 +153,8 @@
         "source": 10,
         "image date": -10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2022-11-21",
@@ -173,7 +182,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2026-12-14",
@@ -218,7 +228,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "entry": "Купи кои било Maggi производи во вредност од најмалку 99 денари. Испрати СМС-порака на бројот 149941 со бројот на фискалната сметка испишан на горниот дел од сметката, празно место, датумот (ден.месец), празно место и времето на купување (час:минути) и учествуваj во НАГРАДНАТА ИГРА.",
@@ -247,7 +258,9 @@
         "source": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "duplicateOf": "maggi-germanija-2026"
   },
   {
     "prize": "Се доделуваат 33 награди: патување во Дизниленд во Париз за две лица, iPhone 16 128GB White, паметен часовник Fuego HKY1532 и пакет производи Dinev 4U со шолја.",
@@ -278,7 +291,9 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "duplicateOf": "dinev-4u-2026"
   },
   {
     "prize": "Главна награда: организирано патување во Исланд за две лица, од 10 до 16 април 2027 година. Пакетот вклучува повратни авионски билети, трансфери, сместување и факултативни излети според понудата на туристичката агенција. Личните трошоци, патните исправи, визите и осигурувањето се на товар на патниците. Наградата не може да се замени за пари или друга награда.",
@@ -309,7 +324,9 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "duplicateOf": "dobra-voda-island-2026"
   },
   {
     "prize": "Вкупниот награден фонд изнесува 3.648.544 денари: 1 парична награда од 1.000.000 денари; 3 парични награди од 100.000 денари; 5 парични награди од 20.000 денари; 5 парични награди од 10.000 денари; 12 телефони iPhone 18 Pro; 6 часовници Garmin; 24 слушалки JBL; 12 ваучери за ручек во винарија за две лица; 138 пакети вино; 114 пакети вино Т'га за југ; 120 вински аксесоари; и 60 Lyxa VS. Главната награда од 1.000.000 денари се извлекува на 19 март 2027 година.",
@@ -340,7 +357,63 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "prizes": [
+      {
+        "description": "1 парична награда од 1.000.000 денари",
+        "amountMKD": 1000000,
+        "quantity": 1
+      },
+      {
+        "description": "3 парични награди од 100.000 денари",
+        "amountMKD": 100000,
+        "quantity": 3
+      },
+      {
+        "description": "5 парични награди од 20.000 денари",
+        "amountMKD": 20000,
+        "quantity": 5
+      },
+      {
+        "description": "5 парични награди од 10.000 денари",
+        "amountMKD": 10000,
+        "quantity": 5
+      },
+      {
+        "description": "12 телефони iPhone 18 Pro",
+        "quantity": 12
+      },
+      {
+        "description": "6 часовници Garmin",
+        "quantity": 6
+      },
+      {
+        "description": "24 слушалки JBL",
+        "quantity": 24
+      },
+      {
+        "description": "12 ваучери за ручек во винарија за две лица",
+        "quantity": 12
+      },
+      {
+        "description": "138 пакети вино",
+        "quantity": 138
+      },
+      {
+        "description": "114 пакети вино Т'га за југ",
+        "quantity": 114
+      },
+      {
+        "description": "120 вински аксесоари",
+        "quantity": 120
+      },
+      {
+        "description": "и 60 Lyxa VS. Главната награда од 1.000.000 денари се извлекува на 19 март 2027 година.",
+        "amountMKD": 1000000
+      }
+    ],
+    "duplicateOf": "tikves-2026"
   },
   {
     "prize": "1. Ловечка јакна и панталони Percussion Bristol — вредност 13.000 денари. 2. Јакна Percussion Imperlight Evo и капа Grand Nord — вредност 9.000 денари. 3. Ловечка јакна Percussion Tradition — вредност 6.000 денари.",
@@ -371,7 +444,14 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "prizes": [
+      {
+        "description": "1. Ловечка јакна и панталони Percussion Bristol — вредност 13.000 денари. 2. Јакна Percussion Imperlight Evo и капа Grand Nord — вредност 9.000 денари. 3. Ловечка јакна Percussion Tradition — вредност 6.000 денари.",
+        "amountMKD": 13000
+      }
+    ]
   },
   {
     "prize": "Месечно се доделуваат две награди од 100.000 денари, две од 50.000 денари и две од 30.000 денари. Главните награди се 1.000.000, 500.000 и 300.000 денари. Вкупниот награден фонд е 3.960.000 денари.",
@@ -402,7 +482,15 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "prizes": [
+      {
+        "description": "Месечно се доделуваат две награди од 100.000 денари",
+        "amountMKD": 100000
+      }
+    ],
+    "duplicateOf": "master-dobivka-2026"
   },
   {
     "entry": "Право на учество имаат полнолетни државјани на Северна Македонија со живеалиште во земјата, освен вработените во Рамстор Македонија ДОО и членовите на нивните потесни семејства. Во периодот од 26 октомври до 20 декември 2026 година, купете производи во вредност од најмалку 1.000 денари на една фискална сметка во продажен објект на Рамстор, во онлајн продавницата Рамстор до дома или во продавница во Рамстор Мол. За секои потрошени 1.000 денари се добива еден купон. Приложете ја сметката на каса или на означен пулт, побарајте купон, пополнете ги задолжителните податоци и ставете го купонот во означената кутија во продажниот објект каде што е направено купувањето. Зачувајте ја оригиналната сметка до главното извлекување, бидејќи е потребна за преземање на наградата. Секој купон мора да се однесува на различна квалификувана фискална сметка; може да се учествува со неограничен број купони. Извлекувањето е на 24 декември 2026 година.",
@@ -431,7 +519,8 @@
         "source": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "prize": "Вкупно 105 награди во вредност од 722.535 денари со вклучен ДДВ: 1 парична награда – вредносен ваучер од 150.000 денари; 1 паметен телефон Apple iPhone 18 Pro 256GB Black; 3 лаптопи NB HP 250R G10 Core 3 100U/8GB/256GB; 2 уреди за стилизирање коса Dyson ceramic pink/rose gold; 3 камери Go pro max 360; 15 Gift Card City Mall; 15 Gift Card East Gate; 15 LEGO Star Wars; 50 Milka X-Mass Packs.",
@@ -462,7 +551,112 @@
         "prize": 10,
         "instructions": 10
       }
-    }
+    },
+    "documentType": "rules",
+    "prizes": [
+      {
+        "description": "1 паметен телефон Apple iPhone 18 Pro 256GB Black",
+        "quantity": 1
+      },
+      {
+        "description": "3 лаптопи NB HP 250R G10 Core 3 100U/8GB/256GB",
+        "quantity": 3
+      },
+      {
+        "description": "2 уреди за стилизирање коса Dyson ceramic pink/rose gold",
+        "quantity": 2
+      },
+      {
+        "description": "3 камери Go pro max 360",
+        "quantity": 3
+      },
+      {
+        "description": "15 Gift Card City Mall",
+        "quantity": 15
+      },
+      {
+        "description": "15 Gift Card East Gate",
+        "quantity": 15
+      },
+      {
+        "description": "15 LEGO Star Wars",
+        "quantity": 15
+      },
+      {
+        "description": "50 Milka X-Mass Packs.",
+        "quantity": 50
+      }
+    ],
+    "relatedTo": "milka-xmas-2026"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRlJUVkM4LXVrelhqN1I3ejQ5Y0lFbDd3aW1zZEVlLUVYamxYVDYwNTNKLTVGMFNEcU1DTGRZUFZublEyR1JoVGJ4NFhtY1RMTmxwZmwwa0FmdE9LMlBDQVBUbXpabUNVcUMtMlNWTlNzVXlld244UDZXbzRFMk1iMWtPMzY1SHY0S240SXdvNk1TYmk3LTMtSnFtVW5PSzFqY29zRi1jOFdMSVNnWUc0bExLUHVyZ0RHUnlwWjVab1lOWG9LbVRPOVk1ckVBRVN4Tkl3WU9kTnhWV0twWHBF?oc=5",
+    "title": "GIVEAWAY: one of my favorite products of 2026! I’m teaming up with ThermoWorks to give away a Gravitas scale! If you want more consistent bread, you need to weigh your ingredients. Here’s why I love this scale: The display detaches, so a big bowl never hides the numbers It reads to 0.1 g, which is great for salt, yeast, and small starter feeds It holds up to 11lbs (5 kg), so there’s plenty of room for dough To enter: Like this post Follow Sourdough Educator & Microbakery • Parker Cook and ThermoWorks Comment SCALE I’ll send you a DM confirming your entry as well as a link to the scale so you can explore its features. - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYklYd1VTVkFlbEZ1Y01CWGtxNkJlbWF6RVdqOTFQd1YzVmtCZ1BmLU05UUYwRXpuZEhoa0hKNG9neTVxRm0xaEh1U1JIWXFDSlJ2UGcybkxHXzVkaXZrXzVFMHBLZXhVbmQzTDVBNXM1X2tQN1FYQm84ekNJeDYzNUM2dXJSSWtpVENfSmNkOHVhakYzY0kwMlpUdko2anUwMVI1V1NjR0VhUWdJanFaZUstUnZWazNLR200bDZzZzlRcC15Q2RscG9lUU5qdjhDeXo4bkQ5VDl5cnpu?oc=5",
+    "title": "It's MERKUR Casino Milton Keynes’ 1st Birthday 🎂, and Halloween celebration on Saturday 31st October Head down after the game 🏒, for a chance to win £5,000 in their Cash Giveaway, as well as their party in the Kings Club \"MASSAOKE: Halloween Rocks\" Customers attending the casino will receive one free prize draw ticket on entry. Customers must be present within the casino when their name is drawn to claim. Draw times will not be advertised in advance. Over 18s only - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbXlEZVpwb2dQejJ3QWZWSU5HWjV6b2lQajJxdTh0dW5uc0pwRlZndEVYbl94bEUxM255aUN5RVk3QWo3U1Vxb1dWY09wZXB5cFZYeDdMd1FrV2JxVGNuMzV4cTB1bmpSOHRvLWxUM21MQnhTblU0WUxjMzNSMXV0UGwxZE56cW1hVFl0czRVMEpIeUFfTFNEUzczRUZ5dmZ4RXdpSy01bnNSbTZURGpEajR1LWhrRWRZSGY3bHNPTHF3WmxfUDVwVF9FeWRtcm1QRU9TODhZZjNfMGk0YXlGcA?oc=5",
+    "title": "MK Christmas Glaze Ball Ham 🎄 OPEN FOR BULK ORDERS AND RESELLER! 💯 Perfect for the Holiday Season 🎄 🔥BUY 1 TAKE 1🔥 🏷️₱125 ONLY❤️ ✅FREE 1 HAM PAPER BAG 📌500grams each LEGIT NA MASARAP💯 SUBOK NA NG MARAMI SINCE 2020🤩💯 IDEAL GIFT FOR: 🎁COMPANY GIVEAWAY 🎁FAMILY and FRIENDS 🎁CHRISTMAS PARTY 🎁BRGY OFFICIALS ✅ 3 DAYS FOR ROOM TEMPERATURE ✅ 2 TO 3 WEEKS CHILLED AREA ✅ 8 MONTHS FREEZER ✅TRUSTED SINCE 2020🤩 DM us for Inquiries Fb: Mac Khaycee Page: MK MEAT BY MAC KHAYCEE ☎️Contact number: (0981) 235 5728 (2) 8661 6605 📌 MOP: Gcash,BDO, eastwest bank, Maya wallet 🚚 Grab or Lalamove rate shouldered by the buyer, also available for Pick Up 📍MALABON CITY - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWFpvcmFOODZCaEY2VElSRmNwbjVNT3RWRmZQd2JuU0RzaWl6SjE4bEs0RmVVQkV2bG52VnhzdDBiN0NHUmJwSTcyTzdoM3JkVXR6RTFjWVRZU3QycFV1OERxazVkTXVxazRLdXNwam5yVXRMVDhHS1g5anVkdzB4eDZmYnh1TWhSWTFVS1RLLUxZVHBOZjE3VDgzTDFORlo0Yk9yY0JhQUZlaDJsZV8yMlBkRjBfYTYydWc5RjBLSGhzVHZGNGhFVWthSlVuQlFBRkZYU0JSZlIxZ25ERkU3VDFIR2U?oc=5",
+    "title": "Magic Chess: Go Go. . 🎁 S8 Lucky Draw Giveaway - Vol. 1 1X Draw Daily! 3 consecutive days, giving away Diamonds daily! 🔥 Event Duration: 11/16 – 11/20 Today's Event: 1. Share a screenshot of your first time activating FAIRY TAIL Synergy. 2. Share a screenshot of your first time activating max-count FAIRY TAIL Synergy. 🎯 How to Participate: 1️⃣ Follow @Magic Chess: Go Go 2️⃣ Like and share the draw event post for the day 3️⃣ Complete the tasks listed in \"Today's Event\" in the comments ⚡ Rewards: ✅ 8 daily winners will receive 888 Diamonds each. 📅 Draw Schedule: 1. All winners will be officially drawn and announced on 11/25. 2. Each player can only win once during the event. 3. All prizes will be distributed in November. 🎯 Important Reminder: This draw is only valid on the MCGG Global Facebook accounts @Magic Chess: Go Go. Following, liking, commenting, and sharing are all required. Rewards are MCGG Diamonds. Winners' eligibility will be re-verified. Each winning player can only receive - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbHB1Mk5FTGluWDBzQWltcWxNQWJaOEFjWTZiU1RNY19mMVdwa2lGUnhFMU5aT29peG4yV194M1ZIclRQS3NKaGh4dUZfUHVsaFpIWEIyZC1pYnBYckw1UFRoMVBsZXpVUF9WWFh1cWNUdmR2RlZvUnR0TlZTU0hjVVJMelBqenVNVWpoWXNhMzBKaVdEZHRuRXAwYkVGbERFaHA4d2NJWll3QmZDeHRBQ2ZMektMYTdjRXhZUzlQWUtiOEllcEpVTmJFRm1OMzZKUkJ0eU5rclJ0LUVldThIbg?oc=5",
@@ -478,7 +672,89 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVDVkandKczBVLWhrcVdIWGMyMDdTd3M1UVh5NVFvTkpHVWRlaFV2X2F2NGVJMFIzbERxdW5Id2RFY2hZNldBbUUyRVp6SHNBSURabUtCUFludW16UjlUQlFMaFBlT2tsNk1aT3l2UjBMV2tDSTdLMFNuS3Uyemxmd2owUWhacVkzbi1qcUwyZ0F3YlFvTnVXbEI4MzFNTGVpLU8xMkNONFp4MlFwNk84Q2RCNUlhM1VWWWtBWTBvZUkzRlM3UFdKazAwTllBa1k2ZkE?oc=5",
+    "title": "The best way to spread Christmas cheer is... to have a GIVEAWAY! ✨🎅 We're giving a lucky winner a little something to make their holidays merrier: 🛒 $150 Grocery Gift Card + ⛽ $50 Gas Gift Card Here's how to enter: 🎄 Follow PenAir Credit Union (we'll be checking 😉) ❤️ Like this post 🎁 Share this post 👪Tag a family member in the comments At PenAir, Enhancing Lives is what we're all about, and there's no better time to spread a little extra joy than the holiday season! A winner will be selected at random and contacted directly via DM on December 16. Good luck, and happy holidays! 🎅✨ See the full rules & regulations here: https://brnw.ch/21x7sqG - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMnpKa0tpOTJKNVFHMk5BYWRzNTRVdFNFSVdsNW5WY2I5dTVVaFNyQkZrWmQyZE94YWpIMEpBSWo4LXFXNlVfUGZhUUdFUHpfQV92TzFQWVdPRUoyTGRZcmtObW82eEszSGVJa0xxVnVwQzdmM2NBUENObEVRX2tYWC1GV0RkSVpxczljUGhKOVZHRURPT18xc1RGbmNKTFhERHJBSmhaNWN2TDAxLW94cFFmTGNZOUlXOGRfNGV5QWlRNlRZWDFQeHNCaDdKWlVmSEtYZ293bkIyTnVIcXF5bU54eWNpUQ?oc=5",
+    "title": "The holidays are here and you deserve some extra pampering 🧖‍♀️ Treat yourself, and enter to win this week’s giveaway! Giveaway 40 - self-care package that includes: soap, a loofah, bath bombs, loose leaf chai tea, and cinnamon incense with a marble holder. How to Enter: 1. Make sure you’re following sneedsnursery 2. Comment below and tell us how you like to de-stress during the holidays 🧘🏻 This giveaway is part of our #50giveawaysfor50years anniversary celebration! It will close on Monday, Dec 7th at 11:59pm ET and the randomly selected winner will be contacted through an IG DM. Winner must be able to pick up giveaway package. No returns or exchanges allowed. #sneedsnursery #giveaway #rva - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOHZyWFVJT2V5b2ltVkg1WmZqOHZMMEtmZkpLNjhzMjFjOU03VFJtRFdTYnduMXlIMERsMkM5cXNIM0oyMVRqMzhnZ0tZakF2Rm9Cb1BVMEY2QU5LczhJMC1feFdvMjJJUURzN29oeDRtYVZJWm5nSWZmdk1FTzhabzlMbk5PaFU2RWNFMDFsUzRTSW1NZnZKNVF1T1B6aWpZM3RTTTZHNFZTVmVqMXVPTnBMN2poeWlPa2x0dmpjR2Y1aGtJVXFOMXJsdkZ1LXpSYVZVWjMtVXAzVXZVaXc?oc=5",
+    "title": "[GIVEAWAY | NEW AT WATSONS | SUNPLAY] GIVEAWAY ALERT! 10 LUCKY WINNERS AWAIT!* 💗 Ready to glow with the NEW SUNPLAY Sarafit UV Tinted Sunscreen SPF50+ PA++++? ☀️✨ Meet your new beauty essential for an AIRY + TINT finish, powered by 10 UV filters* + 10 skincare ingredients for sun protection with a touch of tint! 🌸💕 🎁 HOW TO JOIN THE GIVEAWAY: 1️⃣ Follow @‌sunplaymalaysia and @‌watsonsmy 2️⃣ Like this post ❤️ 3️⃣ Comment below: “Why do you want to try the NEW SUNPLAY Sarafit UV Tinted Sunscreen?” 💗 4️⃣ Tag 2 friends who love a flawless, effortless glow! ✨ 💌 Bonus: Share this post to your IG Story and tag us for an extra chance to win! 📅 Giveaway ends: 21 Nov 2026 🎉 10 lucky winners will stand a chance to win the NEW SUNPLAY Sarafit UV Tinted Sunscreen!* *Terms & Conditions apply. While stocks last. #SunplayMY #SunplayUVTinted #SarafitTintedSunscreen #MeTime #WatsonsGiveaway #ASWatson185 #NewAtWatsons - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": null,
+    "documentType": "winner"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSFowUnZqbG9naXY4M09kZFljODdGenpCcVBzSmpwRVFHM2kzYjhLbHFKbDl0UGozcGZDZzNaa21Pbk5xekJSNV9qY2FoM1NrV3dfQzZSeDlvSmJKdDdTMDFaWFI2cDlodE9oSG5ManNCakxiUGp3V2NGSkJPT1NhWE5QZUctdVlieGN0Z1d1aFZMcllVN1Y4S1NhdmVHQU4xeloya2w1T1VxOG41NHc3aWI4elZjUW0wRnQzYUhCNHFjV1NvdW5mQXNIV1pHdEFLX0hJNUdB?oc=5",
+    "title": "[𝗚𝗥𝗔𝗡𝗗 𝗢𝗣𝗘𝗡𝗜𝗡𝗚 𝗚𝗜𝗩𝗘𝗔𝗪𝗔𝗬 🎁] Double the openings, double the excitement! 🤩 CHAGEE is bringing more tea moments to your neighbourhood with the Grand Opening of CHAGEE Horizon Mall and CHAGEE Coalfields Retail Park from 12 to 13 December 2026! Get ready for the return of Big Big Cup Tear & Win, an exclusive Buy 1 Free 1 deal and exciting rewards waiting to be uncovered. ✨ And because good things are better shared, we're giving away 6 FREE Milk Tea Vouchers to kick-start the celebration! How to join: 1️⃣ Follow @my.chagee and like this post. 2️⃣ Share this post to your IG Story with #CHAGEEMY and #CHAGEEGrandOpening. 3️⃣ Comment: \"I want to drink #CHAGEE with @...\" and tag your tea buddy. Make sure your profile is set to public so we can view your entry. Terms & Conditions: - Giveaway is open to @my.chagee followers only. - Six winners will be announced in the comments on 11 December 2026. - Winners will receive a DM with voucher redemption details. - Vouchers are redeemable from 14 t - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": null,
+    "documentType": "winner"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc2VaYjE2Z21mX1lmd3EyOXNNZTE5ZXhoT1UxMXl2N1pNYmRuWmx5Z3JzdXBVa0ZCYVl6TG9uMTFRbDR0TGxva0R0ejRXRnJya2ZUYWtSVVRNd1ZPd2taYk5ZbVA3c3FCcmZuMFoyaUl6QlMyV1VoRlg0RmFNd2V5YUJIeDdPUjJ5QTRMSVdxUmdQQ1N5N3g3YnlUSjhhRlY2eVRaZkFyZVplLU0wekhrSHI2LWg3eHJGSUd6djI3MFl5NlhKSnR5aERQZ0oxYm8xQnlpeQ?oc=5",
+    "title": "🌴GameSir G7 Pro Sunset BLVD / Ocean Breeze Giveaway🌆 Some places never really leave your mind. And it feels like we're about to head back to one of them. To celebrate our long-awaited return to Vice City and another chance to soak in those tropical sunsets, we're giving away GameSir G7 Pro Sunset BLVD / Ocean Breeze. See you there! 🌅 Prize (2 Winners): 1x G7 Pro Sunset BLVD 1x G7 Pro Ocean Breeze ✅How to Enter: 💽Follow GameSir ❤️Like this post 📡Repost Congratulations!🔥 winner here: Darlinx Lingga Eka Cawan Kentang Please DM us for further instruction！=) - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
@@ -494,7 +770,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORk1hdFJBWkFXcG9xaEF1N1FPbldSUE9seEZhd3J2dmdCbmxva1k4bC0yLUFOTGhDYmd5M3BMN3ROanhHZWZhMk94OXhnbFh0ZjJ0UmdRa0pvR0JyUTlOc2puT29yd2xoS1JlYTF1aTV5T2hvRVVDQ3RaWFdTSDctR0Q2V0ZOLTZaMjhra1pIQlZQWUkyY25ZbU1jMHQ3empnR1pseWcxMTk1S05yUnRPWDJFckdJeVVYT2RoZHpCaGQ1M1Z6eTNOaXU2LVlIV0lJVHc?oc=5",
@@ -510,7 +787,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPM1BnN1dtdkpGZG45TldYdC1HMmhWMmJsTGtuN1Yta2VTb2o4cV9UcmlSV0J4MlB2a2RCZGdFa09Nd3YySHpBLUhGVTJFMEMyeXlXNkZKWlhwMmtELUhkRnFCcFZQVkw3ZUFzdWhwbzVwbjBRYTY3b3BVdjhDTFdvcHZGLWE3bzF6MWRIYmpYdkQ3NTJNVW1TX2hzU3hDRGZqcGlUWW5MdWtLNW1lRW53cFJLX1lOM09ORW1kM2ZTR1VTYXluUVJ2OFR6US1PbExvazRYcnFmYVdya0I4?oc=5",
@@ -526,7 +804,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://online.fliphtml5.com/juqiw/nagradna-igra-2025_FINAL_FINALflaer/",
@@ -542,7 +821,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Birra Moretti наградна игра и добитници",
@@ -554,11 +834,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Birra Moretti наградна игра и добитници",
@@ -570,13 +851,16 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
+    "prize": "Потребни податоци за подигање на наградите се: ‐ име и презиме ‐ телефонски број ‐ е-пошта/ е-маил адреса ‐ Техномаркет локација каде сака да ја подигне наградата ‐ единствен код на наградата",
+    "entry": "Со креирање на профил на веб страната на Coca-Cola и прифаќање на условите на истата, и внесување на кодот од под капачето од Производите наведени во член 2 од овие Правила, потрошувачите се регистрираат за учество во наградната игра.",
     "start": "2026-04-06",
     "end": "2026-05-22",
     "endTime": "12:00",
@@ -591,19 +875,23 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 75,
+      "score": 95,
       "signals": {
         "publisher": 25,
         "promotion": 20,
         "period": 20,
-        "source": 10
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/fanta-wanta-gejming/"
   },
   {
     "start": "2026-04-06",
@@ -620,7 +908,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -632,9 +920,11 @@
         "source": 10,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
+    "prize": "На последното извлекување кое ќе се одржи на 31.07.2023 година по доделувањето на 10 пакети производи Монстер и 4 спортски ранци ќе се се организира уште едно извлекување за главната награда - Патување за две лица во Барселона со вклучени трошоци за авионски карти, трансфер од аеродромот до хотелот и назад, 4 ноќевања, храна и присуство со VIP третман на MOTO GP Catalunya од 30 авг.до 3 сеп.2023.",
     "start": "2023-06-07",
     "end": "2023-07-30",
     "endTime": "23:59",
@@ -649,11 +939,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "start": "2023-06-07",
@@ -670,11 +961,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -686,7 +978,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -696,7 +988,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -708,7 +1001,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -718,7 +1011,8 @@
         "publisher": 25,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -730,11 +1024,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -746,11 +1041,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -762,11 +1058,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -778,11 +1075,12 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -794,7 +1092,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -804,7 +1102,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -816,7 +1115,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -826,9 +1125,11 @@
         "publisher": 25,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 241.742,00 денари (двесте четриесет и една илјада седумстотини четриесет и два денара). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – мотор Веспа Спринт 50 Е5.",
     "start": "2022-07-05",
     "end": "2022-09-15",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-pravila-za-organiziraњe-na-nagradna-igra-2022.pdf",
@@ -842,19 +1143,21 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 75,
+      "score": 85,
       "signals": {
         "publisher": 25,
         "promotion": 20,
         "period": 20,
-        "source": 10
+        "source": 10,
+        "prize": 10
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "start": "2022-07-05",
@@ -870,7 +1173,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -882,7 +1185,8 @@
         "source": 10,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
@@ -894,7 +1198,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -904,7 +1208,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "start": "2021-08-25",
@@ -921,7 +1226,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -933,9 +1238,11 @@
         "source": 10,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 546.911,00 денари (петстотини четриест и шест илјади деветстотини и единаест денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
     "start": "2022-05-16",
     "end": "2022-07-20",
     "endTime": "23:59",
@@ -950,19 +1257,21 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 75,
+      "score": 85,
       "signals": {
         "publisher": 25,
         "promotion": 20,
         "period": 20,
-        "source": 10
+        "source": 10,
+        "prize": 10
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "start": "2022-05-16",
@@ -979,7 +1288,7 @@
     "foundVia": [
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -991,7 +1300,8 @@
         "source": 10,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "banner": "covers/8b52b0ead79fdddc01629979.webp",
@@ -1007,7 +1317,9 @@
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner",
+    "relatedTo": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba"
   },
   {
     "dateMethod": "image",
@@ -1024,7 +1336,8 @@
     "check": "unconfirmed",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "start": "2026-05-14",
@@ -1042,7 +1355,8 @@
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/11/so-nivea-i-ramstor-do-podaroczi-za-naјloјalnite-potroshuvachi-od-01.pdf",
@@ -1056,7 +1370,8 @@
     "check": "unconfirmed",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "start": "2026-07-28",
@@ -1082,7 +1397,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/08/tuk.pdf",
@@ -1107,7 +1423,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2026-11-17",
@@ -1121,7 +1438,7 @@
       "https://ramstore.com.mk/",
       "https://ramstore.com.mk/category/nagradni-igri/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -1133,7 +1450,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2026-05-15",
@@ -1151,7 +1469,8 @@
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "start": "2026-10-01",
@@ -1165,7 +1484,7 @@
       "https://ramstore.com.mk/",
       "https://ramstore.com.mk/category/nagradni-igri/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -1177,7 +1496,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "start": "2026-11-01",
@@ -1190,7 +1510,7 @@
     "foundVia": [
       "https://ramstore.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "unavailable",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -1202,7 +1522,8 @@
         "source": 10,
         "unavailable": -30
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "start": "2026-10-26",
@@ -1218,7 +1539,7 @@
       "https://ramstore.com.mk/",
       "https://ramstore.com.mk/category/nagradni-igri/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
@@ -1230,7 +1551,9 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "rules",
+    "relatedTo": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba"
   },
   {
     "pageTitle": "Второ коло добитници од големата наградна игра со Mastercard",
@@ -1242,11 +1565,12 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Добитници од четвртото извлекување од наградната игра „Мастерплан“",
@@ -1258,13 +1582,15 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
+    "entry": "Рокот за исплата на наградите изнесува 60 дена од денот на извлекувањето. Исплатата ќе се реализира на трансакциска сметка на добитникот.",
     "pageTitle": "Наградна игра со Mastercard",
     "url": "https://stb.com.mk/karticki/promocii/nagradna-igra-so-mastercard/",
     "title": "Имаш ли мастерплан?",
@@ -1272,17 +1598,19 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 55,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Први добитници од големата наградна игра со Mastercard",
@@ -1294,11 +1622,28 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
+  },
+  {
+    "pageTitle": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
+    "url": "https://stb.com.mk/novosti/dobitnici-na-grantovi-sonmen-vol8/",
+    "title": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
+    "source": "stb.com.mk",
+    "foundVia": [
+      "https://stb.com.mk/"
+    ],
+    "channel": "publisher profile",
+    "check": "unconfirmed",
+    "kind": "result",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Соопштение за добитници од петтото извлекување на наградната игра со Mastercard",
@@ -1310,11 +1655,12 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Соопштение за добитници од шестото извлекување на наградната игра со Mastercard",
@@ -1326,11 +1672,12 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Трето коло добитници од големата наградна игра со Mastercard",
@@ -1342,11 +1689,12 @@
     "foundVia": [
       "https://stb.com.mk/"
     ],
-    "channel": "website",
+    "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "Заврши наградно доделување на шест iPhone 16 PRO MAX од Телекабел",
@@ -1368,7 +1716,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Наградна игра - Telekabel",
@@ -1390,7 +1739,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://telekabel.com.mk/wp-content/uploads/2026/06/Правила-за-наградната-игра-30-години-лојалност-вози-со-стил.pdf",
@@ -1408,7 +1758,8 @@
       "signals": {
         "publisher": 25
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "ТРИ шанси за MacBook – ново наградување од Телекабел",
@@ -1430,7 +1781,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "end": "2025-11-09",
@@ -1457,9 +1809,12 @@
         "deadline": 10,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
+    "prize": "Ве наградуваме со 500 вредни награди, меѓу кои и главната награда од 1.000.000 денари",
+    "entry": "Испратете го бројот, датумот и времето од фискалната сметка преку СМС на бројот 148811 и станете дел од нашата голема наградна игра.",
     "start": "2026-12-15",
     "end": "2027-03-15",
     "dateSource": "https://tikves.com.mk/%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
@@ -1478,14 +1833,24 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 75,
+      "score": 95,
       "signals": {
         "publisher": 25,
         "promotion": 20,
         "period": 20,
-        "source": 10
+        "source": 10,
+        "prize": 10,
+        "instructions": 10
       }
-    }
+    },
+    "documentType": "campaign",
+    "prizes": [
+      {
+        "description": "Ве наградуваме со 500 вредни награди, меѓу кои и главната награда од 1.000.000 денари",
+        "amountMKD": 1000000
+      }
+    ],
+    "duplicateOf": "tikves-2026"
   },
   {
     "pageTitle": "Верна",
@@ -1504,7 +1869,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2026-11-11",
@@ -1532,7 +1898,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Витаминка ја додели главната награда од големата наградна игра „Крцкај си награди со Стоби Флипс и Чоко Стоби“ - Vitaminka",
@@ -1548,7 +1915,8 @@
     "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
-    "confidence": null
+    "confidence": null,
+    "documentType": "winner"
   },
   {
     "pageTitle": "VIVA",
@@ -1567,7 +1935,8 @@
       "signals": {
         "publisher": 25
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Pravila i uslovi učestvovanja u nagradnom konkursu »Za ramazan ispunjen radošću«",
@@ -1588,7 +1957,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradnem natečaju: Prileti v Planico",
@@ -1609,7 +1979,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri » »Kateri športnik/športnica ti je to sezono najbolj vroč?«, objavljeni dne  5.9. 2024",
@@ -1630,7 +2001,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri: “Zakaj bi zamenjal sonce za sneg in si ogledal tekmo svetovnega pokala v alpskem smučanju  4. 1. 2025, v Kranjski Gori«",
@@ -1651,7 +2023,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Pravila nagradne igre „Argeta food korner“",
@@ -1672,7 +2045,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Splošni pogoji sodelovanja in pravila nagradne igre “Osvoji Argeta Junior nogometno žogo«",
@@ -1693,7 +2067,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Novosti Archive - jana",
@@ -1715,7 +2090,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Pravila nagradnog natječaja: Najdraže nogometne uspomene",
@@ -1737,7 +2113,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "rules"
   },
   {
     "pageTitle": "Dorina те носи во чокошопингтерапија",
@@ -1759,7 +2136,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Известување за правила на пополнување на стари изданија од албумот Životinjsko carstvo",
@@ -1781,7 +2159,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "url": "https://www.lig-at.com/LUKOIL-Macedonia/mk/News/News/fudbalskiot-tim-na-lukoil-makedonija-shampion-na_1",
@@ -1797,7 +2176,8 @@
     "confidence": {
       "score": 0,
       "signals": {}
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Како да станете и вие добитник?Добитници",
@@ -1817,7 +2197,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Сподели го задоволството - Доведи пријател и освој бонус!",
@@ -1839,7 +2220,8 @@
         "publisher": 25,
         "promotion": 20
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2026-03-04",
@@ -1867,7 +2249,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2025-09-01",
@@ -1895,7 +2278,8 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   },
   {
     "start": "2025-10-01",
@@ -1923,6 +2307,7 @@
         "period": 20,
         "source": 10
       }
-    }
+    },
+    "documentType": "campaign"
   }
 ]
