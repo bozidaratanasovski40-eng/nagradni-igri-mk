@@ -23,6 +23,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory='public')) as
         page.goto(f'http://127.0.0.1:{server.server_port}/#archive')
         page.wait_for_selector('.dock')
         page.wait_for_selector('#cards article')
+        assert page.locator('[data-tab]').evaluate_all('(els)=>els.map(e=>e.dataset.tab)')==['active','archive','saved']
+        assert page.locator('.logo span').evaluate('e=>{const a=e.getBoundingClientRect(),b=e.firstElementChild.getBoundingClientRect();return Math.abs(a.left+a.width/2-b.left-b.width/2)<1&&Math.abs(a.top+a.height/2-b.top-b.height/2)<1}')
+        page.check('#results-only input')
+        assert page.locator('#cards article').count()==page.locator('#cards article .winner').count()
+        page.uncheck('#results-only input')
         assert page.evaluate('document.documentElement.lang')==lang
         assert page.evaluate('document.body.scrollWidth')<=width
         page.locator('#cards .save').first.click()

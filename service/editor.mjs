@@ -35,11 +35,20 @@ function apply(current,patch){
     games.set(game.id,game);
   }
   assert.equal(new Set([...games.values()].map(g=>g.url)).size,games.size);
-  for(const {url,action,target} of patch.decisions){
+  for(const {url,action,target,fields} of patch.decisions){
     assert(sources.has(url));
     assert(['approved','merged','rejected','finished','winner'].includes(action));
     if(['approved','merged'].includes(action))assert(games.has(target));
-    decisions.set(url,{url,action,target});
+    const decision={url,action,target};
+    if(fields){
+      assert(['winner','finished'].includes(action));
+      const {title,start,end,prize,entry}=fields;
+      assert([title,start,end,prize,entry].every(x=>typeof x==='string'&&x.length<12000)&&title.trim());
+      for(const d of [start,end])if(d)assert.equal(new Date(d).toISOString().slice(0,10),d);
+      assert(!start||!end||start<=end);
+      decision.fields={title,pageTitle:title,start,end,prize,entry};
+    }
+    decisions.set(url,decision);
   }
   const leads=[],pending=[];
   const waiting=keyed(current.pending,'url');
@@ -47,8 +56,12 @@ function apply(current,patch){
     const action=decisions.get(url)?.action;
     if(!action)(waiting.has(url)?pending:leads).push(row);
     else if(['finished','winner'].includes(action)){
-      const post={...row,archived:action==='finished',kind:action==='winner'?'result':'announcement'};
+      const fields=decisions.get(url).fields;
+      const post={...row,...fields,archived:action==='finished',kind:action==='winner'?'result':'announcement'};
       for(const k of ['reviewReason','duplicateOf','suggestedStatus'])delete post[k];
+      if(fields&&fields.end!==row.end){
+        for(const k of ['endTime','rounds','dateExcerpt','dateSource'])delete post[k];
+      }
       leads.push(post);
     }
   }
@@ -67,7 +80,7 @@ export async function editor(query,token,readPublic){
     pending:seed.pending.filter(r=>!known.has(r.url)),decisions:merge(seed.decisions,overrides.decisions,'url')},{games:[],decisions:[]});
   await query('INSERT INTO editorial VALUES(1,$1,$2) ON CONFLICT(id) DO UPDATE SET version=excluded.version',state.version,JSON.stringify(overrides));
   const meta={live:true,push:false,suggestions:{},stats:read('stats'),coverage:read('coverage'),brands:readPublic('brands')};
-  async function handle(req,res,path,send,onChange){
+  async function handle(req,res,path,send,owner,onChange){
     if(req.headers['x-editor']!=='phone')return send(403,{});
     const sid=req.headers.cookie?.split(/; */).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1);
     const post=req.method==='POST';
@@ -84,10 +97,11 @@ export async function editor(query,token,readPublic){
     if(!(sessions.get(sid)>Date.now()))return send(401,{error:'Sign in again'});
     if(path==='/api/editor/logout'&&post){sessions.delete(sid);setCookie('',0);return send(200,{ok:true})}
     if(path==='/api/editor/state'&&req.method==='GET')return send(200,{...meta,...state});
-    if(path!=='/api/editor/publish'||!post)return send(404,{});
+    if(!['/api/editor/publish','/api/editor/alerts'].includes(path)||!post)return send(404,{});
     let raw='';
     req.setEncoding('utf8');
     for await(const chunk of req){raw+=chunk;if(raw.length>1000000)return send(413,{error:'Publish fewer changes at once'})}
+    if(path==='/api/editor/alerts')return send(200,await owner.register(JSON.parse(raw),state.pending));
     const conflict=()=>send(409,{error:'Catalogue changed. Reload before editing again.'});
     let next;
     const current=state;

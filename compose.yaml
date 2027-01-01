@@ -28,6 +28,8 @@ services:
       VAPID_PUBLIC: ${VAPID_PUBLIC:-}
       VAPID_PRIVATE: ${VAPID_PRIVATE:-}
       VAPID_CONTACT: ${VAPID_CONTACT:-}
+      ONESIGNAL_APP_ID: ${ONESIGNAL_APP_ID:-}
+      ONESIGNAL_KEY: ${ONESIGNAL_KEY:-}
   web:
     build:
       context: .

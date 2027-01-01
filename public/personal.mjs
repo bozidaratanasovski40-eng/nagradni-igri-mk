@@ -22,7 +22,7 @@ const menu=[
  ['brands',tr('Брендови','Markat'),'M12 21 4 13C-3 5 7 0 12 7c5-7 15-2 8 6Z'],
  ['news',tr('Известувања','Njoftimet'),'M5 11a7 7 0 0 1 14 0v4l2 3H3l2-3zM10 21h4']
 ];
-const types={brand:tr('Следени брендови','Markat e ndjekura'),end:tr('Рок до 72 часа','Brenda 72 orëve'),winner:tr('Објавени добитници','Fitues të publikuar'),draw:tr('Извлекување','Shorti')};
+const types={new:tr('Нови игри','Lojëra të reja'),brand:tr('Следени брендови','Markat e ndjekura'),end:tr('Рок до 72 часа','Brenda 72 orëve'),winner:tr('Објавени добитници','Fitues të publikuar'),draw:tr('Извлекување','Shorti')};
 const modal=$('#planner'),body=$('#plan-body'),filters=$('#filters');
 let items=[],brands=[],saved=new Set(),notices=[],refresh,openCard;
 const select=node(filters,'select');
@@ -68,6 +68,7 @@ function update(){
      if(personal(g.relatedTo)||follows(g))add('winner',g.firstSeen||g.url);
      continue;
    }
+   if(!follows(g)&&!g.archived&&g.start<=today()&&g.end>=today()&&g.firstSeen&&g.firstSeen<=today()&&Date.parse(today())-Date.parse(g.firstSeen)<7*86400000)add('new',g.firstSeen);
    if(!g.archived&&follows(g)&&(!g.end||g.end>=today())&&(!g.start||g.start<=today()))add('brand',g.firstSeen||g.start||'');
    if(personal(g.id)&&soon(g))add('end',g.end);
    if(personal(g.id)&&g.drawDate&&soon({end:g.drawDate,endTime:g.drawTime}))add('draw',g.drawDate);

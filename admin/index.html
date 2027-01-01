@@ -24,9 +24,11 @@ header .bar{margin:0}#feedback{position:sticky;top:120px;background:#f5f6fc;z-in
  button{min-height:44px;padding:10px}input,select,textarea,label>*{font-size:16px}
  dialog{padding:16px;max-height:90dvh}dialog .bar{position:sticky;bottom:0;background:white;padding:10px 0;margin:0}
 }
+#owner-notices:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:12px;background:#e9ecff;margin:12px 0}
+#owner-notices button{flex:none;color:#4036aa}
 </style>
 <header><div><h1>✦ Добивка / Editor</h1><div id="mode"></div></div><div class="bar"><button id="undo">Undo</button><button id="publish" class="primary">Publish</button></div></header>
-<div id="feedback" role="status"></div><div id="outages" role="status" style="color:#a52d22;font-weight:650"></div><section id="metrics"></section>
+<section id="owner-notices" hidden></section><div id="feedback" role="status"></div><div id="outages" role="status" style="color:#a52d22;font-weight:650"></div><section id="metrics"></section>
 <nav></nav><div class="bar"><input type="search" placeholder="Search title, company or source" id="query"><button id="add">+ Campaign</button></div>
 <div id="rows"></div>
 <dialog><form><h2></h2><div id="fields"></div><div class="bar"><button class="primary">Save draft</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
@@ -93,7 +95,7 @@ function edit(title,items,save){
    input.name=name;input.required=!optional;
  }
  const form=$('form');
- if(form.elements.start){
+ if(form.elements.start?.required){
    const status=el($('#fields'),'strong','');
    const update=()=>{
      const {start,end}=form.elements;
@@ -104,13 +106,26 @@ function edit(title,items,save){
  $('form').onsubmit=e=>{
    e.preventDefault();
    const data=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
-   if(data.start>data.end)return alert('End must follow start');
+   if(data.start&&data.end&&data.start>data.end)return alert('End must follow start');
    if(data.url && state.games.some(g=>g.url===data.url && g!==items.original))return alert('URL already exists. Merge instead.');
    change(()=>save(data));dialog.close();
  };
  dialog.showModal();
 }
 function decide(g,action,target){state.decisions=state.decisions.filter(d=>d.url!==g.url);state.decisions.push({url:g.url,action,target})}
+function postDecision(g,action){
+ if(!phone){change(()=>decide(g,action));return}
+ edit(action==='winner'?'Publish winner announcement':'Archive campaign',[
+  ['title','Title',g.pageTitle||g.title],
+  ['start','Start (optional)',g.start,'date',true],
+  ['end','Deadline (optional)',g.end,'date',true],
+  ['prize','Prize',g.prize,'long',true],
+  ['entry','Details',g.entry,'long',true]
+ ],fields=>{
+  decide(g,action);
+  state.decisions.at(-1).fields=fields;
+ });
+}
 function campaign(g={},lead=false){
  const fields=[['title','Game',g.pageTitle||g.title],['brand','Company',g.brand||g.source],['url','Official HTTPS link',g.url,'url'],['start','Start',g.start,'date'],['end','Deadline',g.end,'date'],['prize','Prize',g.prize,'long',true],['entry','Participation',g.entry,'long',true],['banner','Artwork · HTTPS or bundled image path',g.banner,'text',true]];
  fields.original=g;
@@ -145,7 +160,7 @@ function render(){
   const box=el($('#metrics'),'div','');el(box,'strong',count);el(box,'span',label);
  }
  $('nav').replaceChildren();
- for(const name of ['Review','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
+ for(const name of ['Review','Listings','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
  $('#add').hidden=(!!snapshot||phone)&&tab==='Companies';$('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
  $('#add').onclick=()=>tab==='Companies'?brand():campaign();
  const rows=$('#rows');rows.replaceChildren();
@@ -156,7 +171,7 @@ function render(){
    el(summary,'strong','Last run · '+coverage.date);
    el(summary,'small',Object.entries(coverage.coverage).map(([key,n])=>key+' '+n).join(' · '));
  }
- const list={Review:queue,Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions}[tab];
+ const list={Review:queue.filter(g=>waiting.has(g.url)),Listings:queue.filter(g=>!waiting.has(g.url)),Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions}[tab];
  for(const g of list){
   const result=tab==='Companies'?results.get(g.name):null;
   if(!JSON.stringify([g,result]).toLowerCase().includes($('#query').value.toLowerCase()))continue;
@@ -171,7 +186,7 @@ function render(){
   if(url?.startsWith('https://')){
     const a=el(text,'a',new URL(url).hostname+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';
   }
-  if(tab==='Review'){
+  if(tab==='Review'||tab==='Listings'){
     el(text,'strong',waiting.has(g.url)?'Pending approval':actions.get(g.url)||'Existing listing');
     if(g.pageTitle && g.title!==g.pageTitle)el(text,'small',g.title);
     if(g.dateExcerpt)el(text,'small',g.dateExcerpt);
@@ -189,8 +204,8 @@ function render(){
       el(text,'strong','Evidence · '+g.confidence.score+'/100');
       el(text,'small',Object.entries(g.confidence.signals).map(([key,n])=>key+' '+(n>0?'+':'')+n).join(' · '));
     }
-    button(row,'Finished',()=>change(()=>decide(g,'finished')));
-    button(row,'Winners',()=>change(()=>decide(g,'winner')));
+    button(row,'Finished',()=>postDecision(g,'finished'));
+    button(row,'Winners',()=>postDecision(g,'winner'));
     button(row,phone?'Edit & approve':'Edit dates',()=>campaign(g,true),'primary');
     button(row,'Merge',()=>edit('Keep existing campaign and suppress duplicate',[['target','Keep campaign','','select']],d=>decide(g,'merged',d.target)));
     button(row,'Reject',()=>change(()=>decide(g,'rejected')));
@@ -224,6 +239,38 @@ function render(){
 let original=structuredClone(state);
 const keys={games:'id',brands:'name',decisions:'url'};
 if(phone){
+ async function setupAlerts(){
+  const panel=$('#owner-notices');
+  panel.hidden=false;
+  const note=el(panel,'span','');
+  const config=await (await fetch('/api/config')).json();
+  if(!config.key||!navigator.serviceWorker||!window.PushManager){
+   note.textContent='Push unavailable here. Check Review for new discoveries.';return;
+  }
+  const reg=await navigator.serviceWorker.register('/admin-sw.js',{scope:'/admin.html'});
+  let sub=await reg.pushManager.getSubscription();
+  let enabled=sub&&(await api('alerts',{endpoint:sub.endpoint,check:true})).enabled;
+  const control=button(panel,'',async()=>{
+   control.disabled=true;
+   try{
+    if(enabled){
+     await api('alerts',{endpoint:sub.endpoint,remove:true});enabled=false;
+     await sub.unsubscribe();sub=null;
+    }else{
+     sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:config.key});
+     enabled=(await api('alerts',sub.toJSON())).enabled;
+    }
+    display();
+   }catch{note.textContent='Check notification permissions and retry.'}
+   finally{control.disabled=false}
+  });
+  function display(){
+   note.textContent=enabled?'New review alerts on this device':'Notify me about new discoveries';
+   control.textContent=enabled?'Disable alerts':'Enable alerts';
+  }
+  display();
+ }
+ setupAlerts().catch(()=>{$('#owner-notices').textContent='Alerts unavailable. Reload to retry.'});
  button($('header .bar'),'Sign out',async()=>{
   if(stack.length&&!confirm('Discard unpublished edits?'))return;
   await api('logout',{});stack=[];location.reload();

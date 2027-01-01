@@ -49,7 +49,7 @@ config.then(async c=>{
   scope.hidden=!sub;
   btn.hidden=false;
   btn.textContent=sub?tr('Исклучи известувања','Çaktivizo njoftimet'):tr('Вклучи известувања','Aktivizo njoftimet');
-  msg.textContent=sub?tr('Вклучени за нови проверени игри','Aktive për lojëra të verifikuara'):tr('Добиј известување за нова проверена игра.','Merr njoftime për lojëra të verifikuara.');
+  msg.textContent=sub?tr('Вклучени за нови игри и објави за добитници','Aktive për lojëra dhe fitues'):tr('Добиј известувања за нови игри и објави за добитници.','Merr njoftime për lojëra dhe fitues.');
  }
  display();
  btn.onclick=async()=>{

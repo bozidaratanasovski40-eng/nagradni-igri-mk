@@ -1,3 +1,4 @@
+import {publications,ownerAlerts,nativeAlerts} from './alerts.mjs';
 import {editor} from './editor.mjs';
 import {interested} from './accounts.mjs';
 import {accounts} from './accounts.mjs';
@@ -36,14 +37,23 @@ const previous=await query("SELECT body FROM feeds WHERE name='campaigns'");
 await query('BEGIN');
 for(const name of names)await query('INSERT INTO feeds VALUES($1,$2) ON CONFLICT(name) DO UPDATE SET body=excluded.body',name,JSON.stringify(read(name)));
 await query('COMMIT');
-const push=env.VAPID_PUBLIC&&env.VAPID_PRIVATE&&env.VAPID_CONTACT?(await import('web-push')).default:null;
-if(push)push.setVapidDetails(env.VAPID_CONTACT,env.VAPID_PUBLIC,env.VAPID_PRIVATE);
+const push=(env.DATABASE_URL||env.VAPID_PUBLIC&&env.VAPID_PRIVATE&&env.VAPID_CONTACT)?(await import('web-push')).default:null;
+if(push){
+  if(!env.VAPID_PUBLIC&&!env.VAPID_PRIVATE){
+    await query('CREATE TABLE IF NOT EXISTS push_config(id INTEGER PRIMARY KEY, keys_json TEXT)');
+    await query('INSERT INTO push_config VALUES(1,$1) ON CONFLICT DO NOTHING',JSON.stringify(push.generateVAPIDKeys()));
+    const keys=JSON.parse((await query('SELECT keys_json FROM push_config WHERE id=1'))[0].keys_json);
+    env.VAPID_PUBLIC=keys.publicKey;
+    env.VAPID_PRIVATE=keys.privateKey;
+  }
+  push.setVapidDetails(env.VAPID_CONTACT||'mailto:bozidar.atanasovski@hotmail.com',env.VAPID_PUBLIC,env.VAPID_PRIVATE);
+}
 const pending=previous.length?games.filter(g=>g.checked&&!JSON.parse(previous[0].body).some(p=>p.id===g.id)):[];
 async function notify(batch=pending){
   if(!push||!batch.length)return;
   const now=new Date(),timeZone='Europe/Skopje';
   for(const g of batch){
-    if(category(g,now.toLocaleDateString('en-CA',{timeZone}),now.toLocaleTimeString('en-GB',{timeZone}))!=='active')continue;
+    if(g.kind!=='result'&&category(g,now.toLocaleDateString('en-CA',{timeZone}),now.toLocaleTimeString('en-GB',{timeZone}))!=='active')continue;
     for(const {endpoint,body,brands} of await query('SELECT subscriptions.endpoint,body,brands FROM subscriptions LEFT JOIN interests ON subscriptions.endpoint=interests.endpoint')){
       if(brands&&!interested(g,JSON.parse(brands),read('brands')))continue;
       if((await query('SELECT 1 FROM deliveries WHERE endpoint=$1 AND campaign=$2',endpoint,g.id)).length)continue;
@@ -66,14 +76,18 @@ const day=()=>new Date().toISOString().slice(0,10);
 const reasons=['dates','prize','link','other'];
 const metrics=['visit','detail','outbound','share','error','rejection'];
 const hosts=['fcm.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com'];
+const owner=await ownerAlerts(query,push,hosts);
+owner.refresh(desk.state.pending).catch(()=>console.warn('Owner alert check failed'));
 createServer(async(req,res)=>{
  const path=req.url.split('?')[0];
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
  try{
-  if(path.startsWith('/api/editor/'))return await desk.handle(req,res,path,send,(next,old)=>{
+  if(path.startsWith('/api/editor/'))return await desk.handle(req,res,path,send,owner,(next,old)=>{
     index.clear();
     for(const row of [...next.games,...next.leads,...next.leads.flatMap(r=>r.archiveGame?[r.archiveGame]:[])])index.set(row.id||row.url,row.title);
-    notify(next.games.filter(g=>!old.games.some(x=>x.id===g.id))).catch(()=>console.warn('Notification batch failed'));
+    const batch=publications(next,old);
+    nativeAlerts(batch,env).catch(()=>console.warn('Native notification failed'));
+    notify(batch).catch(()=>console.warn('Notification batch failed'));
   });
   if(path==='/api/vault')return vault?await vault.handle(req,send):send(404,{});
   const name=path.split('/').pop().replace(/\.json$/,'');

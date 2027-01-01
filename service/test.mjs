@@ -66,3 +66,24 @@ try{
  assert.equal((await (await request('campaigns')).json()).find(g=>g.id===item.id).title,'Edited');
  console.log('Admin authentication, moderation, edit, concurrent publish and persistence passed');
 }finally{if(child?.exitCode===null&&!child.killed)await stop();rmSync(temp,{recursive:true,force:true})}
+
+const {ownerAlerts,publications}=await import('./alerts.mjs');
+const {DatabaseSync}=await import('node:sqlite');
+const memory=new DatabaseSync(':memory:');
+const messages=[];
+const alerts=await ownerAlerts(async(sql,...params)=>memory.prepare(sql.replace(/\$\d+/g,'?')).all(...params),
+ {sendNotification:async(_,body)=>messages.push(JSON.parse(body))},['fcm.googleapis.com']);
+const sub={endpoint:'https://fcm.googleapis.com/send/test',keys:{auth:'a',p256dh:'b'}};
+await alerts.register(sub,[{url:'a'}]);
+for(const urls of [['a'],['a','b','c'],['c','b'],['b']])await alerts.refresh(urls.map(url=>({url})));
+assert.deepEqual(messages,[{count:2}]);
+await alerts.register({...sub,remove:true},[]);
+await alerts.refresh([{url:'d'}]);
+assert.equal(messages.length,1);
+const old={games:[],leads:[]};
+const updated={games:[{id:'active',start:'2026-11-01',end:'2027-02-01'},{id:'ended',end:'2025-01-01'}],
+ leads:[{url:'result',kind:'result',title:'Results'}],pending:[{url:'private'}]};
+const now=new Date('2027-01-01T10:00Z');
+assert.deepEqual(publications(updated,old,now).map(x=>x.id),['active','result']);
+assert.deepEqual(publications(updated,updated,now),[]);
+console.log('Private alerts, opt-out and public notification selection passed');

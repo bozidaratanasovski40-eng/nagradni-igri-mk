@@ -43,3 +43,11 @@ Open https://YOUR-HOST/admin.html over HTTPS. Enter the private tester credentia
 Review lists pending items first. Select Edit & approve, enter the dates, then save the draft. Use Campaigns to correct an existing game. Finished and Winners can classify posts without invented dates. Reject suppresses an unwanted link. Undo works before publication. Tap Publish and confirm to commit all staged changes. Unsaved edits stay in the tab. Reload after a conflict and reapply the changes. Sign-in lasts eight hours at most and a service restart invalidates sessions.
 
 The connected website reads the published catalogue on refresh. New active campaigns can trigger configured web push. Publication stores overrides and decisions in the PostgreSQL editorial table. Keep one API replica. Back up the database before upgrades and never remove the database volume during updates. The update job imports new pending links from GitHub without replacing editorial decisions. Company monitoring remains managed in GitHub. Changes do not update the separate static preview, GitHub files or already bundled offline copies. Native clients must point to a reachable connected feed.
+
+## Notifications
+
+The connected PostgreSQL installation generates and persists Web Push keys on first boot when no VAPID pair is provided. Keep the database backups private. For existing keys set VAPID_PUBLIC, VAPID_PRIVATE and VAPID_CONTACT together before the first start. A key change requires devices to resubscribe.
+
+Enable alerts in the signed-in admin page on a trusted phone. The admin subscription uses a separate service worker and sends only the number of new pending links on content refresh. It persists across sign-out. Disable it before sharing the device. Schedule the update command above to import GitHub discoveries. The private static snapshot has no background delivery.
+
+Web users opt in under Settings. Published active campaigns and winner announcements trigger alerts. Optional native alerts for server publications require ONESIGNAL_APP_ID and ONESIGNAL_KEY on the API server and the same app ID in the mobile build. Keep the private key off clients. Test delivery on a subscribed physical device before launch.

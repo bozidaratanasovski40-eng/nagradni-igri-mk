@@ -331,3 +331,13 @@ dialog.art{inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:
 #planner .wallet .record-actions button:active{transform:scale(.97)}
 .record-editor:not(:empty)+button{display:none}
 @media(max-width:390px){#planner .wallet .record-actions{grid-template-columns:1fr;gap:8px}}
+body .logo span{display:grid;place-items:center;line-height:1;flex:none;letter-spacing:0}
+.logo svg{display:block}
+#results-only:not([hidden]){display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+#results-only input{width:18px;height:18px;accent-color:var(--action)}
+@media(max-width:560px){
+ .directory nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .directory nav button{justify-content:center;padding:4px 0;gap:4px;font-size:clamp(12px,3.3vw,14px);min-height:44px}
+ .directory nav button span{font-size:11px;min-width:18px;line-height:18px}
+}
+@media(max-width:385px){.directory nav button span{display:none}}

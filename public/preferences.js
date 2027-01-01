@@ -10,7 +10,7 @@ if(window.Capacitor?.isNativePlatform?.()) {
     function display(){
       alerts.hidden=false;
       alerts.textContent=subscribed?tr('Исклучи известувања','Çaktivizo njoftimet'):tr('Вклучи известувања','Aktivizo njoftimet');
-      notice.textContent=subscribed?tr('Избравте известувања за нови проверени игри. Проверете ги и дозволите на уредот.','Zgjodhët njoftime për lojëra të reja të verifikuara. Kontrolloni lejet e pajisjes.'):tr('Со вклучување, OneSignal ќе го регистрира уредот за известувања за нови проверени игри.','Me aktivizimin, OneSignal do të regjistrojë pajisjen për njoftime për lojëra të reja të verifikuara.');
+      notice.textContent=subscribed?tr('Избравте известувања за нови игри и објави за добитници. Проверете ги и дозволите на уредот.','Zgjodhët njoftime për lojëra të reja dhe fitues. Kontrolloni lejet e pajisjes.'):tr('Со вклучување, OneSignal ќе го регистрира уредот за известувања за нови игри и објави за добитници.','Me aktivizimin, OneSignal do të regjistrojë pajisjen për njoftime për lojëra të reja dhe fitues.');
     }
     display();
     alerts.onclick=async()=>{

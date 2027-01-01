@@ -51,10 +51,18 @@ async function initBrands() {
 }
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
-const labels = {all:'Сите',active:'Активни',archive:'Завршени',winners:'Објави за добитници',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
+const labels={active:'Активни',archive:'Завршени',saved:'Зачувани'};
+const resultsOnly=$('#results-only input');
+resultsOnly.checked=location.hash==='#winners';
+resultsOnly.onchange=()=>{history.replaceState(null,'',resultsOnly.checked?'#winners':'#archive');render()};
+function section(game,today,clock){
+ const group=category(game,today,clock);
+ return group==='winners'?'archive':group;
+}
 for(const key in labels)labels[key]=t(labels[key]);
 function currentTab() {
   const hash=location.hash.slice(1);
+  if(hash==='winners')return 'archive';
   return Object.hasOwn(labels,hash) ? hash : 'active';
 }
 let tab = currentTab();
@@ -166,13 +174,11 @@ function skopjeClock() {
 function updateTabs(items,today,clock) {
   for(const button of document.querySelectorAll('nav button')) {
     const name=button.dataset.tab;
-    const count=name==="all"?items.length:items.filter(item=>name==='saved'?saved.has(item.id):category(item,today,clock)===name).length;
+    const count=items.filter(item=>name==='saved'?saved.has(item.id):section(item,today,clock)===name).length;
     button.textContent=labels[name];
     const total=document.createElement('span');
     total.textContent=count;
     button.append(total);
-    if(name==='all') button.hidden=!$('#search').value.trim() && tab!=='all';
-    else button.hidden=['dated','upcoming'].includes(name) && !count && tab!==name;
     button.setAttribute('aria-pressed',String(tab===name));
   }
   const current=document.querySelector('nav button[aria-pressed=true]');
@@ -287,7 +293,9 @@ function render() {
   prepare(all,brands,saved,render,game=>{
     clearFilters();
     $('#search').value='';
-    tab=category(game,localDay.format(new Date()),skopjeClock());
+    tab=section(game,localDay.format(new Date()),skopjeClock());
+    if(!labels[tab]){location.hash=route(game);return}
+    resultsOnly.checked=false;
     history.replaceState(null,'','#'+tab);
     render();
     const target=document.getElementById('game-'+game.id);
@@ -312,27 +320,22 @@ function render() {
     if(selected&&lastPage!==selected.id){metric('detail');window.scrollTo(0,0)}
   }
   lastPage=selected?.id||'';
-  const filtered=detail?(selected?[selected]:[]):results.filter(game=>tab==='all'||(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab))
-    .sort((a,b)=>tab==='archive'?(b.end||'').localeCompare(a.end||''):(a.end||'9999').localeCompare(b.end||'9999'));
+  $('#results-only').hidden=detail||tab!=='archive';
+  $('#results-only span').textContent=tr('Објави за добитници','Njoftime për fituesit')+' · '+results.filter(g=>g.kind==='result').length;
+  const filtered=detail?(selected?[selected]:[]):results.filter(game=>tab==='saved'?saved.has(game.id):section(game,today,clock)===tab&&(tab!=='archive'||!resultsOnly.checked||game.kind==='result'))
+    .sort((a,b)=>tab==='archive'?(b.end||b.firstSeen||'').localeCompare(a.end||a.firstSeen||''):(a.end||'9999').localeCompare(b.end||'9999'));
   $('#cards').replaceChildren();
   $('#status').classList.remove('loading');
   $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
   $('#status').textContent=t($('#status').textContent);
-  if(!filtered.length&&!detail&&!(query&&results.length)){
+  if(!filtered.length&&!detail){
     const reset=document.createElement('button');
     if(!query&&!hasFilters()&&tab==='saved'){
       $('#status').textContent=tr('Допрете ја ознаката на играта за да ја зачувате тука.','Prek shenjën te loja për ta ruajtur këtu.');
     }
     reset.textContent=query||hasFilters()?tr('Исчисти филтри','Pastro filtrat'):tr('Сите игри','Të gjitha lojërat');
-    reset.onclick=()=>{clearFilters();$('#search').value='';$('[data-tab=all]').click()};
+    reset.onclick=()=>{clearFilters();$('#search').value='';$('[data-tab=active]').click()};
     $('#status').append(document.createElement('br'),reset);
-  }
-  if(!filtered.length && query && results.length) {
-    const more=document.createElement('button');
-    more.textContent='Прикажи ги сите резултати ('+results.length+')';
-    more.textContent=t(more.textContent);
-    more.onclick=()=>document.querySelector('[data-tab=all]').click();
-    $('#status').append(' ',more);
   }
   for(const game of filtered) {
     const card=$('#ticket').content.cloneNode(true);
@@ -442,14 +445,18 @@ try {
   document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tab === tab)));
   void initBrands().catch(()=>{ /* Search still works without aliases. */ });
   $('#search').oninput = () => {
-    if(tab!=='saved') {
-      tab=$('#search').value.trim()?'all':tab==='all'?'active':tab;
-      history.replaceState(null,'','#'+tab);
+    if(tab!=='saved'&&$('#search').value.trim()){
+      const q=$('#search').value.trim();
+      const hits=catalogue().filter(g=>accepts(g)&&matches([g.title,g.brand,g.prize,g.entry].join(' '),q,brands));
+      if(!hits.some(g=>section(g,localDay.format(new Date()),skopjeClock())===tab)&&hits.length){
+        const next=hits.map(g=>section(g,localDay.format(new Date()),skopjeClock())).find(v=>v in labels);
+        if(next){tab=next;resultsOnly.checked=false;history.replaceState(null,'','#'+tab)}
+      }
     }
     render();
   };
   for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
-    tab = button.dataset.tab;
+    resultsOnly.checked=false;tab = button.dataset.tab;
     history.replaceState(null,'','#'+tab);
     document.querySelectorAll('nav button').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
     render();
@@ -473,7 +480,7 @@ try {
   });
   void config.then(refreshDiscoveries);
   void config.then(refreshFeed);
-  window.addEventListener('hashchange',()=>{tab=currentTab();render();});
+  window.addEventListener('hashchange',()=>{resultsOnly.checked=location.hash==='#winners';tab=currentTab();render();});
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); void refreshFeed(); void refreshDiscoveries(); } });
 } catch { $('#status').classList.remove('loading');$('#status').textContent=tr('Не може да се вчитаат игрите.','Lojërat nuk u ngarkuan.');
