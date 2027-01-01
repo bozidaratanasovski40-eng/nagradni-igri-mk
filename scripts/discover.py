@@ -22,11 +22,14 @@ from xml.etree import ElementTree as ET
 BRANDS = json.loads(Path("public/brands.json").read_text())
 BRANDS = [b for b in BRANDS if not b.get("paused")]
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
-DIRECT={url for b in BRANDS if not b.get("indexOnly")
-        for url in [b.get("website"),*b.get("alternates",[])] if url}
+ALTERNATE={url for b in BRANDS for url in b.get("alternates",[])}
+DIRECT={b["website"] for b in BRANDS if b.get("website") and not b.get("indexOnly")} | ALTERNATE
+SECONDARY={url for b in BRANDS if b.get("alternateType")=="news" for url in b.get("alternates",[])}
 INTERNATIONAL={b["website"] for b in BRANDS if b.get("scope")=="international"}
 INDEX_ONLY={b["website"] for b in BRANDS if b.get("indexOnly")}
 INTERNATIONAL_HOSTS={urlsplit(s).hostname for s in INTERNATIONAL}
+INTERNATIONAL_HOSTS.update(urlsplit(s).hostname for s in ALTERNATE
+                           if not urlsplit(s).hostname.endswith(".mk"))
 SITES = sorted(DIRECT | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
 PHRASES = [
@@ -58,8 +61,9 @@ def canonical(url):
 
 def read(url):
     with urlopen(Request(quote(url,safe=":/%&=?+"),headers={"User-Agent":AGENT}),timeout=18 if urlsplit(url).hostname=="crosig.mk" else 8) as response:
-        data = response.read(3_000_001)
-        if len(data)>3_000_000: raise ValueError("response too large")
+        cap=6_000_000 if urlsplit(url).hostname=="smoki.rs" else 3_000_000
+        data=response.read(cap+1)
+        if len(data)>cap: raise ValueError("response too large")
         return data.decode(response.headers.get_content_charset() or "utf-8",errors="replace")
 
 
@@ -135,6 +139,18 @@ def alternatives(words):
     return "(" + " OR ".join(f'"{word}"' for word in words) + ")"
 
 
+def publisher_news(xml,host):
+    # Google News redirects point to Google. Check the actual publisher in <source>.
+    for item in ET.fromstring(xml).findall(".//item"):
+        origin=item.find("source")
+        if origin is None: continue
+        site=urlsplit(origin.get("url","")).hostname or ""
+        if site.removeprefix("www.")!=host.removeprefix("www."): continue
+        link=item.findtext("link") or ""
+        if urlsplit(link).hostname in {site,host,"news.google.com"}:
+            yield link,item.findtext("title") or ""
+
+
 def tasks():
     jobs=[("website",url,"") for url in SITES]
     jobs.extend(("index",url,"") for url in sorted(INDEX_ONLY))
@@ -178,6 +194,9 @@ def inspect(job):
         if re.search(r"/(?:nagradni-igri|prize-games)(?:/page/\d+)?/?$", path, re.I): return
         if (source in INTERNATIONAL or urlsplit(url).hostname in INTERNATIONAL_HOSTS) and not LOCAL.search(title+" "+unquote(url)):
             return
+        if source in SECONDARY:
+            names=[term for b in BRANDS if source in b.get("alternates",[]) for term in [b["name"],*b["aliases"]]]
+            if not any(name.casefold() in (title+" "+path).casefold() for name in names): return
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not (PROMO.search(title+" "+path) or profile(urlsplit(source).hostname,url)): return
@@ -205,6 +224,7 @@ def inspect(job):
                 page.links.update(extra.links)
                 page.feeds.extend(extra.feeds)
                 result["rendered"]=True
+            result["linkCount"]=len(page.links)
             for url,title in page.links.items(): add(url,title,kind)
             hubs = [link for link in page.links if urlsplit(link).hostname == urlsplit(source).hostname
                     and link != source and re.search(r"/(novosti|news|promocii|promotions|nagradni-igri|prize-games|новости|промоции|наградни-игри)/?$", unquote(urlsplit(link).path), re.I)]
@@ -252,7 +272,7 @@ def inspect(job):
                     result["warnings"].append(str(exc))
         except ERRORS:
             pass
-    if kind=="index" or (kind=="website" and "error" in result and not result["candidates"]):
+    if kind=="index" or (kind=="website" and ("error" in result or result.get("linkCount")==0) and not result["candidates"]):
         host=urlsplit(source).hostname
         q=f'site:{host} ("наградна игра" OR "добитници" OR "nagradna igra") Македонија'
         try:
@@ -267,8 +287,8 @@ def inspect(job):
         if not result["candidates"]:
             try:
                 news=read("https://news.google.com/rss/search?"+urlencode({"q":q,"hl":"mk","gl":"MK","ceid":"MK:mk"}))
-                for link,title in xml_links(news):
-                    if urlsplit(link).hostname==host: add(link,title,"publisher news")
+                for link,title in publisher_news(news,host):
+                    add(link,title,"publisher news")
                 result["newsChecked"]=True
             except ERRORS as exc:
                 result["warnings"].append(str(exc))

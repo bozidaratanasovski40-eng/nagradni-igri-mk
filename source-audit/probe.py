@@ -15,7 +15,7 @@ def inspect(url):
         print('SOURCE',url,str(exc)[:90],flush=True)
 
 if __name__=='__main__':
-    urls={u for b in BRANDS if b.get("scope") and not b.get("indexOnly") for u in [b.get('website'),*b.get('alternates',[])] if u}
+    urls={u for b in BRANDS if b.get("scope") for u in [None if b.get("indexOnly") else b.get("website"),*b.get("alternates",[])] if u}
     def host_check(host):
         for url in sorted(urls):
             if urlsplit(url).hostname==host:

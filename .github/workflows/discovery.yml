@@ -35,6 +35,16 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       - name: Publish discovered links
         run: |
+          # Refresh generated baselines when another run finished during collection.
+          git fetch origin main
+          if ! git diff --quiet HEAD origin/main -- public/brands.json scripts; then
+            echo "Discovery inputs changed during collection. A newer run will publish."
+            exit 0
+          fi
+          if ! git diff --quiet -- public/draws.json; then cp public/draws.json /tmp/dobivka-draws.json; fi
+          git restore public/draws.json
+          git merge --ff-only origin/main
+          if [ -f /tmp/dobivka-draws.json ]; then cp /tmp/dobivka-draws.json public/draws.json; fi
           python3 scripts/publish_discoveries.py
           python3 scripts/covers.py
           python3 scripts/verify_feed.py

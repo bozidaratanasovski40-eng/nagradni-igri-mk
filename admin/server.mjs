@@ -26,7 +26,7 @@ function suggestions(){
   const path=join(root,'review-suggestions.json');
   return existsSync(path)?JSON.parse(readFileSync(path)):{};
 }
-const state=()=>({live,push,version,suggestions:suggestions(),stats:read('admin/stats.json',[]),
+const state=()=>({live,push,version,suggestions:suggestions(),stats:read('admin/stats.json',[]),coverage:read('admin/coverage.json',{}),
   ...Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,read(p,[])]))});
 function https(url){
   const u=new URL(url);
@@ -45,6 +45,7 @@ function validate({games,brands,decisions}){
   }
   for(const b of brands){
     if(b.website)https(b.website);
+    for(const url of b.alternates||[])https(url);
     assert(b.name.trim() && b.aliases.every(a=>typeof a==='string'));
   }
   for(const d of decisions){

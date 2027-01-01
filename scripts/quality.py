@@ -59,13 +59,13 @@ def audit(rows, games, reports=None):
         job=(reports or {}).get(url)
         routes=[url,*b.get('alternates',[])] if url else []
         tried=[r for r in routes if r in (reports or {})]
-        direct=[r for r in tried if not reports[r].get('error') and not reports[r].get('indexOnly')]
+        direct=[r for r in tried if not reports[r].get('error') and not reports[r].get('indexOnly') and reports[r].get('linkCount',1)>0]
         indexed=[r for r in tried if reports[r].get('fallback')=='publisher index' or reports[r].get('newsChecked')]
         if b.get('paused'): status='paused'
         elif not url: status='search-only'
         elif not tried: status='unchecked'
         elif url in direct: status='checked'
-        elif direct: status='alternate'
+        elif direct: status=b.get('alternateType','alternate')
         elif indexed: status='index-only'
         else: status='failed'
         record=dict(name=b['name'],website=url,status=status,
@@ -73,6 +73,7 @@ def audit(rows, games, reports=None):
                     errorDays=sum(host in d['failed'] for d in days))
         if direct: record['reachable']=direct[0]
         if indexed: record['indexCandidates']=sum(len(reports[r]['candidates']) for r in indexed)
+        if job and job.get('linkCount')==0: record['primaryError']='No readable links'
         if job and job.get('error'): record['primaryError']=job['error'][:120]
         if job and job.get('indexError'): record['indexError']=job['indexError'][:120]
         coverage.append(record)

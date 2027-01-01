@@ -46,3 +46,9 @@ class Publishers(unittest.TestCase):
         direct.assert_not_called()
         self.assertTrue(result['indexOnly'])
         self.assertEqual(result['indexMatches'],0)
+
+    def test_news_publisher(self):
+        from discover import publisher_news
+        news='<rss><channel><item><source url="https://www.zia.mk/">ZIA</source><link>https://news.google.com/rss/articles/123</link><title>Наградна игра</title></item></channel></rss>'
+        self.assertEqual(len(list(publisher_news(news,'zia.mk'))),1)
+        self.assertFalse(list(publisher_news(news.replace('www.zia.mk','www.zia.mk.fake'),'zia.mk')))

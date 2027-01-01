@@ -99,9 +99,17 @@ function render(){
  $('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
  $('#add').onclick=()=>tab==='Companies'?brand():campaign();
  const rows=$('#rows');rows.replaceChildren();
+ const coverage=state.coverage||{};
+ const results=new Map((coverage.brands||[]).map(b=>[b.name,b]));
+ if(tab==='Companies' && coverage.coverage){
+   const summary=el(rows,'div','','row');
+   el(summary,'strong','Last run · '+coverage.date);
+   el(summary,'small',Object.entries(coverage.coverage).map(([key,n])=>key+' '+n).join(' · '));
+ }
  const list={Review:queue,Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions}[tab];
  for(const g of list){
-  if(!JSON.stringify(g).toLowerCase().includes($('#query').value.toLowerCase()))continue;
+  const result=tab==='Companies'?results.get(g.name):null;
+  if(!JSON.stringify([g,result]).toLowerCase().includes($('#query').value.toLowerCase()))continue;
   const row=el(rows,'div','','row'),text=el(row,'div','','text');
   el(text,'strong',g.name||g.pageTitle||g.title||g.date||g.action);
   if(tab==='Crawler'){
@@ -142,7 +150,16 @@ function render(){
       send.disabled=!push||!live||!!stack.length;send.title='Requires published changes and OneSignal credentials';
     }
   }else if(tab==='Companies'){
-    if(!g.website)el(text,'small','Indexed search only');button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
+    const status=result?.website===g.website?result.status:'awaiting check';
+    el(text,'small',[g.scope,g.sourceType,g.indexOnly?'indexed search only':status].filter(Boolean).join(' · '));
+    if(result?.primaryError)el(text,'small','Primary · '+result.primaryError);
+    if(result?.indexError)el(text,'small','Index · '+result.indexError);
+    if(result?.indexCandidates!=null)el(text,'small','Index candidates · '+result.indexCandidates);
+    for(const url of g.alternates||[]){
+      const a=el(text,'a',(result?.reachable===url?'Reached · ':'Alternate · ')+new URL(url).hostname+' ↗');
+      a.href=url;a.target='_blank';a.rel='noreferrer';
+    }
+    button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
   }else el(text,'small',games.find(x=>x.id===g.target)?.title||g.url);
  }
  if(!rows.children.length)el(rows,'div',tab==='Crawler'?'No reports yet. The next successful crawl will record the first summary.':'No matching records','row');
