@@ -1,4 +1,4 @@
-import {wallet,overview,removeReceipts} from './wallet.mjs';
+import {stats,matchBadge,wallet,overview,removeReceipts} from './wallet.mjs';
 import {sq,tr,t} from './language.mjs';
 import {soon,prizeMatch,free,agenda} from './planner.mjs';
 import {matches} from './search.mjs';
@@ -128,12 +128,15 @@ function show(id){
  $('#plan-title').textContent=menu.find(v=>v[0]===id)[1];
  if(!modal.open)modal.showModal();
  if(id==='entries'){
+  const dashboard=node(body,'button',tr('Моја статистика →','Statistikat e mia →'),'wallet-open');
+  dashboard.onclick=()=>stats(body,data.entries,items,()=>show('entries'));
   node(body,'p',tr('Лична евиденција на овој уред. Пријавувањето се врши кај организаторот.','Shënime në këtë pajisje. Regjistrohu te organizatori.'));
   if(Object.keys(data.entries).length)overview(node(body,'div','','wallet'),Object.keys(data.entries));
   for(const [key,entry] of Object.entries(data.entries).reverse()){
    const g=items.find(g=>g.id===key);
    const line=g?row(g,tr('Означено на ','Shënuar më ')+date(entry.date)):node(body,'div','','plan-row');
    if(!g)node(line,'span',entry.title);
+   if(g)matchBadge(line.querySelector('.plan-link'),key,items.filter(x=>x.relatedTo===key&&x.kind==='result'));
    const editButton=node(line,'button',tr('Сметки','Faturat'),'wallet-open');
    editButton.onclick=()=>edit(key);
    if(g?.drawDate)node(line.querySelector('.plan-link'),'small',types.draw+' · '+date(g.drawDate));

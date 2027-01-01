@@ -59,5 +59,7 @@ for item in entries.values():
     fill_title_period(item, item.get("title"), item.get("pageTitle"))
     item["confidence"]=evidence(item,publishers)
 enrich(list(entries.values()),json.loads(Path("public/campaigns.json").read_text()))
+from winner_codes import attach
+attach(entries.values())
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

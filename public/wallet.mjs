@@ -1,5 +1,6 @@
+import {scanner} from './scan.mjs';
 import {tr} from './language.mjs';
-import {instant,receiptFields,containsCode} from './planner.mjs';
+import {instant,receiptFields,containsCode,aggregate,checkCodes} from './planner.mjs';
 
 function transaction(id,change){
  return new Promise((resolve,reject)=>{
@@ -52,6 +53,16 @@ function picture(parent,blob){
  img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
 }
 function winnerCheck(parent,winners,rows){
+ const status=add(parent,'p','','match');status.role='status';
+ status.textContent=tr('Нема листа со препознатливи кодови за автоматска проверка.','Nuk ka listë me kode për kontroll automatik.');
+ if(!rows.some(x=>x.code))status.textContent=tr('Зачувајте код за автоматска проверка.','Ruaj një kod për kontroll automatik.');
+ checkCodes(rows,winners).then(matches=>{
+  if(!matches)return;
+  status.textContent=matches.length?tr('Можно совпаѓање! Потврдете кај организаторот.','Përputhje e mundshme! Konfirmo me organizatorin.'):tr('Нема совпаѓање меѓу прочитаните кодови. Проверете ја целата листа.','Nuk ka përputhje në kodet e lexuara. Kontrollo listën e plotë.');
+  for(const g of matches){
+   const a=add(status,'a',g.title);a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';
+  }
+ }).catch(()=>{});
  const box=add(parent,'details');add(box,'summary',tr('Провери код на учество','Kontrollo kodin'));
  for(const g of winners){
   const a=add(box,'a',g.title);a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';
@@ -129,7 +140,7 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
     canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
     const result=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
     if(!result)throw Error();
-    blob=result;preview.replaceChildren();picture(preview,blob);
+    blob=result;preview.replaceChildren();picture(preview,blob);scanner(preview,canvas,[number,cost,date]);
     message.textContent=tr('Внесете ги податоците рачно.','Vendos të dhënat manualisht.');
     if(window.TextDetector){
      const lines=await Promise.resolve().then(()=>new TextDetector().detect(canvas)).catch(()=>[]);
@@ -170,4 +181,60 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
   });
  }
  button(panel,tr('Отстрани учество и сметки','Hiq pjesëmarrjen dhe faturat'),remove,'danger');
+}
+
+export async function stats(parent,entries,items,back){
+ parent.replaceChildren();
+ const view=add(parent,'div','','wallet insights');
+ parent.closest('dialog').scrollTop=0;
+ button(view,tr('← Учества','← Pjesëmarrjet'),back);
+ add(view,'h3',tr('Моја статистика','Statistikat e mia'));
+ const ids=Object.keys(entries);
+ let records;
+ try{
+  records=await Promise.all(ids.map(async id=>{
+   const rows=await transaction(id);
+   return rows.length?rows:[{date:entries[id].date,cost:0,count:1}];
+  }));
+ }catch{add(view,'p',tr('Недостапни записи','Regjistrimet nuk janë të disponueshme'));return}
+ const periods=add(view,'div','','periods');
+ const output=add(view,'div');
+ const now=day();
+ const choices=[['',tr('Вкупно','Gjithsej')],[now.slice(0,4),tr('Година','Viti')],[now.slice(0,7),tr('Месец','Muaji')]];
+ function draw(period){
+  output.replaceChildren();
+  [...periods.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(choices[i][0]===period)));
+  const a=aggregate(records,period);
+  const totals=add(output,'div','','totals');
+  for(const [value,label] of [[a.count,tr('Учества','Hyrje')],[a.spent,'MKD'],[a.wins,tr('Добивки','Fitore')],[a.games,tr('Игри','Lojëra')],[a.receipts,tr('Слики','Foto')],[a.count?(a.spent/a.count).toFixed(2):'–',tr('ден./учество','MKD/hyrje')]]){
+   const cell=add(totals,'div');add(cell,'strong',value);cell.append(label);
+  }
+  if(!a.count){add(output,'p',tr('Нема учества во овој период.','Nuk ka pjesëmarrje në këtë periudhë.'));return}
+  const chart=add(output,'section');
+  add(chart,'strong',tr('Учества по месец','Pjesëmarrje sipas muajit'));
+  for(const m of Object.keys(a.byMonth).sort().reverse()){
+   const row=add(chart,'div','','trend');add(row,'span',m);
+   const bar=add(row,'progress');bar.max=Math.max(...Object.values(a.byMonth));bar.value=a.byMonth[m];bar.ariaLabel=m;
+   add(row,'b',a.byMonth[m]);
+  }
+  const campaigns=add(output,'section');
+  add(campaigns,'strong',tr('По игра','Sipas lojës'));
+  ids.map((id,i)=>({id,...aggregate([records[i]],period)})).filter(g=>g.count).sort((a,b)=>b.count-a.count).forEach(g=>{
+   const line=add(campaigns,'div','','breakdown');
+   add(line,'div',entries[g.id].title);
+   add(line,'small',g.count+' × · '+g.spent+' MKD · '+g.wins+' 🏆');
+   const game=items.find(x=>x.id===g.id);
+   if(game?.drawDate&&instant(game.drawDate,game.drawTime)>Date.now())add(line,'div',tr('Извлекување · ','Shorti · ')+game.drawDate.split('-').reverse().join('.'));
+  });
+  add(output,'p',tr('Прикажани се само вашите записи. Секоја означена игра без запис се брои како едно учество.','Vetëm të dhënat tuaja. Çdo lojë e shënuar pa regjistrim llogaritet si një pjesëmarrje.'));
+ }
+ for(const [value,label] of choices)button(periods,label,()=>draw(value));
+ draw('');
+}
+export async function matchBadge(line,id,winners){
+ if(!winners.some(w=>w.winnerHashes?.length))return;
+ try{
+  const matches=await checkCodes(await transaction(id),winners);
+  if(matches?.length)add(line,'small',tr('Можно совпаѓање · Провери','Përputhje e mundshme · Kontrollo'),'match');
+ }catch{}
 }

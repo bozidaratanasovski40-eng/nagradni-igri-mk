@@ -53,3 +53,11 @@ assert.ok(!containsCode('Код XAB-123', 'AB-123'));
 assert.ok(!containsCode('Код AB-123', '123'));
 assert.ok(!containsCode('Код AB-123', 'AB.123'));
 assert.ok(prizeMatch({prize:'Фрижидер'},'home'));
+
+import {aggregate,checkCodes} from '../public/planner.mjs';
+const stats=aggregate([[{count:2,cost:20.55,date:'2026-12-31'},{count:3,cost:1.25,date:'2027-01-03',won:'voucher'}]],'2027');
+assert.deepEqual(stats,{count:3,spent:1.25,wins:1,receipts:0,games:1,byMonth:{'2027-01':3}});
+const winner={winnerHashes:['5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5']};
+assert.deepEqual(await checkCodes([{code:'12345'}],[winner]),[winner]);
+assert.deepEqual(await checkCodes([{code:'012345'}],[winner]),[]);
+assert.equal(await checkCodes([{code:'12345'}],[]),null);

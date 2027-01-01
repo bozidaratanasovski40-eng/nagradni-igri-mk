@@ -56,3 +56,31 @@ export function containsCode(text,code){
  const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  return new RegExp('(?:^|[^\\p{L}\\p{N}_-])'+escaped+'(?![\\p{L}\\p{N}_-])','u').test(norm(text));
 }
+
+export async function checkCodes(rows,winners){
+ const available=winners.filter(w=>Array.isArray(w.winnerHashes)&&w.winnerHashes.length);
+ const codes=[...new Set(rows.map(r=>r.code?.trim().normalize('NFKC').toUpperCase()).filter(Boolean))];
+ if(!available.length||!codes.length||!globalThis.crypto?.subtle)return null;
+ const hashes=new Set(await Promise.all(codes.map(async code=>{
+  const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+  return Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('');
+ })));
+ return available.filter(w=>w.winnerHashes.some(h=>hashes.has(h)));
+}
+export function aggregate(records,period=''){
+ const totals={count:0,spent:0,wins:0,receipts:0,games:0,byMonth:{}};
+ for(const rows of records){
+  const selected=rows.filter(x=>x.date.startsWith(period));
+  if(selected.length)totals.games++;
+  for(const row of selected){
+   totals.count+=row.count;
+   totals.spent+=Math.round(row.cost*100);
+   if(row.won)totals.wins++;
+   if(row.blob)totals.receipts++;
+   const m=row.date.slice(0,7);
+   totals.byMonth[m]=(totals.byMonth[m]||0)+row.count;
+  }
+ }
+ totals.spent/=100;
+ return totals;
+}
