@@ -1,9 +1,11 @@
 {
   "date": "2027-01-01",
   "coverage": {
-    "checked": 166,
-    "index-only": 29,
-    "alternate": 5
+    "checked": 164,
+    "news": 4,
+    "partner": 16,
+    "index-only": 10,
+    "alternate": 6
   },
   "held": {
     "unrelated": 4,
@@ -147,10 +149,11 @@
     {
       "name": "Кроација Осигурување",
       "website": "https://crosig.mk/",
-      "status": "index-only",
+      "status": "news",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
+      "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
     },
@@ -166,10 +169,11 @@
     {
       "name": "Нестле",
       "website": "https://www.nestle.mk/nagradni-igri",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
+      "reachable": "https://www.maggi.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -203,7 +207,7 @@
     {
       "name": "Нептун",
       "website": "https://www.neptun.mk/",
-      "status": "alternate",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
@@ -358,7 +362,7 @@
     {
       "name": "Сваровски",
       "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje",
-      "status": "alternate",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
@@ -396,11 +400,13 @@
     {
       "name": "Бургер Кинг",
       "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
-      "status": "checked",
+      "status": "partner",
       "scope": "local",
       "sourceType": "local-partner",
-      "errorDays": 0,
-      "reachable": "https://www.skopjecitymall.mk/lokali/burger-king/"
+      "errorDays": 1,
+      "reachable": "https://eastgatemall.mk/store/bk-cafe",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 429: Too Many Requests"
     },
     {
       "name": "Доминос",
@@ -414,11 +420,12 @@
     {
       "name": "Макс Бет",
       "website": "https://www.maxbet.mk/home",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
       "errorDays": 0,
-      "reachable": "https://www.maxbet.mk/home"
+      "indexCandidates": 0,
+      "primaryError": "No readable links"
     },
     {
       "name": "Тинекс",
@@ -441,10 +448,11 @@
     {
       "name": "Анхоч",
       "website": "https://www.anhoch.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
+      "reachable": "https://diamondmall.mk/mk/shopping/anhoch",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -478,11 +486,12 @@
     {
       "name": "дм дрогерие маркт",
       "website": "https://www.dm.mk/",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
       "errorDays": 0,
-      "reachable": "https://www.dm.mk/"
+      "indexCandidates": 0,
+      "primaryError": "No readable links"
     },
     {
       "name": "Стокомак",
@@ -585,21 +594,23 @@
     },
     {
       "name": "Кожувчанка",
-      "website": "https://kozuvcanka.mk/",
-      "status": "index-only",
+      "website": "https://kozuvcanka.com.mk/",
+      "status": "alternate",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
+      "reachable": "https://sinalco.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Ред Бул",
       "website": "https://www.redbull.com/mk-mk",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
+      "reachable": "https://www.lukoil.com.mk/mk/ForMotorists/Promotions",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -714,10 +725,11 @@
     {
       "name": "ТТК Банка",
       "website": "https://ttk.com.mk/",
-      "status": "index-only",
+      "status": "news",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
     },
@@ -823,11 +835,12 @@
     {
       "name": "Капитол Мол",
       "website": "https://capitolmall.mk/",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
       "errorDays": 0,
-      "reachable": "https://capitolmall.mk/"
+      "indexCandidates": 0,
+      "primaryError": "No readable links"
     },
     {
       "name": "Специјал",
@@ -868,10 +881,11 @@
     {
       "name": "ДД Стор",
       "website": "https://ddstore.mk/kampanja",
-      "status": "index-only",
+      "status": "news",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 2,
+      "reachable": "https://ecommerce.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -881,7 +895,7 @@
       "status": "checked",
       "scope": "existing",
       "sourceType": "brand",
-      "errorDays": 0,
+      "errorDays": 1,
       "reachable": "https://ananas.mk/"
     },
     {
@@ -1157,14 +1171,12 @@
     },
     {
       "name": "Дониа",
-      "website": "https://www.donia.com.mk/",
-      "status": "alternate",
+      "website": "https://donia.com.mk/",
+      "status": "checked",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
-      "reachable": "https://donia.com.mk/",
-      "indexCandidates": 0,
-      "primaryError": "<urlopen error [Errno -5] No address associated with hostname>"
+      "errorDays": 0,
+      "reachable": "https://donia.com.mk/"
     },
     {
       "name": "Горенка",
@@ -1196,22 +1208,22 @@
     {
       "name": "Штарк",
       "website": "https://stark.rs/",
-      "status": "index-only",
+      "status": "alternate",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Смоки",
       "website": "https://smoki.rs/",
-      "status": "index-only",
+      "status": "checked",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
-      "indexCandidates": 0,
-      "primaryError": "response too large"
+      "errorDays": 0,
+      "reachable": "https://smoki.rs/"
     },
     {
       "name": "Чипс Веј",
@@ -1235,10 +1247,11 @@
     {
       "name": "Принглс",
       "website": "https://www.pringles.com/",
-      "status": "index-only",
+      "status": "alternate",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://www.mars.com/our-brands/mars-snacking",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 405: Method Not Allowed"
     },
@@ -1299,10 +1312,11 @@
     {
       "name": "Нескафе",
       "website": "https://www.nestle.mk/proizvodi/kafe/nescafe",
-      "status": "index-only",
+      "status": "alternate",
       "scope": "local",
       "sourceType": "publisher",
       "errorDays": 2,
+      "reachable": "https://www.nescafe.com/coffees/classic",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1446,30 +1460,33 @@
     {
       "name": "Доместос",
       "website": "https://www.unilever.com/brands/home-care/domestos/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
       "errorDays": 1,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Дав",
       "website": "https://www.unilever.com/brands/beauty-wellbeing/dove/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
       "errorDays": 1,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Рексона",
       "website": "https://www.unilever.com/brands/personal-care/rexona/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
       "errorDays": 1,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1498,16 +1515,18 @@
       "scope": "international",
       "sourceType": "publisher",
       "errorDays": 0,
-      "reachable": "https://www.loreal.com/en/consumer-products-division/maybelline-new-york/"
+      "reachable": "https://www.loreal.com/en/consumer-products-division/maybelline-new-york/",
+      "indexCandidates": 0
     },
     {
       "name": "Макс Фактор",
       "website": "https://www.dm.mk/marki/max-factor",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
       "errorDays": 0,
-      "reachable": "https://www.dm.mk/marki/max-factor"
+      "indexCandidates": 0,
+      "primaryError": "No readable links"
     },
     {
       "name": "Пантен",
@@ -1586,10 +1605,11 @@
     {
       "name": "Унилевер",
       "website": "https://www.unilever.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1616,20 +1636,22 @@
     {
       "name": "Горење",
       "website": "https://mk.gorenje.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://tehnomarket.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Беко",
       "website": "https://www.beko.com/mk-mk/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://tehnomarket.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1645,10 +1667,11 @@
     {
       "name": "Хајсенс",
       "website": "https://mk.hisense.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://setec.mk/hisense-tv-promo",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1709,12 +1732,11 @@
     {
       "name": "Дел Технолоџис",
       "website": "https://www.dell.com/en-mk/",
-      "status": "index-only",
+      "status": "checked",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
-      "indexCandidates": 0,
-      "primaryError": "HTTP Error 403: Forbidden"
+      "errorDays": 0,
+      "reachable": "https://www.dell.com/en-mk/"
     },
     {
       "name": "ХП Македонија",
@@ -1728,20 +1750,22 @@
     {
       "name": "Сони",
       "website": "https://www.sony.com.mk/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://galerija.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Адидас",
       "website": "https://www.adidas.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://www.sportvision.mk/mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1766,10 +1790,11 @@
     {
       "name": "Њу Баланс",
       "website": "https://www.newbalance.com/",
-      "status": "index-only",
+      "status": "partner",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://www.sportvision.mk/mk/proizvodi/new-balance",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1803,10 +1828,11 @@
     {
       "name": "Кроација Лајф",
       "website": "https://cro.mk/",
-      "status": "index-only",
+      "status": "news",
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 1,
+      "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
     },

@@ -218,6 +218,7 @@
     "dateSource": "https://iute.mk/nagradna-igra-kupuvaj-na-iutemarket-osvoj-iphone/",
     "dateExcerpt": "Период на наградната игра: 19.12.2026 – 07.01.2027",
     "pageTitle": "Наградна игра „Купувај во iuteMarket. Освој iPhone!”",
+    "firstSeen": "2027-01-01",
     "url": "https://iute.mk/nagradna-igra-kupuvaj-na-iutemarket-osvoj-iphone/",
     "title": "Наградна игра „Купувај во iuteMarket. Освој iPhone!”",
     "source": "iute.mk",
@@ -228,7 +229,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 75,
       "signals": {
@@ -893,7 +893,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "page mentions promotion",
+    "check": "unavailable",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
@@ -1047,11 +1047,6 @@
     "relatedTo": "monster-2023"
   },
   {
-    "start": "2025-08-18",
-    "end": "2025-10-02",
-    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
-    "dateMethod": "image",
-    "dateExcerpt": "НАГРАДНАТА ИГРА ЗАПОЧНУВА НА 18.08.2025 ГОДИНА И ТРАЕ ДО 02.10.2025 ГОДИНА оа Во наградната игра учествуваа",
     "pageTitle": "Освежи се и освој вредни награди",
     "banner": "covers/92d03d1e43b9478bca5b93f9.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
@@ -1066,13 +1061,10 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 65,
+      "score": 45,
       "signals": {
         "publisher": 25,
-        "promotion": 20,
-        "period": 20,
-        "source": 10,
-        "image date": -10
+        "promotion": 20
       }
     },
     "documentType": "campaign",
@@ -1325,12 +1317,6 @@
     "documentType": "rules"
   },
   {
-    "prize": "Вкупниот награден фонд на наградната игра изнесува 477.680,00 денари (четристотини седумдесет и седум илјади шестотини и осумдесет денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
-    "start": "2021-08-25",
-    "end": "2021-10-10",
-    "endTime": "23:59",
-    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1345,13 +1331,10 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 85,
+      "score": 45,
       "signals": {
         "publisher": 25,
-        "promotion": 20,
-        "period": 20,
-        "source": 10,
-        "prize": 10
+        "promotion": 20
       }
     },
     "documentType": "rules",
@@ -1750,6 +1733,35 @@
     },
     "documentType": "rules",
     "relatedTo": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba"
+  },
+  {
+    "start": "2025-06-01",
+    "end": "2026-05-31",
+    "dateSource": "https://sinalco.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
+    "dateExcerpt": "Наградната игра ќе се спроведува во периодот од 01.06.2025 година до 31.05.2026 година во секој објект од про",
+    "pageTitle": "Правила за наградна игра - Sinalco Macedonia",
+    "url": "https://sinalco.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
+    "title": "Правила за наградна игра",
+    "source": "sinalco.mk",
+    "foundVia": [
+      "https://sinalco.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "rules",
+    "banner": "covers/52f62b4743b6efb854c1ad9e.webp",
+    "bannerSource": "https://sinalco.mk/wp-content/themes/sinalco/assets/images/sinalco-single-bottle-filler.webp"
   },
   {
     "pageTitle": "Второ коло добитници од големата наградна игра со Mastercard",
@@ -2402,7 +2414,8 @@
     "title": "Фудбалскиот тим на ЛУКОИЛ Македонија ја освои шампионската титула во големото финале на Бизнис Лигата.",
     "source": "www.lig-at.com",
     "foundVia": [
-      "https://www.lukoil.com.mk/"
+      "https://www.lukoil.com.mk/",
+      "https://www.lukoil.com.mk/mk/ForMotorists/Promotions"
     ],
     "channel": "website",
     "check": "unconfirmed",
