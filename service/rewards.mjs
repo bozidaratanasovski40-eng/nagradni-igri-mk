@@ -14,5 +14,5 @@ export function rewards(name,rows){
     if(!row.url?.startsWith('https://')||row.reviewReason||row.playExcluded)return false;
     if(name==='campaigns')return Boolean(row.checked&&row.start&&row.end);
     return name==='discoveries'&&row.playReviewed===true&&(row.archived||row.kind==='result');
-  });
+  }).map(({banner,bannerSource,...row})=>row);
 }

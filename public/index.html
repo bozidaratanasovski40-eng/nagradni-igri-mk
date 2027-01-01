@@ -4,10 +4,11 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080809"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7"><title>Добивка · Наградни игри</title>
 <link rel="stylesheet" href="bootstrap-nav.css">
 <link rel="stylesheet" href="lottery.css">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="./"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 1Q13.5 10.5 23 12Q13.5 13.5 12 23Q10.5 13.5 1 12Q10.5 10.5 12 1Z"/></svg></span> Добивка</a><button id="locale" aria-label="Македонски / Shqip">SQ</button><button id="settings" aria-label="Поставки и информации" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="logo" href="./"><span aria-hidden="true"><img src="icon-192.png" alt=""></span> Добивка</a><button id="locale" aria-label="Македонски / Shqip">SQ</button><button id="settings" aria-label="Поставки и информации" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <dialog id="options" aria-labelledby="options-title">
 <form method="dialog"><h2 id="options-title">Поставки</h2><button aria-label="Затвори">×</button></form>
+<button id="replay"></button>
 <h3>Нови наградни игри</h3>
 <p id="notice" role="status">Известувањата сè уште не се достапни на овој уред.</p>
 <button id="alerts" hidden>Вклучи известувања</button>
@@ -87,4 +88,5 @@
   </article>
 </template>
 <script type="module" src="lottery.js"></script>
+<script type="module" src="welcome.mjs"></script>
 <script type="module" src="app.js"></script></body></html>

@@ -271,7 +271,7 @@ function showCover(card, game) {
       return;
     }
     img.classList.toggle('company-logo', choice.logo);
-    img.alt = choice.logo ? 'Лого · '+game.brand : 'Банер · '+game.title;
+    img.alt = choice.logo ? tr('Лого · ','Logo · ')+game.brand : tr('Банер · ','Banderolë · ')+game.title;
     img.decoding='async';
     img.removeAttribute('srcset');
     if(!choice.logo&&/^(covers|banners)\/[a-z0-9-]+\.webp$/.test(choice.src)&&thumbs.has(choice.src)){

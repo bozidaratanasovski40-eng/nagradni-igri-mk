@@ -341,3 +341,19 @@ body .logo span{display:grid;place-items:center;line-height:1;flex:none;letter-s
  .directory nav button span{font-size:11px;min-width:18px;line-height:18px}
 }
 @media(max-width:385px){.directory nav button span{display:none}}
+.logo span img{width:100%;height:100%;border-radius:inherit;display:block}
+#guide{width:min(92vw,390px);padding:24px;border:0;border-radius:28px;color:#181923;background:#fff;box-shadow:0 20px 80px #101b3833}
+#guide::backdrop{background:#07112888;backdrop-filter:blur(10px)}
+#guide div{display:flex;justify-content:space-between;gap:10px}
+#guide img{display:block;margin:24px auto;border-radius:22px;box-shadow:0 10px 24px #135bff30}
+#guide section{text-align:center;min-height:185px}
+#guide h2{font-size:1.55rem;letter-spacing:-.035em;margin:10px 0}
+#guide p{line-height:1.5;margin:0 auto 24px;max-width:31ch}
+#guide small{font-weight:700;letter-spacing:.15em}
+#guide button,#options #replay{font:inherit;font-weight:600;background:#edf2ff;color:#1545bd;padding:10px 16px;border-radius:16px;min-height:46px;border:0;cursor:pointer}
+#guide .next{flex:1;background:#104edf;color:white}
+#guide .skip{background:transparent}
+#guide button:focus-visible{outline:3px solid #709fff;outline-offset:2px}
+@media(prefers-color-scheme:dark){#guide{background:#191b23;color:white}#guide .skip{color:#aecaff}}
+.cover:has(.fallback:not([hidden])){background:radial-gradient(circle at 15% 0%,#448cff,transparent 55%),linear-gradient(130deg,#184dd0,#26228d)}
+.cover .fallback{color:white;transform:rotate(-10deg);text-shadow:0 8px 35px #c0dbff88}

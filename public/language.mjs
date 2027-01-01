@@ -5,14 +5,14 @@ const words=new Map(`Наградни игри|Lojëra shpërblyese
 Види како да учествуваш|Si të marrësh pjesë
 Сите|Të gjitha
 Активни|Aktive
-Завршени|Përfunduar
+Завршени|Të përfunduara
 Објави за добитници|Fituesit
 Непотврден рок|Afat i pakonfirmuar
 Претстојни|Së shpejti
 Со објавен рок|Me afat të publikuar
-Зачувани|Ruajtur
+Зачувани|Të ruajtura
 Активна|Aktive
-Завршена|Përfunduar
+Завршена|E përfunduar
 Објава за добитници|Shpallja e fituesve
 Потврден краен рок|Afat i konfirmuar
 Претстојна|Së shpejti
@@ -37,10 +37,11 @@ const words=new Map(`Наградни игри|Lojëra shpërblyese
 Нема објави во оваа категорија.|Nuk ka njoftime në këtë kategori.
 Поставки и информации|Cilësimet dhe informacioni
 Поставки|Cilësimet
+Поддршка ↗|Ndihmë ↗
 Нови наградни игри|Lojëra të reja
 Известувањата сè уште не се достапни на овој уред.|Njoftimet push ende nuk janë në dispozicion në këtë pajisje.
-Политика за приватност ↗|Privatësia (MK) ↗
-Услови за користење ↗|Kushtet e përdorimit (MK) ↗
+Политика за приватност ↗|Privatësia ↗
+Услови за користење ↗|Kushtet e përdorimit ↗
 Добивка · Северна Македонија|Добивка · Maqedonia e Veriut
 Затвори|Mbyll
 Извлекувања|Shortet
@@ -98,3 +99,9 @@ translate(document.body);
 const toggle=document.querySelector('#locale');
 toggle.textContent=sq?'МК':'SQ';
 toggle.onclick=()=>{localStorage.setItem('dobivka.locale',sq?'mk':'sq');location.reload()};
+if(sq){
+ document.title='Dobivka · Lojëra shpërblyese';
+ for(const a of document.querySelectorAll('#options a[href]')){
+  if(/^(privacy|support|terms)\.html$/.test(a.getAttribute('href')))a.href=a.href.replace('.html','-sq.html');
+ }
+}

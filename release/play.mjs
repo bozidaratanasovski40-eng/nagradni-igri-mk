@@ -31,3 +31,12 @@ write('app.js',read('app.js').replaceAll("dobivka.discoveries","dobivka.play.dis
  .replace("remotePublic + 'discoveries.json'",base?"remotePublic + 'play/discoveries.json'":"'discoveries.json'")
  .replace("remotePublic+'campaigns.json'",base?"remotePublic+'play/campaigns.json'":"'campaigns.json'"));
 if(base)assert(read('app.js').includes('play/discoveries.json')&&read('app.js').includes('play/campaigns.json'));
+
+// No third-party artwork is cleared for store distribution yet.
+for(const dir of ['banners','covers','thumbs'])rmSync(root+dir,{recursive:true,force:true});
+for(const file of ['logos.json','thumbs.json'])write(file,'{}');
+write('sw.js',read('sw.js').replace(/'banners\/[^']+',/g,''));
+write('app.js',read('app.js').replace('const choice = choices.shift();','const choice = null;')
+ .replace("remotePublic+'logos.json'","'logos.json'"));
+assert(read('app.js').includes('const choice = null;'));
+write('terms-sq.html',read('terms-sq.html').replace(/<h2>Loto.*?<\/p>/,''));
