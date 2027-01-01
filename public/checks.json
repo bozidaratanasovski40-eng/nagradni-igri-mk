@@ -26,8 +26,8 @@
   {
     "url": "https://dinevsnacks.com/vkusi-ja-srekjata/pravila/",
     "date": "2027-01-01",
-    "state": "unconfirmed",
-    "observedEnd": null
+    "state": "deadline-match",
+    "observedEnd": "2027-03-01"
   },
   {
     "url": "https://www.maggi.mk/statija/srce-do-pobeda-zaedno-vo-germanija/",

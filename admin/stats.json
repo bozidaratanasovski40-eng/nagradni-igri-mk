@@ -1,8 +1,8 @@
 [
   {
     "date": "2027-01-01",
-    "sites": 703,
-    "new": 19,
+    "sites": 705,
+    "new": 20,
     "seen": 88,
     "failed": [
       "crosig.mk",
@@ -50,7 +50,7 @@
       "zia.mk"
     ],
     "alerts": [],
-    "rendered": 7,
+    "rendered": 8,
     "fallbacks": 2
   },
   {

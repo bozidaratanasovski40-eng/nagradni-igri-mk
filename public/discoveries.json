@@ -62,8 +62,9 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 20,
+      "score": 45,
       "signals": {
+        "publisher": 25,
         "promotion": 20
       }
     },
@@ -800,6 +801,11 @@
     "documentType": "campaign"
   },
   {
+    "prize": "• Главна награда: 1х Печка за пица Ooni • 3 х миксери PHILIPS • 5 х дрвени даски за пица • 10 х дрвени сукала за тесто • 10 х пакет производи (24 лименки 0,5 л) Birra Moretti",
+    "start": "2023-04-10",
+    "end": "2023-06-04",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-dizajnirani-pravila.pdf",
+    "dateExcerpt": "наградната игра започнува на 10 април 2023 година и трае до 04 јуни 2023 година. Испратете ја пораката повторно ",
     "pageTitle": "Birra Moretti наградна игра и добитници",
     "banner": "covers/a50b7c1e2f16735990c11647.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-morreti-nagradna-igra.jpg",
@@ -815,6 +821,24 @@
     "lastSeen": "2027-01-01",
     "confidence": null,
     "documentType": "winner",
+    "prizes": [
+      {
+        "description": "3 х миксери PHILIPS",
+        "quantity": 3
+      },
+      {
+        "description": "5 х дрвени даски за пица",
+        "quantity": 5
+      },
+      {
+        "description": "10 х дрвени сукала за тесто",
+        "quantity": 10
+      },
+      {
+        "description": "10 х пакет производи (24 лименки 0,5 л) Birra Moretti",
+        "quantity": 10
+      }
+    ],
     "matchReason": "reviewed",
     "archiveGame": {
       "id": "moretti-2023",
@@ -994,6 +1018,11 @@
     "relatedTo": "monster-2023"
   },
   {
+    "start": "2025-08-18",
+    "end": "2025-10-02",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
+    "dateMethod": "image",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ЗАПОЧНУВА НА 18.08.2025 ГОДИНА И ТРАЕ ДО 02.10.2025 ГОДИНА оа Во наградната игра учествуваа",
     "pageTitle": "Освежи се и освој вредни награди",
     "banner": "covers/92d03d1e43b9478bca5b93f9.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
@@ -1008,10 +1037,13 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 65,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "image date": -10
       }
     },
     "documentType": "campaign",
@@ -1318,6 +1350,12 @@
     "documentType": "rules"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 546.911,00 денари (петстотини четриест и шест илјади деветстотини и единаест денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
+    "start": "2022-05-16",
+    "end": "2022-07-20",
+    "endTime": "23:59",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-monster_2022_final__so-dopolnuvanje.pdf",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1332,10 +1370,13 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 85,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10
       }
     },
     "documentType": "rules",
@@ -1973,6 +2014,10 @@
     "duplicateOf": "tikves-2026"
   },
   {
+    "start": "2024-03-01",
+    "end": "2024-12-01",
+    "dateSource": "https://verna.mk/uploads/pdf/Pravila za nagradna igra 2024 - VERNA POENI SOBIRAJ I NAGRADI DOBIVAJ.pdf",
+    "dateExcerpt": "Наградната игра ќе започне од 01.03.2024 година и ќе трае до 01.12.2024 година, а ќе се одвива во 9 посебни Ред",
     "pageTitle": "Верна",
     "banner": "covers/ab988de8a05d8c133c86e56c.webp",
     "bannerSource": "https://verna.mk/uploads/GlavniNagradi.jpg",
@@ -1987,8 +2032,11 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 0,
-      "signals": {}
+      "score": 30,
+      "signals": {
+        "period": 20,
+        "source": 10
+      }
     },
     "documentType": "campaign"
   },
