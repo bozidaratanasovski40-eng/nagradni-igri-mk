@@ -48,7 +48,14 @@
     "reviewReason": "unrelated"
   },
   {
+    "start": "2019-04-01",
+    "end": "2019-05-15",
+    "dateSource": "https://awt.mk/media/1559/oficijalni-pravila-na-nagradna-igra.pdf",
+    "dateExcerpt": "Наградната игра ќе започне од 01 Април 2019 година и ќе трае до 15 Мај 2019 година. Член 4 ОПИС НА НАГРАДНАТА ИГРА ",
     "pageTitle": "Наградна игра Colgate",
+    "banner": "covers/3d0d5b47845ab3730de89e53.webp",
+    "bannerSource": "https://awt.mk/media/1562/ff-2016-poster-1920x560.jpg",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/nagradni-igri/nagradna-igra/",
     "title": "nagradna igra",
     "source": "awt.mk",
@@ -59,19 +66,68 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign",
+    "artworkWarning": "year-mismatch"
+  },
+  {
+    "pageTitle": "Наградна игра Libresse",
+    "banner": "covers/0eac21b959d10ab6cde95269.webp",
+    "bannerSource": "https://awt.mk/media/1570/librx4.jpg",
     "firstSeen": "2027-01-01",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-2/",
+    "title": "nagradna igra 2",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
     "confidence": {
       "score": 20,
       "signals": {
         "promotion": 20
       }
     },
-    "documentType": "campaign",
-    "banner": "covers/3d0d5b47845ab3730de89e53.webp",
-    "bannerSource": "https://awt.mk/media/1562/ff-2016-poster-1920x560.jpg"
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "Наградна игра Арома",
+    "banner": "covers/30af03eee7ec2a18434946d6.webp",
+    "bannerSource": "https://awt.mk/media/1576/aroma2.jpg",
+    "firstSeen": "2027-01-01",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-aroma/",
+    "title": "nagradna igra aroma",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Наградна игра Colgate, Palmolive, Ajax и Tinex",
+    "banner": "covers/3ffcb6f8d1b92c75752d5b7b.webp",
+    "bannerSource": "https://awt.mk/media/1737/winning-game-tinex-mak.jpg",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/nagradni-igri/nagradna-igra-colgate-palmolive-ajax-i-tinex/",
     "title": "nagradna igra colgate palmolive ajax i tinex",
     "source": "awt.mk",
@@ -82,18 +138,16 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 20,
       "signals": {
         "promotion": 20
       }
     },
-    "documentType": "campaign",
-    "banner": "covers/3ffcb6f8d1b92c75752d5b7b.webp",
-    "bannerSource": "https://awt.mk/media/1737/winning-game-tinex-mak.jpg"
+    "documentType": "campaign"
   },
   {
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1739/dozvola-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
     "title": "Дозвола за приредување на наградна игра",
     "source": "awt.mk",
@@ -104,7 +158,6 @@
     "check": "unconfirmed",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 0,
       "signals": {}
@@ -112,6 +165,11 @@
     "documentType": "campaign"
   },
   {
+    "start": "2019-04-01",
+    "end": "2019-05-15",
+    "dateSource": "https://awt.mk/media/1559/oficijalni-pravila-na-nagradna-igra.pdf",
+    "dateExcerpt": "Наградната игра ќе започне од 01 Април 2019 година и ќе трае до 15 Мај 2019 година. Член 4 ОПИС НА НАГРАДНАТА ИГРА ",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1559/oficijalni-pravila-na-nagradna-igra.pdf",
     "title": "тука",
     "source": "awt.mk",
@@ -122,7 +180,28 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 50,
+      "signals": {
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
     "firstSeen": "2027-01-01",
+    "url": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
     "confidence": {
       "score": 20,
       "signals": {
@@ -132,6 +211,27 @@
     "documentType": "campaign"
   },
   {
+    "firstSeen": "2027-01-01",
+    "url": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1738/pravila-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
     "title": "тука",
     "source": "awt.mk",
@@ -142,7 +242,6 @@
     "check": "unconfirmed",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 0,
       "signals": {}

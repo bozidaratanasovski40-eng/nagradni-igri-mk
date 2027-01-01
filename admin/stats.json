@@ -2,7 +2,7 @@
   {
     "date": "2027-01-01",
     "sites": 826,
-    "new": 40,
+    "new": 41,
     "seen": 105,
     "failed": [
       "becutan.mk",
@@ -16,6 +16,7 @@
       "mk.hisense.com",
       "stark.rs",
       "ttk.com.mk",
+      "violeta.com",
       "www.adidas.com",
       "www.anhoch.com",
       "www.beko.com",
@@ -30,6 +31,7 @@
       "www.redbull.com",
       "www.sony.com.mk",
       "www.swarovski.com",
+      "www.unibank.mk",
       "www.unilever.com"
     ],
     "errors": {
@@ -44,7 +46,8 @@
       "mk.hisense.com": "HTTP Error 403: Forbidden",
       "stark.rs": "HTTP Error 403: Forbidden",
       "ttk.com.mk": "<urlopen error timed out>",
-      "www.adidas.com": "HTTP Error 403: Forbidden",
+      "violeta.com": "The read operation timed out",
+      "www.adidas.com": "The read operation timed out",
       "www.anhoch.com": "HTTP Error 403: Forbidden",
       "www.beko.com": "HTTP Error 403: Forbidden",
       "www.colgate.com": "HTTP Error 403: Forbidden",
@@ -58,6 +61,7 @@
       "www.redbull.com": "HTTP Error 403: Forbidden",
       "www.sony.com.mk": "HTTP Error 403: Forbidden",
       "www.swarovski.com": "HTTP Error 403: Forbidden",
+      "www.unibank.mk": "<urlopen error [Errno -3] Temporary failure in name resolution>",
       "www.unilever.com": "HTTP Error 403: Forbidden"
     },
     "outages": [
@@ -72,6 +76,7 @@
       "mk.hisense.com",
       "stark.rs",
       "ttk.com.mk",
+      "violeta.com",
       "www.adidas.com",
       "www.anhoch.com",
       "www.beko.com",
@@ -86,10 +91,11 @@
       "www.redbull.com",
       "www.sony.com.mk",
       "www.swarovski.com",
+      "www.unibank.mk",
       "www.unilever.com"
     ],
     "alerts": [],
-    "rendered": 22,
+    "rendered": 21,
     "fallbacks": 2
   },
   {

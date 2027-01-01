@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "coverage": {
-    "checked": 165,
+    "checked": 163,
     "news": 4,
     "partner": 20,
-    "index-only": 5,
+    "index-only": 7,
     "alternate": 6
   },
   "held": {
@@ -697,11 +697,12 @@
     {
       "name": "УНИБанка",
       "website": "https://www.unibank.mk/",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
-      "errorDays": 1,
-      "reachable": "https://www.unibank.mk/"
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "name": "Халкбанк",
@@ -1380,11 +1381,12 @@
     {
       "name": "Виолета",
       "website": "https://violeta.com/",
-      "status": "checked",
+      "status": "index-only",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 0,
-      "reachable": "https://violeta.com/"
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "The read operation timed out"
     },
     {
       "name": "Факс",
@@ -1770,7 +1772,7 @@
       "errorDays": 1,
       "reachable": "https://www.sportvision.mk/mk/",
       "indexCandidates": 0,
-      "primaryError": "HTTP Error 403: Forbidden"
+      "primaryError": "The read operation timed out"
     },
     {
       "name": "Најк",

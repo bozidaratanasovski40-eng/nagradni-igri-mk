@@ -1,68 +1,13 @@
 [
   {
-    "start": "2019-09-01",
-    "end": "2019-11-30",
-    "dateSource": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
-    "dateExcerpt": "- патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 — 30.11.2019 година. Член 8 ЗАПОЗНАВАЊЕ СО",
-    "pageTitle": "Наградна игра Libresse",
-    "url": "https://awt.mk/nagradni-igri/nagradna-igra-2/",
-    "title": "nagradna igra 2",
-    "source": "awt.mk",
-    "foundVia": [
-      "https://awt.mk/nagradni-igri/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": {
-      "score": 50,
-      "signals": {
-        "promotion": 20,
-        "period": 20,
-        "source": 10
-      }
-    },
-    "documentType": "campaign",
-    "banner": "covers/0eac21b959d10ab6cde95269.webp",
-    "bannerSource": "https://awt.mk/media/1570/librx4.jpg"
-  },
-  {
-    "start": "2019-09-01",
-    "end": "2019-12-31",
-    "dateSource": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
-    "dateExcerpt": "— патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 - 31.12.2019 година. Члек 8 ЗАПОЗНАВАЊЕ СО",
-    "pageTitle": "Наградна игра Арома",
-    "url": "https://awt.mk/nagradni-igri/nagradna-igra-aroma/",
-    "title": "nagradna igra aroma",
-    "source": "awt.mk",
-    "foundVia": [
-      "https://awt.mk/nagradni-igri/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": {
-      "score": 50,
-      "signals": {
-        "promotion": 20,
-        "period": 20,
-        "source": 10
-      }
-    },
-    "documentType": "campaign",
-    "banner": "covers/30af03eee7ec2a18434946d6.webp",
-    "bannerSource": "https://awt.mk/media/1576/aroma2.jpg"
-  },
-  {
     "start": "2020-09-17",
     "end": "2020-10-07",
     "dateSource": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
-    "dateExcerpt": "ool mint или Fresh Burst од 500 мл во наведените маркети во период од 17.09.2020 год. до 07.10.2020 год, купувачите добиваат нагр",
+    "dateExcerpt": "Наградната игра ќе започне од 17 септември 2020 година и ќе трае до 07 октомври 2020 година Член 4 ОПИС НА НАГРАДНАТА ИГРА Ч",
     "pageTitle": "Наградна игра Listerin",
+    "banner": "covers/97ee6788f2e5bf3807b497c0.webp",
+    "bannerSource": "https://awt.mk/media/1593/listerine-fb-post-01.jpg",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/nagradni-igri/nagradna-igra-listerin/",
     "title": "nagradna igra listerin",
     "source": "awt.mk",
@@ -73,7 +18,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -82,15 +26,14 @@
         "source": 10
       }
     },
-    "documentType": "campaign",
-    "banner": "covers/97ee6788f2e5bf3807b497c0.webp",
-    "bannerSource": "https://awt.mk/media/1593/listerine-fb-post-01.jpg"
+    "documentType": "campaign"
   },
   {
     "start": "2019-04-01",
     "end": "2019-05-15",
     "dateSource": "https://awt.mk/media/1166/dozvola-za-prireduvanje-nagradna-igra.pdf",
-    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.04.2019 година до 15.05.2019 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.04.2019 до 15.05.2019 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1166/dozvola-za-prireduvanje-nagradna-igra.pdf",
     "title": "Дозвола за приредување на наградна игра",
     "source": "awt.mk",
@@ -101,7 +44,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -116,7 +58,8 @@
     "start": "2019-05-01",
     "end": "2019-06-20",
     "dateSource": "https://awt.mk/media/1565/dozvola-za-nagradna-igra-libresse.pdf",
-    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.05.2019 година до 20.06.2019 година. 6.CE ЗАДОЛЖУВА Друштв",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 01.05.2019 до 20.06.2019 година. 6.CE ЗАДОЛЖУВА Друштв",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1565/dozvola-za-nagradna-igra-libresse.pdf",
     "title": "Дозвола за приредување на наградна игра",
     "source": "awt.mk",
@@ -127,7 +70,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -142,7 +84,8 @@
     "start": "2020-09-17",
     "end": "2020-10-07",
     "dateSource": "https://awt.mk/media/1594/odobrenie-za-nagradna-igra-listerine.pdf",
-    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 17.09.2020 година до 07.10.2020 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 17.09.2020 до 07.10.2020 година. 6.СЕ ЗАДОЛЖУВА Друштв",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1594/odobrenie-za-nagradna-igra-listerine.pdf",
     "title": "Дозвола за приредување на наградна игра",
     "source": "awt.mk",
@@ -153,7 +96,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -168,7 +110,8 @@
     "start": "2019-06-01",
     "end": "2019-07-31",
     "dateSource": "https://awt.mk/media/1572/dozvola-za-nagradna-igra-aroma.pdf",
-    "dateExcerpt": "вните игри, наградната игра ќе се приредува без прекин во периодот од 01.06.2019 година до 31.07.2019 година на територијата на Реп",
+    "dateExcerpt": "вните игри, наградната игра ќе се приредува без прекин во периодот од 01.06.2019 до 31.07.2019 година на територијата на Реп",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1572/dozvola-za-nagradna-igra-aroma.pdf",
     "title": "дозвола за приредување наградна игра",
     "source": "awt.mk",
@@ -179,59 +122,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": {
-      "score": 50,
-      "signals": {
-        "promotion": 20,
-        "period": 20,
-        "source": 10
-      }
-    },
-    "documentType": "campaign"
-  },
-  {
-    "start": "2019-09-01",
-    "end": "2019-11-30",
-    "dateSource": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
-    "dateExcerpt": "- патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 — 30.11.2019 година. Член 8 ЗАПОЗНАВАЊЕ СО",
-    "url": "https://awt.mk/media/1564/pravila-za-nagradna-igra-libresse.pdf",
-    "title": "тука",
-    "source": "awt.mk",
-    "foundVia": [
-      "https://awt.mk/nagradni-igri/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": {
-      "score": 50,
-      "signals": {
-        "promotion": 20,
-        "period": 20,
-        "source": 10
-      }
-    },
-    "documentType": "campaign"
-  },
-  {
-    "start": "2019-09-01",
-    "end": "2019-12-31",
-    "dateSource": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
-    "dateExcerpt": "— патување за двајца, ќе може да го искористи патувањето во период од 01.09.2019 - 31.12.2019 година. Члек 8 ЗАПОЗНАВАЊЕ СО",
-    "url": "https://awt.mk/media/1573/pravila-za-nagradna-igra-aroma.pdf",
-    "title": "тука",
-    "source": "awt.mk",
-    "foundVia": [
-      "https://awt.mk/nagradni-igri/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -246,7 +136,8 @@
     "start": "2020-09-17",
     "end": "2020-10-07",
     "dateSource": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
-    "dateExcerpt": "ool mint или Fresh Burst од 500 мл во наведените маркети во период од 17.09.2020 год. до 07.10.2020 год, купувачите добиваат нагр",
+    "dateExcerpt": "Наградната игра ќе започне од 17 септември 2020 година и ќе трае до 07 октомври 2020 година Член 4 ОПИС НА НАГРАДНАТА ИГРА Ч",
+    "firstSeen": "2027-01-01",
     "url": "https://awt.mk/media/1595/pravila-nagradna-igra-listerine.pdf",
     "title": "тука",
     "source": "awt.mk",
@@ -257,7 +148,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 50,
       "signals": {
@@ -355,7 +245,7 @@
     "end": "2026-09-21",
     "dateSource": "https://evropa.com.mk/sites/default/files/2026-05/baner_nagradna_igra_2026_za_sajt.jpg",
     "dateMethod": "image",
-    "dateExcerpt": "авени на нашите социјални мрежи N yf \"Времетраење на наградната игра: 21.05.2026 - 21.09.2026 SE \"Во наградната игра може д",
+    "dateExcerpt": "авени на нашите социјални мрежи N yf \"Времетраење на наградната игра: 21.05.2026-21.09.2026 SE \"Во наградната игра може д",
     "pageTitle": "Решение за наградна игра \"Купи, вкуси, вози!\"  | Evropa",
     "banner": "covers/0eab2ee0ee0dd991704ee8ca.webp",
     "bannerSource": "https://evropa.com.mk/sites/default/files/2026-05/baner_nagradna_igra_2026_za_sajt.jpg",
@@ -954,7 +844,7 @@
     "end": "2026-05-22",
     "endTime": "12:00",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2026/04/mkd-pravila-za-nagradna-igra-fanta-2026-09.03.2026.pdf",
-    "dateExcerpt": "Наградната игра започнува на 06.04.2026 година, во 12:00h на пладне и ќе трае до 22.05.2026 година до 12:00h на пладне.",
+    "dateExcerpt": "Наградната игра започнува на 06.04.2026 година, во 12:00h на пладне и ќе трае до 22.05.2026 до 12:00h на пладне.",
     "pageTitle": "Fanta Wanta Гејминг",
     "banner": "covers/6185857a1414a62e6d4ebd4f.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2026/04/fanta-2.jpg",
@@ -989,7 +879,7 @@
     "end": "2026-05-22",
     "endTime": "12:00",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2026/04/mkd-pravila-za-nagradna-igra-fanta-2026-09.03.2026.pdf",
-    "dateExcerpt": "Наградната игра започнува на 06.04.2026 година, во 12:00h на пладне и ќе трае до 22.05.2026 година до 12:00h на пладне.",
+    "dateExcerpt": "Наградната игра започнува на 06.04.2026 година, во 12:00h на пладне и ќе трае до 22.05.2026 до 12:00h на пладне.",
     "pageTitle": "Fanta Wanta Гејминг",
     "banner": "covers/6185857a1414a62e6d4ebd4f.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2026/04/fanta-2.jpg",
@@ -1022,7 +912,7 @@
     "end": "2023-07-30",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficiјalni-pravila-za-ni_monster_07.6-30.7.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 07.06.2023 година од 00:00:01 часот до 30.07.2023 година до 23:59:59 часот.",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 07.06.2023 година од 00:00:01 часот до 30.07.2023 до 23:59:59 часот.",
     "pageTitle": "Monster наградна игра и добитници",
     "banner": "covers/3b60c979afd05092c5afc5d4.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/featured-monster.png",
@@ -1058,7 +948,7 @@
     "end": "2023-07-30",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficiјalni-pravila-za-ni_monster_07.6-30.7.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 07.06.2023 година од 00:00:01 часот до 30.07.2023 година до 23:59:59 часот.",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 07.06.2023 година од 00:00:01 часот до 30.07.2023 до 23:59:59 часот.",
     "pageTitle": "Monster наградна игра и добитници",
     "banner": "covers/3b60c979afd05092c5afc5d4.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/featured-monster.png",
@@ -1333,7 +1223,7 @@
     "end": "2021-10-10",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 до 23:59:59 часот. 3.3 ОПИС:",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1366,7 +1256,7 @@
     "end": "2021-10-10",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 до 23:59:59 часот. 3.3 ОПИС:",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1398,7 +1288,7 @@
     "end": "2022-07-20",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-monster_2022_final__so-dopolnuvanje.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 година до 23:59:59 часот. 3.3",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 до 23:59:59 часот. 3.3 ОПИС:",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1431,7 +1321,7 @@
     "end": "2022-07-20",
     "endTime": "23:59",
     "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-monster_2022_final__so-dopolnuvanje.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 година до 23:59:59 часот. 3.3",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 до 23:59:59 часот. 3.3 ОПИС:",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1458,6 +1348,10 @@
     "documentType": "rules"
   },
   {
+    "start": "2026-10-26",
+    "end": "2026-12-20",
+    "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf",
+    "dateExcerpt": "Година Рамстор - растеме со Вас!” на Рамстор Маркетите и Рамстор Мол 26.10.2026-20.12.2026 година",
     "banner": "covers/8b52b0ead79fdddc01629979.webp",
     "bannerSource": "https://nagradnaigra.net/media/promotions/223871f4-4641-4d79-a534-ead6da2c5634.jpg",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf",
@@ -1510,7 +1404,7 @@
     "start": "2026-05-14",
     "end": "2026-06-14",
     "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/06/izveshtaj.pdf",
-    "dateExcerpt": "e, Vaseline, Clear, AIM, со своите Рамстор клуб картички во период од 14.05.2026 година до 14.06.2026 година и утврдувањето на нагр",
+    "dateExcerpt": "e, Vaseline, Clear, AIM, со своите Рамстор клуб картички во период од 14.05.2026 до 14.06.2026 година и утврдувањето на нагр",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/06/izveshtaj.pdf",
     "title": "Добитници од наградната игра ,,Пролет со Унилевер” 14.05.2026-14.06.2026",
     "source": "ramstore.com.mk",
@@ -1568,7 +1462,7 @@
     "start": "2026-07-28",
     "end": "2026-09-30",
     "dateSource": "https://ramstore.com.mk/wp-content/uploads/2026/07/dozvola-nagradna-igra.pdf",
-    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 28.07.2026 година до 30.09.2026 година. 6СЕ ЗАДОЛЖУВА Друштво",
+    "dateExcerpt": "зволата, дозволата ќе се одземе. 5.Наградната игра ќе се приредува од 28.07.2026 до 30.09.2026 година. 6СЕ ЗАДОЛЖУВА Друштво",
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/07/dozvola-nagradna-igra.pdf",
     "title": "Наградна игра Бамби – Summer Buy & Get (28.07.2026-30.09.2026)",
     "source": "ramstore.com.mk",
@@ -1762,7 +1656,7 @@
     "start": "2025-06-01",
     "end": "2026-05-31",
     "dateSource": "https://sinalco.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0/",
-    "dateExcerpt": "Наградната игра ќе се спроведува во периодот од 01.06.2025 година до 31.05.2026 година во секој објект од про",
+    "dateExcerpt": "Наградната игра ќе се спроведува во периодот од 01.06.2025 до 31.05.2026 година во секој објект од про",
     "pageTitle": "Правила за наградна игра - Sinalco Macedonia",
     "banner": "covers/52f62b4743b6efb854c1ad9e.webp",
     "bannerSource": "https://sinalco.mk/wp-content/themes/sinalco/assets/images/sinalco-single-bottle-filler.webp",
@@ -1957,8 +1851,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign",
-    "archived": true
+    "archived": true,
+    "documentType": "campaign"
   },
   {
     "pageTitle": "Наградна игра - Telekabel",
@@ -1981,8 +1875,8 @@
         "promotion": 20
       }
     },
-    "documentType": "campaign",
-    "archived": true
+    "archived": true,
+    "documentType": "campaign"
   },
   {
     "pageTitle": "ТРИ шанси за MacBook – ново наградување од Телекабел",
@@ -1999,16 +1893,17 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 55,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "deadline": 10
       }
     },
-    "documentType": "campaign",
     "end": "2025-06-27",
     "endTime": "12:00",
-    "archived": true
+    "archived": true,
+    "documentType": "campaign"
   },
   {
     "end": "2025-11-09",
@@ -2168,7 +2063,7 @@
     "start": "2026-03-04",
     "end": "2026-04-04",
     "dateSource": "https://zitoluks.com.mk/kupi-1-kg-brasno-osvoj-nagrada-ramstore/",
-    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 04.03.2026 ГОДИНА ДО 04.04.2026 ГОДИНА",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 04.03.2026 до 04.04.2026 ГОДИНА",
     "pageTitle": "КУПИ 1 КГ БРАШНО И ОСВОЈ НАГРАДА",
     "banner": "covers/2566115d4b4cf30e59138c35.webp",
     "bannerSource": "https://zitoluks.com.mk/wp-content/uploads/2026/03/Slika-za-konkretna-strana-za-NI_Ramstore-1024x722-1.png",
@@ -2197,7 +2092,7 @@
     "start": "2025-09-01",
     "end": "2025-09-30",
     "dateSource": "https://zitoluks.com.mk/kupi-1kg-brasno-osvoj-nagrada-2/",
-    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 01.09.2025 ГОДИНА ДО 30.09.2025 ГОДИНА",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 01.09.2025 до 30.09.2025 ГОДИНА",
     "pageTitle": "КУПИ 1 КГ БРАШНО И ОСВОЈ НАГРАДА",
     "banner": "covers/ec2481de061df93f8740ea1f.webp",
     "bannerSource": "https://zitoluks.com.mk/wp-content/uploads/2025/08/Slika-za-konkretna-strana-za-NI_1024x722-TINEX-1.jpg",
@@ -2226,7 +2121,7 @@
     "start": "2025-10-01",
     "end": "2025-10-31",
     "dateSource": "https://zitoluks.com.mk/kupi-1kg-brasno-osvoj-nagrada-kitgo/",
-    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 01.10.2025 ГОДИНА ДО 31.10.2025 ГОДИНА",
+    "dateExcerpt": "НАГРАДНАТА ИГРА ТРАЕ ОД 01.10.2025 до 31.10.2025 ГОДИНА",
     "pageTitle": "КУПИ 1 КГ БРАШНО И ОСВОЈ НАГРАДА",
     "banner": "covers/2d86f04bf9a2c1d804eba22d.webp",
     "bannerSource": "https://zitoluks.com.mk/wp-content/uploads/2025/09/Slika-za-konkretna-strana-za-NI_1024x722-KIT-GO.jpg",
