@@ -1,0 +1,100 @@
+import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {category} from '../public/search.mjs';
+const env=process.env;
+const token=env.ADMIN_TOKEN;
+if(!token||token.length<32) throw Error('Set ADMIN_TOKEN with at least 32 random characters');
+let query;
+if(env.DATABASE_URL){
+  const {Client}=await import('pg');
+  const db=new Client({connectionString:env.DATABASE_URL});
+  await db.connect();
+  query=async(sql,...args)=>(await db.query(sql,args)).rows;
+}else{
+  const {DatabaseSync}=await import('node:sqlite');
+  const db=new DatabaseSync(env.DB_FILE||'./local.db');
+  query=async(sql,...args)=>db.prepare(sql.replace(/\$\d+/g,'?')).all(...args);
+}
+await query('CREATE TABLE IF NOT EXISTS feeds(name TEXT PRIMARY KEY, body TEXT NOT NULL)');
+await query('CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY, created TEXT, campaign TEXT, reason TEXT, resolved INTEGER DEFAULT 0)');
+await query('CREATE TABLE IF NOT EXISTS events(day TEXT, name TEXT, total INTEGER, PRIMARY KEY(day,name))');
+await query('CREATE TABLE IF NOT EXISTS subscriptions(endpoint TEXT PRIMARY KEY, body TEXT)');
+await query('CREATE TABLE IF NOT EXISTS deliveries(endpoint TEXT, campaign TEXT, PRIMARY KEY(endpoint,campaign))');
+const names=['campaigns','discoveries','brands','logos','draws'];
+const read=name=>JSON.parse(readFileSync('public/'+name+'.json'));
+const games=read('campaigns');
+const index=new Map([...games,...read('discoveries')].map(g=>[g.id||g.url,g.title]));
+const previous=await query("SELECT body FROM feeds WHERE name='campaigns'");
+await query('BEGIN');
+for(const name of names)await query('INSERT INTO feeds VALUES($1,$2) ON CONFLICT(name) DO UPDATE SET body=excluded.body',name,JSON.stringify(read(name)));
+await query('COMMIT');
+const push=env.VAPID_PUBLIC&&env.VAPID_PRIVATE&&env.VAPID_CONTACT?(await import('web-push')).default:null;
+if(push)push.setVapidDetails(env.VAPID_CONTACT,env.VAPID_PUBLIC,env.VAPID_PRIVATE);
+const pending=previous.length?games.filter(g=>g.checked&&!JSON.parse(previous[0].body).some(p=>p.id===g.id)):[];
+async function notify(){
+  if(!push||!pending.length)return;
+  const now=new Date(),timeZone='Europe/Skopje';
+  for(const g of pending){
+    if(category(g,now.toLocaleDateString('en-CA',{timeZone}),now.toLocaleTimeString('en-GB',{timeZone}))!=='active')continue;
+    for(const {endpoint,body} of await query('SELECT * FROM subscriptions')){
+      if((await query('SELECT 1 FROM deliveries WHERE endpoint=$1 AND campaign=$2',endpoint,g.id)).length)continue;
+      try{
+        await push.sendNotification(JSON.parse(body),JSON.stringify({title:g.title,id:g.id}),{TTL:86400,timeout:8000});
+        await query('INSERT INTO deliveries VALUES($1,$2) ON CONFLICT DO NOTHING',endpoint,g.id);
+      }catch(e){
+        if([404,410].includes(e.statusCode))await unsubscribe(endpoint);
+        else console.warn('Push failed',e.statusCode);
+      }
+    }
+  }
+}
+async function unsubscribe(endpoint){
+  await query('DELETE FROM subscriptions WHERE endpoint=$1',endpoint);
+  await query('DELETE FROM deliveries WHERE endpoint=$1',endpoint);
+}
+const day=()=>new Date().toISOString().slice(0,10);
+const reasons=['dates','prize','link','other'];
+const metrics=['visit','detail','outbound','share','error','rejection'];
+const hosts=['fcm.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com'];
+createServer(async(req,res)=>{
+ const path=req.url.split('?')[0];
+ const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
+ try{
+  const name=path.split('/').pop().replace(/\.json$/,'');
+  if(req.method==='GET'&&names.includes(name)){
+   const [feed]=await query('SELECT body FROM feeds WHERE name=$1',name);
+   res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'public,max-age=120'});return res.end(feed.body);
+  }
+  if(path==='/api/config')return send(200,{version:1,key:push?env.VAPID_PUBLIC:null});
+  if(path.startsWith('/api/admin')){
+   if(req.headers.authorization!=='Bearer '+token)return send(401,{});
+   if(req.method==='GET')return send(200,{
+    reports:(await query('SELECT * FROM reports ORDER BY resolved,created DESC LIMIT 300')).map(r=>({...r,title:index.get(r.campaign)||r.campaign})),
+    events:await query('SELECT * FROM events ORDER BY day DESC LIMIT 180'),checks:read('checks')
+   });
+  }
+  if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/json'))return send(404,{});
+  let raw='';
+  req.setEncoding('utf8');
+  for await(const chunk of req){raw+=chunk;if(raw.length>4096)return send(413,{})}
+  const data=JSON.parse(raw);
+  if(path==='/api/report'&&index.has(data.id)&&reasons.includes(data.reason)){
+   await query('INSERT INTO reports(id,created,campaign,reason) VALUES($1,$2,$3,$4)',randomUUID(),new Date().toISOString(),data.id,data.reason);
+  }else if(path==='/api/admin/resolve'&&typeof data.id==='string'){
+   await query('UPDATE reports SET resolved=1 WHERE id=$1',data.id);
+  }else if(path==='/api/event'&&typeof data.name==='string'&&(metrics.includes(data.name)||/^error:(app|lottery|personal|connect|planner|language|preferences|search):[0-9]{1,5}$/.test(data.name))){
+   await query('INSERT INTO events VALUES($1,$2,1) ON CONFLICT(day,name) DO UPDATE SET total=events.total+1',day(),data.name);
+  }else if(path==='/api/push'&&push){
+   const url=new URL(data.endpoint);
+   if(url.protocol!=='https:'||!hosts.includes(url.host)||url.username||url.password)return send(400,{});
+   if(data.remove)await unsubscribe(url.href);
+   else{
+    if(!data.keys?.auth||!data.keys.p256dh)return send(400,{});
+    await query('INSERT INTO subscriptions VALUES($1,$2) ON CONFLICT(endpoint) DO UPDATE SET body=excluded.body',url.href,JSON.stringify({endpoint:url.href,keys:data.keys}));
+   }
+  }else return send(400,{});
+  send(200,{ok:true});
+ }catch(e){send(e instanceof SyntaxError||e instanceof TypeError?400:500,{})}
+}).listen(8090,env.HOST||'127.0.0.1',()=>console.log('API ready'));
+notify().catch(()=>console.warn('Notification batch failed'));

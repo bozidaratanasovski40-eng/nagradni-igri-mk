@@ -75,7 +75,7 @@ function selectSection() {
   });
 }
 sections[1].addEventListener('click', () => {
-  if (location.hash !== '#loto') sections[0].hash = location.hash || '#active';
+  if (location.hash !== '#loto') sections[0].hash = location.hash.startsWith('#game/')?'#active':location.hash || '#active';
 });
 window.addEventListener('hashchange', selectSection);
 selectSection();

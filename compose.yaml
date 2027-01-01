@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dobivka
+      POSTGRES_PASSWORD: ${DB_PASS:?set a random hex password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d dobivka"]
+      interval: 5s
+      retries: 12
+  api:
+    build:
+      context: .
+      dockerfile: service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set a random token}
+      DATABASE_URL: postgres://postgres:${DB_PASS}@db:5432/dobivka
+      VAPID_PUBLIC: ${VAPID_PUBLIC:-}
+      VAPID_PRIVATE: ${VAPID_PRIVATE:-}
+      VAPID_CONTACT: ${VAPID_CONTACT:-}
+  web:
+    build:
+      context: .
+      dockerfile: release/Dockerfile
+      target: connected
+    depends_on: [api]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  database:

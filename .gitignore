@@ -14,3 +14,4 @@ public/native-alerts.js
 .env
 build/
 review-suggestions.json
+local.db*

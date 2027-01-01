@@ -1,0 +1,30 @@
+<!doctype html><html lang="mk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Добивка · Контрола</title><link rel="stylesheet" href="/style.css">
+<style>section{background:white;border-radius:20px;color:#222;padding:20px;margin:20px 0;overflow-wrap:anywhere}button,input{padding:10px 16px;border:1px solid #aaa;border-radius:20px}button{background:#0066cc;color:white}p{padding:10px 0;border-top:1px solid #ddd}</style>
+<main class="legal"><h1>Добивка · Контрола</h1><form><input type="password" placeholder="Админ клуч" required><button>Освежи</button></form><div id="out"></div></main>
+<script type="module">
+const out=document.querySelector('#out');
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+async function load(){
+ out.replaceChildren();
+ const headers={Authorization:'Bearer '+document.querySelector('input').value,'Content-Type':'application/json'};
+ try{
+ const r=await fetch('/api/admin',{headers});
+ if(!r.ok)throw Error();
+ const data=await r.json();
+ for(const [key,title,format] of [
+ ['reports','Пријави',x=>[x.created.slice(0,10),x.reason,x.title,x.resolved?'Решено':''].join(' · ')],
+ ['checks','Проверка на извори',x=>[x.date,x.state,x.url].join(' · ')],
+ ['events','Активност и грешки',x=>[x.day,x.name,x.total].join(' · ')]]){
+ const section=add(out,'section','');add(section,'h2',title+' · '+data[key].length);
+ for(const x of data[key]){
+ const row=add(section,'p',format(x));
+ if(key==='reports'&&!x.resolved)add(row,'button','Решено').onclick=async()=>{
+ const res=await fetch('/api/admin/resolve',{method:'POST',headers,body:JSON.stringify({id:x.id})});
+ if(res.ok)load();else alert('Грешка')};
+ }
+ }
+ }catch{out.textContent='Проверете го клучот и серверот.'}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();load()};
+</script></html>

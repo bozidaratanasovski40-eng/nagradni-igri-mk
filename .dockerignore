@@ -6,3 +6,6 @@ public/native-alerts.js
 release/*
 !release/site.conf
 !release/Dockerfile
+
+!service/
+!service/**

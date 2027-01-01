@@ -219,3 +219,13 @@ body .ticket .save{color:#0066cc}
 body .ticket .save[aria-pressed=true]{background:var(--action);color:white}
 body #sections a{flex:1 1 0;display:grid;place-items:center;padding:8px 3px}
 @media(max-width:370px){body #sections a{font-size:13px}}
+.full-page{max-width:680px;margin:22px auto 64px}
+.full-page>a{color:var(--green);display:inline-block;padding:12px 0;text-decoration:none;font-weight:600}
+.full-page h1{font:720 clamp(24px,4vw,36px)/1.14 system-ui;letter-spacing:-.035em}
+.full-page .cover img:not(.company-logo){object-fit:contain}
+.ticket h3 a{text-decoration:none}
+.ticket h3 a:hover{color:var(--green)}
+.correction{width:min(92%,440px);border:0;border-radius:24px;padding:24px;color:var(--ink);background:var(--surface)}
+.correction p{margin:14px 0}
+.correction button{display:block;width:100%;background:var(--soft);border:0;border-radius:30px;margin-top:8px}
+.correction::backdrop{background:#0007}

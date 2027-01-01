@@ -1,0 +1,8 @@
+FROM node:24-alpine
+WORKDIR /srv
+RUN npm install --omit=dev pg@8.16.3 web-push@3.6.7
+COPY service/server.mjs service/server.mjs
+COPY public/*.json public/
+USER node
+ENV HOST=0.0.0.0
+CMD ["node","service/server.mjs"]
