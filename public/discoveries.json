@@ -213,6 +213,34 @@
     "documentType": "campaign"
   },
   {
+    "start": "2026-12-19",
+    "end": "2027-01-07",
+    "dateSource": "https://iute.mk/nagradna-igra-kupuvaj-na-iutemarket-osvoj-iphone/",
+    "dateExcerpt": "Период на наградната игра: 19.12.2026 – 07.01.2027",
+    "pageTitle": "Наградна игра „Купувај во iuteMarket. Освој iPhone!”",
+    "url": "https://iute.mk/nagradna-igra-kupuvaj-na-iutemarket-osvoj-iphone/",
+    "title": "Наградна игра „Купувај во iuteMarket. Освој iPhone!”",
+    "source": "iute.mk",
+    "foundVia": [
+      "https://iute.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 75,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20,
+        "period": 20,
+        "source": 10
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
     "start": "2026-12-14",
     "end": "2026-12-31",
     "rounds": [
@@ -788,7 +816,8 @@
     "title": "nagradna igra 2025_FINAL_FINALflaer",
     "source": "online.fliphtml5.com",
     "foundVia": [
-      "https://vero.com.mk/"
+      "https://vero.com.mk/",
+      "https://vero.com.mk/mk/marketi/"
     ],
     "channel": "website",
     "check": "unconfirmed",
@@ -1296,6 +1325,12 @@
     "documentType": "rules"
   },
   {
+    "prize": "Вкупниот награден фонд на наградната игра изнесува 477.680,00 денари (четристотини седумдесет и седум илјади шестотини и осумдесет денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
+    "start": "2021-08-25",
+    "end": "2021-10-10",
+    "endTime": "23:59",
+    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-za-ni_monster.pdf",
+    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 25.08.2021 година од 00:00:01 часот до 10.10.2021 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1310,10 +1345,13 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 45,
+      "score": 85,
       "signals": {
         "publisher": 25,
-        "promotion": 20
+        "promotion": 20,
+        "period": 20,
+        "source": 10,
+        "prize": 10
       }
     },
     "documentType": "rules",
@@ -1755,6 +1793,10 @@
   },
   {
     "entry": "Рокот за исплата на наградите изнесува 60 дена од денот на извлекувањето. Исплатата ќе се реализира на трансакциска сметка на добитникот.",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "dateSource": "https://stb.com.mk/karticki/promocii/nagradna-igra-so-mastercard/",
+    "dateMethod": "entry-clause",
     "pageTitle": "Наградна игра со Mastercard",
     "url": "https://stb.com.mk/karticki/promocii/nagradna-igra-so-mastercard/",
     "title": "Имаш ли мастерплан?",
@@ -1767,10 +1809,12 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 55,
+      "score": 85,
       "signals": {
         "publisher": 25,
         "promotion": 20,
+        "period": 20,
+        "source": 10,
         "instructions": 10
       }
     },
@@ -2052,7 +2096,8 @@
     "title": "Новогодишна наградна игра! 11.11-26.12.2026",
     "source": "vero.com.mk",
     "foundVia": [
-      "https://vero.com.mk/"
+      "https://vero.com.mk/",
+      "https://vero.com.mk/mk/marketi/"
     ],
     "channel": "RSS",
     "check": "page mentions promotion",

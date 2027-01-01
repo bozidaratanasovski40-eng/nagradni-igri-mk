@@ -2,52 +2,57 @@
   {
     "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
     "date": "2027-01-01",
-    "state": "reviewed-archive",
-    "observedEnd": null,
-    "automated": "unconfirmed",
+    "state": "deadline-match",
+    "automated": "deadline-match",
+    "observedEnd": "2026-12-31",
     "reviewedEnd": "2026-12-31"
   },
   {
     "url": "https://www.dm.mk/marki/max-factor/nagradna-igra-3282862",
     "date": "2027-01-01",
     "state": "reviewed-archive",
-    "observedEnd": null,
     "automated": "unconfirmed",
+    "observedEnd": null,
     "reviewedEnd": "2026-03-08"
   },
   {
     "url": "https://www.kolidfoods.com/uploads/pravilaxmas.pdf",
     "date": "2027-01-01",
     "state": "deadline-match",
+    "automated": "deadline-match",
     "observedEnd": "2027-01-15",
-    "automated": "deadline-match"
+    "reviewedEnd": null
   },
   {
     "url": "https://dobravoda.com.mk/island/",
     "date": "2027-01-01",
     "state": "deadline-match",
+    "automated": "deadline-match",
     "observedEnd": "2027-02-07",
-    "automated": "deadline-match"
+    "reviewedEnd": null
   },
   {
     "url": "https://dinevsnacks.com/vkusi-ja-srekjata/pravila/",
     "date": "2027-01-01",
     "state": "deadline-match",
+    "automated": "deadline-match",
     "observedEnd": "2027-03-01",
-    "automated": "deadline-match"
+    "reviewedEnd": null
   },
   {
     "url": "https://www.maggi.mk/statija/srce-do-pobeda-zaedno-vo-germanija/",
     "date": "2027-01-01",
     "state": "deadline-match",
+    "automated": "deadline-match",
     "observedEnd": "2027-01-07",
-    "automated": "deadline-match"
+    "reviewedEnd": null
   },
   {
     "url": "https://tikves.com.mk/наградна-игра/",
     "date": "2027-01-01",
     "state": "deadline-match",
+    "automated": "deadline-match",
     "observedEnd": "2027-03-15",
-    "automated": "deadline-match"
+    "reviewedEnd": null
   }
 ]

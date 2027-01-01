@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
   "coverage": {
-    "checked": 89,
-    "failed": 14,
-    "search-only": 97
+    "checked": 166,
+    "index-only": 29,
+    "alternate": 5
   },
   "held": {
     "unrelated": 4,
@@ -22,1201 +22,1838 @@
       "name": "Витаминка",
       "website": "https://vitaminka.com.mk/novosti/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://vitaminka.com.mk/novosti/"
     },
     {
       "name": "Краш",
       "website": "https://www.kras.hr/mk",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.kras.hr/mk"
     },
     {
       "name": "Кока-Кола",
       "website": "https://www.coca-cola.com/mk/mk",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.coca-cola.com/mk/mk"
     },
     {
       "name": "Тиквеш",
       "website": "https://tikves.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://tikves.com.mk/"
     },
     {
       "name": "Рамстор",
       "website": "https://ramstore.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://ramstore.com.mk/"
     },
     {
       "name": "Веро",
       "website": "https://vero.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://vero.com.mk/"
     },
     {
       "name": "Скопје Сити Мол",
       "website": "https://skopjecitymall.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://skopjecitymall.mk/"
     },
     {
       "name": "Ист Гејт",
       "website": "https://eastgatemall.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://eastgatemall.mk/"
     },
     {
       "name": "Стоби Флипс",
       "website": "https://vitaminka.com.mk/novosti/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://vitaminka.com.mk/novosti/"
     },
     {
       "name": "Добра Вода",
       "website": "https://dobravoda.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://dobravoda.com.mk/"
     },
     {
       "name": "Јана",
       "website": "https://www.jana-water.com/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.jana-water.com/"
     },
     {
       "name": "Пивара Скопје",
       "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     },
     {
       "name": "Аргета",
       "website": "https://www.argeta.com/mk",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.argeta.com/mk"
     },
     {
       "name": "Комерцијална банка",
       "website": "https://www.kb.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.kb.mk/"
     },
     {
       "name": "Кроација Осигурување",
       "website": "https://crosig.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error timed out>"
     },
     {
       "name": "НЛБ",
       "website": "https://www.nlb.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.nlb.mk/"
     },
     {
       "name": "Нестле",
       "website": "https://www.nestle.mk/nagradni-igri",
-      "status": "failed",
-      "errorDays": 2
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Ладна",
       "website": "https://magstore.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://magstore.mk/"
     },
     {
       "name": "М Кеш",
       "website": "https://mcash.mk/novosti",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://mcash.mk/novosti"
     },
     {
       "name": "Телеком",
       "website": "https://www.telekom.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.telekom.mk/"
     },
     {
       "name": "Нептун",
       "website": "https://www.neptun.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "status": "alternate",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "reachable": "https://eastgatemall.mk/store/neptun",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 404: Not Found"
     },
     {
       "name": "Жито Лукс",
       "website": "https://zitoluks.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://zitoluks.com.mk/"
     },
     {
       "name": "Пепси",
       "website": "https://prilepskapivarnica.com.mk/pepsi/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://prilepskapivarnica.com.mk/pepsi/"
     },
     {
       "name": "Стопанска банка",
       "website": "https://stb.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://stb.com.mk/"
     },
     {
       "name": "Синалко",
       "website": "https://prilepskapivarnica.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://prilepskapivarnica.com.mk/"
     },
     {
       "name": "Рио Кафе",
       "website": "https://www.riocaffe.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.riocaffe.com.mk/"
     },
     {
       "name": "Државна лотарија",
       "website": "https://www.loto.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.loto.mk/"
     },
     {
       "name": "Браво Кафе",
       "website": "https://www.riocaffe.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.riocaffe.com.mk/"
     },
     {
       "name": "Поли",
       "website": "https://www.perutnina.com/mk/mk/proizvodi-od-meso/poli-proizvodi",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.perutnina.com/mk/mk/proizvodi-od-meso/poli-proizvodi"
     },
     {
       "name": "Дајнерс Клуб",
       "website": "https://diners.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://diners.mk/"
     },
     {
       "name": "Техномаркет",
       "website": "https://tehnomarket.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://tehnomarket.com.mk/"
     },
     {
       "name": "Милка",
       "website": "https://www.kolidfoods.com/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.kolidfoods.com/"
     },
     {
       "name": "КАМ Маркет",
       "website": "https://kam.com.mk/pocetna.nspx",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://kam.com.mk/pocetna.nspx"
     },
     {
       "name": "Зур Маркет",
       "website": "https://zurmarket.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://zurmarket.mk/"
     },
     {
       "name": "Кам Мол",
       "website": "https://kam.com.mk/pocetna.nspx",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://kam.com.mk/pocetna.nspx"
     },
     {
       "name": "Дајмонд Мол",
       "website": "https://diamondmall.mk/mk",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://diamondmall.mk/mk"
     },
     {
       "name": "Зиа",
       "website": "https://zia.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0
     },
     {
       "name": "Сваровски",
       "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje",
-      "status": "failed",
-      "errorDays": 2
+      "status": "alternate",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "reachable": "https://royalhouse.mk/",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Макпетрол",
       "website": "https://www.makpetrol.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.makpetrol.com.mk/"
     },
     {
       "name": "Пласет",
       "website": "https://plaset.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://plaset.mk/"
     },
     {
       "name": "КФЦ",
       "website": "https://kfc-mk.com/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://kfc-mk.com/"
     },
     {
       "name": "Бургер Кинг",
       "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
-      "status": "failed",
-      "errorDays": 1
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 0,
+      "reachable": "https://www.skopjecitymall.mk/lokali/burger-king/"
     },
     {
       "name": "Доминос",
       "website": "https://www.dominos.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.dominos.mk/"
     },
     {
       "name": "Макс Бет",
       "website": "https://www.maxbet.mk/home",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.maxbet.mk/home"
     },
     {
       "name": "Тинекс",
       "website": "https://www.tinex.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.tinex.com.mk/"
     },
     {
       "name": "Сетек",
       "website": "https://setec.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://setec.mk/"
     },
     {
       "name": "Анхоч",
       "website": "https://www.anhoch.com/",
-      "status": "failed",
-      "errorDays": 2
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "А1 Македонија",
       "website": "https://www.a1.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.a1.mk/"
     },
     {
       "name": "Спорт Вижн",
       "website": "https://www.sportvision.mk/mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.sportvision.mk/mk/"
     },
     {
       "name": "Баз Сникерс",
       "website": "https://www.buzzsneakers.mk/mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.buzzsneakers.mk/mk/"
     },
     {
       "name": "дм дрогерие маркт",
       "website": "https://www.dm.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.dm.mk/"
     },
     {
       "name": "Стокомак",
       "website": "https://stokomak.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://stokomak.com.mk/"
     },
     {
       "name": "Кипер",
       "website": "https://kipper.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://kipper.mk/"
     },
     {
       "name": "Кит Го",
-      "website": "https://www.superkitgo.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://spar.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "successor",
+      "errorDays": 0,
+      "reachable": "https://spar.mk/"
     },
     {
       "name": "Рептил",
       "website": "https://www.reptilmarketi.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.reptilmarketi.mk/"
     },
     {
       "name": "Жито Маркети",
       "website": "https://zito.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://zito.com.mk/"
     },
     {
       "name": "Зегин",
       "website": "https://www.zegin.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.zegin.com.mk/"
     },
     {
       "name": "Еурофарм",
       "website": "https://eurofarm.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://eurofarm.com.mk/"
     },
     {
       "name": "Нивеа",
       "website": "https://ramstore.com.mk/category/nagradni-igri/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/"
     },
     {
       "name": "Вива",
       "website": "https://vivaks.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://vivaks.com.mk/"
     },
     {
       "name": "Скопско",
       "website": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     },
     {
       "name": "Горска",
       "website": "https://kupigorska.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://kupigorska.mk/"
     },
     {
       "name": "Кожувчанка",
-      "website": "https://kozuvcanka.com.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://kozuvcanka.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Ред Бул",
       "website": "https://www.redbull.com/mk-mk",
-      "status": "failed",
-      "errorDays": 2
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Бимилк",
       "website": "https://bimilk.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://bimilk.mk/"
     },
     {
       "name": "Бамби",
       "website": "https://ramstore.com.mk/category/nagradni-igri/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/"
     },
     {
       "name": "Винчини",
       "website": "https://makprogres.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://makprogres.com.mk/"
     },
     {
       "name": "Европа Скопје",
       "website": "https://evropa.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://evropa.com.mk/"
     },
     {
       "name": "Свислион",
       "website": "https://swisslion.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://swisslion.com.mk/"
     },
     {
       "name": "Гранд Кафе",
       "website": "https://www.grandkafa.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.grandkafa.mk/"
     },
     {
       "name": "Киндер",
-      "website": "https://www.kinder.com/mk/mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://www.kinder.com/int/en/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "reachable": "https://www.kinder.com/int/en/"
     },
     {
       "name": "Доритос",
       "website": "https://ramstore.com.mk/category/nagradni-igri/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://ramstore.com.mk/category/nagradni-igri/"
     },
     {
       "name": "Шпаркасе Банка",
       "website": "https://sparkasse.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://sparkasse.mk/"
     },
     {
       "name": "УНИБанка",
       "website": "https://www.unibank.mk/",
       "status": "checked",
-      "errorDays": 1
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "reachable": "https://www.unibank.mk/"
     },
     {
       "name": "Халкбанк",
       "website": "https://www.halkbank.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.halkbank.mk/"
     },
     {
       "name": "ПроКредит Банка",
       "website": "https://www.pcb.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.pcb.mk/"
     },
     {
       "name": "ТТК Банка",
-      "website": "https://www.ttk.com.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://ttk.com.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error timed out>"
     },
     {
       "name": "Виза",
       "website": "https://www.kb.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.kb.mk/"
     },
     {
       "name": "Мастеркард",
       "website": "https://stb.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://stb.com.mk/"
     },
     {
       "name": "Лукоил",
       "website": "https://www.lukoil.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.lukoil.com.mk/"
     },
     {
       "name": "ОКТА",
       "website": "https://www.okta-elpe.com/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.okta-elpe.com/"
     },
     {
       "name": "Галф",
       "website": "https://gulf.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://gulf.com.mk/"
     },
     {
       "name": "Фешн Груп",
       "website": "https://www.fashiongroup.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.fashiongroup.com.mk/"
     },
     {
       "name": "Офис Шус",
       "website": "https://www.officeshoes.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.officeshoes.mk/"
     },
     {
       "name": "Интерспорт",
       "website": "https://intersport.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://intersport.mk/"
     },
     {
       "name": "Самсунг",
       "website": "https://www.samsung.com/mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.samsung.com/mk/"
     },
     {
       "name": "Шаоми",
-      "website": "https://www.neptun.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://mi-store.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 0,
+      "reachable": "https://mi-store.mk/"
     },
     {
       "name": "Меркур",
       "website": "https://merkurmak.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://merkurmak.mk/"
     },
     {
       "name": "Капитол Мол",
       "website": "https://capitolmall.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://capitolmall.mk/"
     },
     {
       "name": "Специјал",
       "website": "https://www.specijal.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.specijal.com.mk/"
     },
     {
       "name": "Мтел",
       "website": "https://mtel.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://mtel.mk/"
     },
     {
       "name": "Телекабел",
       "website": "https://telekabel.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://telekabel.com.mk/"
     },
     {
       "name": "Литература.мк",
       "website": "https://www.literatura.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.literatura.mk/"
     },
     {
       "name": "ДД Стор",
-      "website": "https://ddstore.mk/",
-      "status": "failed",
-      "errorDays": 2
+      "website": "https://ddstore.mk/kampanja",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Ананас",
       "website": "https://ananas.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://ananas.mk/"
     },
     {
       "name": "Пакомак",
       "website": "https://pakomak.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://pakomak.mk/"
     },
     {
       "name": "Македонија Осигурување",
       "website": "https://www.insumak.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.insumak.mk/"
     },
     {
       "name": "Електрометал",
       "website": "https://elektrometal.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://elektrometal.mk/"
     },
     {
       "name": "Алкалоид",
       "website": "https://alkaloid.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://alkaloid.com.mk/"
     },
     {
       "name": "Виталиа",
       "website": "https://www.vitalia.com.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.vitalia.com.mk/"
     },
     {
       "name": "Подравка",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://podravkagrupa.com/en/market/north-macedonia/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://podravkagrupa.com/en/market/north-macedonia/"
     },
     {
       "name": "Вегета",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://vegeta.com/mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://vegeta.com/mk/"
     },
     {
       "name": "Маги",
       "website": "https://www.maggi.mk/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.maggi.mk/"
     },
     {
       "name": "Фереро",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.ferrero.com/int/en/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.ferrero.com/int/en/"
     },
     {
       "name": "Нутела",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.nutella.com/int/en/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.nutella.com/int/en/"
     },
     {
       "name": "Рафаело",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.raffaello.com/int/en/about-us",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.raffaello.com/int/en/about-us"
     },
     {
       "name": "Фанта",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.coca-cola.com/mk/mk/brands/fanta",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.coca-cola.com/mk/mk/brands/fanta"
     },
     {
       "name": "Спрајт",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.coca-cola.com/mk/mk/brands/sprite",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.coca-cola.com/mk/mk/brands/sprite"
     },
     {
       "name": "Швепс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.coca-cola.com/mk/mk/brands/schweppes",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.coca-cola.com/mk/mk/brands/schweppes"
     },
     {
       "name": "Кокта",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://cockta.eu/mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://cockta.eu/mk/"
     },
     {
       "name": "Цедевита",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.cedevita.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.cedevita.com/"
     },
     {
       "name": "Штрумка",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.grozd.mk/grozd/products/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.grozd.mk/grozd/products/"
     },
     {
       "name": "Пелистерка",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.pelisterka.eu/mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.pelisterka.eu/mk/"
     },
     {
       "name": "Роса",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.coca-cola.com/mk/mk/brands/rosa-homolje",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.coca-cola.com/mk/mk/brands/rosa-homolje"
     },
     {
       "name": "Књаз Милош",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://knjaz.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://knjaz.rs/"
     },
     {
       "name": "Аква Вива",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://prilepskapivarnica.com.mk/aqua-viva/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://prilepskapivarnica.com.mk/aqua-viva/"
     },
     {
       "name": "Здравје Радово",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.mlekarazdravje.com.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "historical-unverified",
+      "errorDays": 0,
+      "indexCandidates": 0
     },
     {
       "name": "Динев Снекс",
       "website": "https://dinevsnacks.com/",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://dinevsnacks.com/"
     },
     {
       "name": "Млекара Бучен Козјак",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://bucenkozjak.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://bucenkozjak.mk/"
     },
     {
       "name": "Мегле",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://meggle.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://meggle.rs/"
     },
     {
       "name": "Дукат",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://dukat.hr/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://dukat.hr/"
     },
     {
       "name": "Президент",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lactalis-international.com/en/brands/president",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.lactalis-international.com/en/brands/president"
     },
     {
       "name": "Брилијант",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://vitaminka.com.mk/products/brili-ant-2/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://vitaminka.com.mk/products/brili-ant-2/"
     },
     {
       "name": "Кристал Велес",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://kristal.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "name": "Кодак Македонија",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.kodak.com/en/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.kodak.com/en/"
     },
     {
       "name": "Дониа",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.donia.com.mk/",
+      "status": "alternate",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "reachable": "https://donia.com.mk/",
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error [Errno -5] No address associated with hostname>"
     },
     {
       "name": "Горенка",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://gorenjka.si/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://gorenjka.si/"
     },
     {
       "name": "Атлантик Група",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/"
     },
     {
       "name": "Најлепше жеље",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/"
     },
     {
       "name": "Штарк",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://stark.rs/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Смоки",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://smoki.rs/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "response too large"
     },
     {
       "name": "Чипс Веј",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://chipsway.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://chipsway.rs/"
     },
     {
       "name": "Лејс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lays.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Принглс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.pringles.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 405: Method Not Allowed"
     },
     {
       "name": "Чио",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.chio.de/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.chio.de/"
     },
     {
       "name": "Орео",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.mondelezinternational.com/our-brands/oreo/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.mondelezinternational.com/our-brands/oreo/"
     },
     {
       "name": "Тоблероне",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.mondelezinternational.com/our-brands/toblerone/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.mondelezinternational.com/our-brands/toblerone/"
     },
     {
       "name": "Сникерс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.snickers.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.snickers.com/"
     },
     {
       "name": "Твикс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.twix.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.twix.com/"
     },
     {
       "name": "Марс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.mars.com/our-brands/mars-snacking",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.mars.com/our-brands/mars-snacking"
     },
     {
       "name": "Нескафе",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.nestle.mk/proizvodi/kafe/nescafe",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "publisher",
+      "errorDays": 2,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Јакобс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://jacobs.com.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://jacobs.com.mk/"
     },
     {
       "name": "Лаваца",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lavazza.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.lavazza.com/"
     },
     {
       "name": "Баркафе",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.barcaffe.si/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.barcaffe.si/"
     },
     {
       "name": "Јафа Црвенка",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.jaffa.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.jaffa.rs/"
     },
     {
       "name": "Бекутан",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://becutan.mk/",
+      "status": "alternate",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "reachable": "https://alkaloid.com.mk/",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Памперс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.pampers.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.pampers.com/"
     },
     {
       "name": "Виолета",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://violeta.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://violeta.com/"
     },
     {
       "name": "Факс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.saponia.hr/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.saponia.hr/"
     },
     {
       "name": "Ариел",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.ariel.co.uk/en-gb",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.ariel.co.uk/en-gb"
     },
     {
       "name": "Ленор",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lenor.co.uk/en-gb",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.lenor.co.uk/en-gb"
     },
     {
       "name": "Персил",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.persil.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.persil.rs/"
     },
     {
       "name": "Силан",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.henkel.rs/brendovi-i-poslovni-sektori/silan-670140",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.henkel.rs/brendovi-i-poslovni-sektori/silan-670140"
     },
     {
       "name": "Фери",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.pg.co.uk/brands/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.pg.co.uk/brands/"
     },
     {
       "name": "Сомат",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.somat.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.somat.rs/"
     },
     {
       "name": "Финиш",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.reckitt.com/brands/finish/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.reckitt.com/brands/finish/"
     },
     {
       "name": "Доместос",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.unilever.com/brands/home-care/domestos/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Дав",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.unilever.com/brands/beauty-wellbeing/dove/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Рексона",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.unilever.com/brands/personal-care/rexona/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Гарниер",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.garnier.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.garnier.rs/"
     },
     {
       "name": "Лореал",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.loreal.com/en/adria-balkan/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.loreal.com/en/adria-balkan/"
     },
     {
       "name": "Мејбелин",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.loreal.com/en/consumer-products-division/maybelline-new-york/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 0,
+      "reachable": "https://www.loreal.com/en/consumer-products-division/maybelline-new-york/"
     },
     {
       "name": "Макс Фактор",
       "website": "https://www.dm.mk/marki/max-factor",
       "status": "checked",
-      "errorDays": 0
+      "scope": "existing",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.dm.mk/marki/max-factor"
     },
     {
       "name": "Пантен",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://pantene.com/en-us/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://pantene.com/en-us/"
     },
     {
       "name": "Жилет",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://gillette.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://gillette.com/"
     },
     {
       "name": "Орал-Б",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://oralb.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://oralb.com/"
     },
     {
       "name": "Колгејт",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.colgate.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Палмолив",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.colgatepalmolive.com/en-us/brands",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "publisher",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Еуцерин",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://int.eucerin.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://int.eucerin.com/"
     },
     {
       "name": "Ла Рош Позе",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.laroche-posay.rs/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.laroche-posay.rs/"
     },
     {
       "name": "Хенкел",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.henkel.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.henkel.com/"
     },
     {
       "name": "Унилевер",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.unilever.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Проктер и Гембл",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://us.pg.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://us.pg.com/"
     },
     {
       "name": "Бош",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://bosch-promocii.mk/",
+      "status": "alternate",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 1,
+      "reachable": "https://www.bosch-home.com/",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Горење",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://mk.gorenje.com/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Беко",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.beko.com/mk-mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Филипс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.philips.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.philips.com/"
     },
     {
       "name": "Хајсенс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://mk.hisense.com/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Тефал",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.tefal.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.tefal.com/"
     },
     {
       "name": "ЛГ Електроникс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lgemk-promotions.com/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 0,
+      "reachable": "https://www.lgemk-promotions.com/"
     },
     {
       "name": "Хуавеј",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://consumer.huawei.com/mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://consumer.huawei.com/mk/"
     },
     {
       "name": "Хонор",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.honor.com/global/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.honor.com/global/"
     },
     {
       "name": "Леново",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.lenovo.com/mk/mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.lenovo.com/mk/mk/"
     },
     {
       "name": "Асус",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.asus.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.asus.com/"
     },
     {
       "name": "Дел Технолоџис",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.dell.com/en-mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "ХП Македонија",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.hp.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.hp.com/"
     },
     {
       "name": "Сони",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.sony.com.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Адидас",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.adidas.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Најк",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.nike.com/retail/s/nike-shop-east-gate-mall",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 0,
+      "reachable": "https://www.nike.com/retail/s/nike-shop-east-gate-mall"
     },
     {
       "name": "Пума",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://eu.puma.com/",
+      "status": "checked",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://eu.puma.com/"
     },
     {
       "name": "Њу Баланс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.newbalance.com/",
+      "status": "index-only",
+      "scope": "international",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Џамбо",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://vero.com.mk/mk/marketi/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "local-partner",
+      "errorDays": 0,
+      "reachable": "https://vero.com.mk/mk/marketi/"
     },
     {
       "name": "Синеплекс",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.cineplexx.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.cineplexx.mk/"
     },
     {
       "name": "Матица Македонска",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://matica.com.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://matica.com.mk/"
     },
     {
       "name": "Кроација Лајф",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://cro.mk/",
+      "status": "index-only",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error timed out>"
     },
     {
       "name": "Триглав Осигурување",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.triglav.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.triglav.mk/"
     },
     {
       "name": "Сава Осигурување",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://mk.sava.insure/mk-mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://mk.sava.insure/mk-mk/"
     },
     {
       "name": "Еуролинк",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://eurolink.com.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://eurolink.com.mk/"
     },
     {
       "name": "Иуте",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://iute.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://iute.mk/"
     },
     {
       "name": "Хип",
-      "website": "",
-      "status": "search-only",
-      "errorDays": 0
+      "website": "https://www.hipp.mk/",
+      "status": "checked",
+      "scope": "local",
+      "sourceType": "brand",
+      "errorDays": 0,
+      "reachable": "https://www.hipp.mk/"
     }
   ]
 }
