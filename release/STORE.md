@@ -8,7 +8,7 @@ Bozhidar Atanasovski · bozidar.atanasovski@hotmail.com · mk.dobivka.app
 
 ## Опис
 
-Пребарајте наградни игри во Северна Македонија по бренд или награда, на кирилица и латиница. Проверете ги условите на организаторот, издвојте ги активните игри или погледнете ги објавите за добитници. Игрите без потврден рок се прикажуваат одделно. Зачуваните објави остануваат на вашиот уред.
+Пребарајте наградни игри во Северна Македонија по бренд или награда, на кирилица и латиница. Проверете ги условите на организаторот, издвојте ги активните игри или погледнете ги објавите за добитници. Објавите за добитници се наоѓаат во „Завршени“. Зачуваните објави остануваат на вашиот уред.
 
 Во Лото (18+) можете да ги прегледате извлекувањата за Лото и Џокер и двете страни на грепките. Добивка е независен информативен преглед. Не организира игри, не продава лозови и не прима уплати. Проверете ги официјалните правила и резултати кај организаторот.
 
@@ -30,3 +30,7 @@ For optional native alerts configure a dedicated OneSignal project with FCM and 
 ## Optional static hosting
 
 Build with docker build -t dobivka -f release/Dockerfile . from the repository root. Test privately with docker run --rm -p 127.0.0.1:8080:8080 dobivka. After release approval use HTTPS at the ingress and rebuild on public asset changes. Verify the deployed same-origin feeds. For the rewards-only Google Play build follow BETA.md.
+
+## Android launch check
+
+Use the Mobile builds workflow with FEED_URL set to the public HTTPS origin, ending with a slash. The Play client reads /play/campaigns.json and /play/discoveries.json. Set ONESIGNAL_APP_ID for the optional native plugin. Configure the matching provider credentials in the server environment separately. Check active and finished cards, device opt-in, actual delivery, and opt-out. Verify every external link and image before submission. The automated filter is only a first pass. Exclude lottery screenshots and descriptions from the Android listing. Use /support.html and /privacy.html on the public host after reviewing them for the actual providers and retention periods.

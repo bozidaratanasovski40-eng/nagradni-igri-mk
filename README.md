@@ -70,4 +70,4 @@ For direct mobile publishing use the [connected phone editor](release/BETA.md#ph
 
 New URLs wait in admin/pending.json. Run `npm run admin:publish` with authenticated Git access in WSL and open the one-time loopback URL printed in that terminal. The Review tab shows pending items first. Edit dates to promote a campaign (Skopje dates inclusive), use Finished for closed posts without dates, Winners for announcements or Reject for unrelated pages. Save draft stages changes. Publish to GitHub updates main. Refresh any separately hosted static build after publication.
 
-An owner-only snapshot built with admin/preview.py is for draft export only. Download changes before closing the page, then use Import draft in the local editor. Check for conflicts before publishing. Never include the snapshot in public, mobile builds or shared hosting.
+The static preview contains no admin queue. The connected editor requires an owner key and authenticator code. See release/BETA.md for enrollment, scheduling, history and recovery.

@@ -137,7 +137,7 @@ function render(){
  const actions=new Map(decisions.map(d=>[d.url,d.action]));
  const waiting=new Set(state.pending.map(g=>g.url));
  const queue=[...state.pending,...leads].filter(g=>!actions.has(g.url)||(!waiting.has(g.url)&&['finished','winner'].includes(actions.get(g.url))))
-  .sort((a,b)=>Number(waiting.has(b.url))-Number(waiting.has(a.url)) || (b.confidence?.score??-1)-(a.confidence?.score??-1));
+  .sort((a,b)=>Number(waiting.has(b.url))-Number(waiting.has(a.url)) || Number(!!a.similarRejection)-Number(!!b.similarRejection) || (b.confidence?.score??-1)-(a.confidence?.score??-1));
  $('#mode').textContent=(phone?'Live catalogue':snapshot?'Private review · drafts only':live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
  $('#undo').disabled=!stack.length;$('#publish').disabled=!stack.length;
  $('#publish').textContent=phone?'Publish ('+stack.length+')':snapshot?'Download changes':live?'Publish to GitHub':'Validate draft';
@@ -191,6 +191,7 @@ function render(){
     if(g.pageTitle && g.title!==g.pageTitle)el(text,'small',g.title);
     if(g.dateExcerpt)el(text,'small',g.dateExcerpt);
     if(g.suggestedStatus)el(text,'small','Suggested · '+g.suggestedStatus);
+    if(g.similarRejection)el(text,"small","Similar to a rejected post · verify dates and source");
     el(text,'small',[g.kind,g.start,g.end].filter(Boolean).join(' · '));
     if(g.relatedTo||g.duplicateOf){
       const id=g.relatedTo||g.duplicateOf;

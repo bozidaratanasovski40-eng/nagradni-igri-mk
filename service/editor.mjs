@@ -1,3 +1,4 @@
+import {hints} from "./review.mjs";
 import {readFileSync} from 'node:fs';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -40,6 +41,11 @@ function apply(current,patch){
     assert(['approved','merged','rejected','finished','winner'].includes(action));
     if(['approved','merged'].includes(action))assert(games.has(target));
     const decision={url,action,target};
+    if(action==='rejected'){
+      const source=sources.get(url);
+      decision.title=source.pageTitle||source.title;
+      decision.end=source.end;
+    }
     if(fields){
       assert(['winner','finished'].includes(action));
       const {title,start,end,prize,entry}=fields;
@@ -65,7 +71,7 @@ function apply(current,patch){
       leads.push(post);
     }
   }
-  return {games:[...games.values()],decisions:[...decisions.values()],leads,pending,version:randomUUID()};
+  return {games:[...games.values()],decisions:[...decisions.values()],leads,pending:hints(pending,decisions.values()),version:randomUUID()};
 }
 
 export async function editor(query,token,readPublic){

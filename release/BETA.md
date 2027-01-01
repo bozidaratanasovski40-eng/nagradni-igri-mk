@@ -12,7 +12,7 @@ bash release/beta.sh beta.example.com
 
 Replace beta.example.com with your hostname. Caddy provisions HTTPS. The script generates local credentials once and checks both the public 401 and authenticated feed. Use username tester. Retrieve its password from ~/.dobivka-beta/HOSTNAME/tester on the server. Save the secrets securely outside the server. Never commit or send them in chat. The private gateway blocks the reports API and strips Authorization. Leave cloud sign-in disabled in this configuration. For reports access tunnel port 8080 over SSH, open /dashboard.html and use ADMIN_TOKEN from .env.
 
-After a successful deployment run bash release/update.sh from the repository on an hourly system timer or cron, e.g.
+For manual scheduling only, the hourly update job is
 
 ```
 27 * * * * cd /home/deploy/nagradni-igri-mk && bash release/update.sh >> "$HOME/dobivka-update.log" 2>&1
@@ -38,9 +38,9 @@ Keep private until the server test and mobile jobs pass, reviewed dates and dire
 
 ## Phone publishing
 
-Open https://YOUR-HOST/admin.html over HTTPS. Enter the private tester credentials at the gateway and then the owner's ADMIN_TOKEN from the server .env in the editor. Keep the owner key separate from the tester password in your password manager. Rotate a compromised key in .env and recreate the API container. Sign out when finished. The separate reports dashboard stays tunnel-only.
+Open https://YOUR-HOST/admin.html over HTTPS. Enter the private tester credentials at the gateway and then the owner key and authenticator code. Keep the owner key separate from the tester password in your password manager. Rotate a compromised key in .env and recreate the API container. Sign out when finished. The separate reports dashboard stays tunnel-only.
 
-Review lists pending items first. Select Edit & approve, enter the dates, then save the draft. Use Campaigns to correct an existing game. Finished and Winners can classify posts without invented dates. Reject suppresses an unwanted link. Undo works before publication. Tap Publish and confirm to commit all staged changes. Unsaved edits stay in the tab. Reload after a conflict and reapply the changes. Sign-in lasts eight hours at most and a service restart invalidates sessions.
+Review lists pending items first. Select Edit & approve, enter the dates, then save the draft. Use Campaigns to correct an existing game. Finished and Winners can classify posts without invented dates. Reject suppresses an unwanted link. Undo works before publication. Tap Publish and confirm to commit all staged changes. Unsaved edits stay in the tab. Reload after a conflict and reapply the changes. Sign-in lasts one hour at most and a service restart invalidates sessions.
 
 The connected website reads the published catalogue on refresh. New active campaigns can trigger configured web push. Publication stores overrides and decisions in the PostgreSQL editorial table. Keep one API replica. Back up the database before upgrades and never remove the database volume during updates. The update job imports new pending links from GitHub without replacing editorial decisions. Company monitoring remains managed in GitHub. Changes do not update the separate static preview, GitHub files or already bundled offline copies. Native clients must point to a reachable connected feed.
 
@@ -51,3 +51,12 @@ The connected PostgreSQL installation generates and persists Web Push keys on fi
 Enable alerts in the signed-in admin page on a trusted phone. The admin subscription uses a separate service worker and sends only the number of new pending links on content refresh. It persists across sign-out. Disable it before sharing the device. Schedule the update command above to import GitHub discoveries. The private static snapshot has no background delivery.
 
 Web users opt in under Settings. Published active campaigns and winner announcements trigger alerts. Optional native alerts for server publications require ONESIGNAL_APP_ID and ONESIGNAL_KEY on the API server and the same app ID in the mobile build. Keep the private key off clients. Test delivery on a subscribed physical device before launch.
+
+## Owner setup and operations
+
+1. The first private installation generates ADMIN_TOKEN and ADMIN_TOTP_SECRET in the protected server .env file. For an older installation without a seed, generate one with `openssl rand 20 | base32` and provision it privately before recreating the API. Never paste either value in chat or put it in a web build.
+2. Save the key in a password manager. Enter the separate Base32 seed manually in an authenticator as a time-based account named Dobivka, SHA-1, six digits, 30 seconds. Keep an offline recovery copy. Synchronize the server clock. Open /admin.html and enter the key and current code. If the device is lost, replace both values, update protected backups and recreate the API. Recovery requires server access.
+3. History restores the complete editorial state before a selected publication. The last 15 changes survive restarts. A restore is itself recorded. It cannot retract delivered alerts. Repeated tracking URLs and close title matches from rejected sources are marked for review and kept in the queue.
+4. Run `bash release/restore-check.sh` for an immediate isolated restore drill. Supply an existing dump as its first argument to test that file. The scratch database is removed on exit. Copy backups off-host, encrypt them and define a retention policy before launch. Monitor free space.
+5. With cron installed, run `bash release/schedule.sh` once as the server deployment user. This replaces the older manual cron example. Remove a previously installed manual duplicate first. It sets hourly content updates, ten-minute health checks and nightly backup verification. Check the host journal with `journalctl -t dobivka` and configure cron mail or external monitoring for off-host alerts. A host cannot report its own total outage.
+6. Only after owner approval, use compose.public.yaml instead of compose.beta.yaml in the Compose command, then reinstall the schedule with DOBIVKA_MODE=public. The public profile drops the tester gate but keeps editor authentication. Verify the public /play/campaigns.json response, login challenge and privacy, terms and support URLs on a separate device. The Play feed uses a checked campaign list, explicitly reviewed posts and a restricted-content filter. Check sources and rights manually as well.

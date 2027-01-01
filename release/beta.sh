@@ -35,4 +35,4 @@ echo "Private preview https://$domain · tester credential in $private/tester"
 printf 'user = "tester:%s"\n' "$(cat "$private/tester")" | curl --config - -fsS "https://$domain/admin.html" >/dev/null
 status=$(printf 'user = "tester:%s"\n' "$(cat "$private/tester")" | curl --config - -sS -H 'X-Editor: phone' -o /dev/null -w '%{http_code}' "https://$domain/api/editor/state")
 [[ "$status" == 401 ]] || { echo "Editor access check failed ($status)"; exit 1; }
-echo "Phone editor https://$domain/admin.html · owner key ADMIN_TOKEN in server .env"
+echo "Phone editor https://$domain/admin.html · configure owner key and authenticator using release/BETA.md"

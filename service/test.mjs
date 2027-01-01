@@ -101,3 +101,6 @@ const {rewards}=await import('./rewards.mjs');
 const good={url:'https://example.mk/game',start:'2027-01-01',end:'2027-01-30',checked:'2027-01-01'};
 assert.deepEqual(rewards('campaigns',[good,{...good,url:'https://www.loto.mk'},{...good,rulesUrl:'https://maxbet.mk/test'},{...good,title:'Лото 7'}]),[good]);
 assert.deepEqual(rewards('discoveries',[{...good,kind:'result'}]),[]);
+const {hints}=await import('./review.mjs');
+const [repeat,other]=hints([{url:'https://example.mk/a?utm_source=mail'},{url:'https://example.mk/b'}],[{url:'https://example.mk/a',action:'rejected'}]);
+assert(repeat.similarRejection&&!other.similarRejection);
