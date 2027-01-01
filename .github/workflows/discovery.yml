@@ -11,7 +11,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - name: Install PDF and image readers
@@ -19,6 +19,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-mkd tesseract-ocr-sqi
           python3 -m pip install Pillow
+          for lang in mkd sqi eng; do tesseract --list-langs | grep -Fx "$lang"; done
+      - name: Enable Chromium rendering when available
+        continue-on-error: true
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
+          echo "RENDER_JS=1" >> "$GITHUB_ENV"
       - run: python3 -m unittest discover -s scripts
       - name: Refresh Lotto and Joker history
         run: python3 scripts/draws.py
@@ -47,3 +54,5 @@ jobs:
             organizers.json
             date-checks.json
           if-no-files-found: error
+      - name: Alert on persistent outages after publication
+        run: python3 scripts/health_alert.py

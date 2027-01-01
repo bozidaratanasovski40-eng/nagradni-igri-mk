@@ -18,7 +18,7 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}label>*{di
 @media(max-width:600px){body{padding:12px}.text{flex-basis:100%}button{font-size:14px}}
 </style>
 <header><div><h1>✦ Добивка / Editor</h1><div id="mode"></div></div><div class="bar"><button id="undo">Undo</button><button id="publish" class="primary">Publish</button></div></header>
-<div id="feedback" role="status"></div><section id="metrics"></section>
+<div id="feedback" role="status"></div><div id="outages" role="status" style="color:#a52d22;font-weight:650"></div><section id="metrics"></section>
 <nav></nav><div class="bar"><input type="search" placeholder="Search title, company or source" id="query"><button id="add">+ Campaign</button></div>
 <div id="rows"></div>
 <dialog><form><h2></h2><div id="fields"></div><div class="bar"><button class="primary">Save draft</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
@@ -85,10 +85,11 @@ function brand(b){
 }
 function render(){
  const {leads,games,brands,decisions,stats,live,push}=state;
- const queue=leads.filter(g=>!decisions.some(d=>d.url===g.url));
+ const queue=leads.filter(g=>!decisions.some(d=>d.url===g.url)).sort((a,b)=>(b.confidence?.score??-1)-(a.confidence?.score??-1));
  $('#mode').textContent=(live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
  $('#undo').disabled=!stack.length;$('#publish').disabled=!stack.length;
  $('#publish').textContent=live?'Publish to GitHub':'Validate draft';
+ $('#outages').textContent=stats[0]?.alerts?.length?'Unavailable for 3 days · '+stats[0].alerts.join(', '):'';
  $('#metrics').replaceChildren();
  for(const [label,count] of [['To review',queue.length],['Reviewed',games.length],['Monitoring',brands.filter(b=>!b.paused).length],['New on latest run',stats[0]?.new??'—'],['Failed hosts',stats[0]?.failed.length??'—']]){
   const box=el($('#metrics'),'div','');el(box,'strong',count);el(box,'span',label);
@@ -105,6 +106,7 @@ function render(){
   el(text,'strong',g.name||g.pageTitle||g.title||g.date||g.action);
   if(tab==='Crawler'){
     el(text,'small',g.sites+' checks · '+g.new+' new · '+g.seen+' seen · '+g.failed.length+' failed hosts');
+    if(g.rendered!=null)el(text,'small',g.rendered+' rendered listings · '+g.fallbacks+' fallback sources with results');
     el(text,'div',g.failed.join(', '));continue;
   }
   const url=g.url||g.website;
@@ -113,6 +115,10 @@ function render(){
   }
   if(tab==='Review'){
     el(text,'small',[g.kind,g.start,g.end].filter(Boolean).join(' · '));
+    if(g.confidence){
+      el(text,'strong','Evidence · '+g.confidence.score+'/100');
+      el(text,'small',Object.entries(g.confidence.signals).map(([key,n])=>key+' '+(n>0?'+':'')+n).join(' · '));
+    }
     button(row,'Review',()=>campaign(g,true),'primary');
     button(row,'Merge',()=>edit('Keep existing campaign and suppress duplicate',[['target','Keep campaign','','select']],d=>decide(g,'merged',d.target)));
     button(row,'Reject',()=>change(()=>decide(g,'rejected')));

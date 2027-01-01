@@ -11,7 +11,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from reliability import retry_open as urlopen
+from augment import dynamic, sitemap
+from http.client import HTTPException
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
@@ -35,7 +38,7 @@ WARNING = re.compile(r"лажн[аио]|la[zž]n[aio]|izmama|измама|fake g
 WINNERS = re.compile(r"добитни|dobitni|winners|извлечени|ја додели|dodeli", re.I)
 LOCAL = re.compile(r"македони|скопје|makedoni|macedoni|maqedoni|skopje|\.mk\b",re.I)
 AGENT = "DobivkaMonitor/1.0"
-ERRORS = (OSError, ValueError, ET.ParseError)
+ERRORS = (HTTPException, LookupError, OSError, ValueError, ET.ParseError)
 
 
 def canonical(url):
@@ -57,7 +60,10 @@ def read(url):
 @lru_cache(maxsize=128)
 def policy(origin):
     robot = RobotFileParser()
-    try: robot.parse(read(origin+"/robots.txt").splitlines())
+    robot.lines=[]
+    try:
+        robot.lines=read(origin+"/robots.txt").splitlines()
+        robot.parse(robot.lines)
     except HTTPError as exc:
         if exc.code != 404: raise
         robot.parse([])
@@ -86,7 +92,9 @@ class Page(HTMLParser):
             alt = a.get("alt") or ""
             if self.href and alt:
                 self.label.append(alt)
-            src = a.get("data-src") or a.get("data-lazy-src") or a.get("src")
+            variants=(a.get("data-srcset") or a.get("srcset") or "").split(",")
+            largest=variants[-1].split()[0] if variants[-1].strip() else ""
+            src = a.get("data-src") or a.get("data-lazy-src") or largest or a.get("src")
             if src and not re.search("logo|icon|avatar", src + alt, re.I):
                 self.images.append((src, alt))
         if tag == "meta" and a.get("property") == "og:image" and a.get("content"):
@@ -162,7 +170,7 @@ def inspect(job):
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not PROMO.search(title+" "+path): return
         if WARNING.search(title+" "+path): return
-        if kind=="Bing RSS" and not social(url): return
+        if kind=="Bing RSS" and query.startswith("site:") and not social(url): return
         if query and not LOCAL.search(title+" "+url) and not any(
                 re.search(r"(?<!\w)"+re.escape(name)+r"(?!\w)", title, re.I)
                 for b in BRANDS for name in [b["name"], *b["aliases"]]): return
@@ -170,7 +178,15 @@ def inspect(job):
             "kind":"result" if WINNERS.search(title+" "+path) else "announcement"}
     try:
         if kind=="website":
-            page=Page(source); page.feed(allowed(source))
+            html=allowed(source)
+            page=Page(source); page.feed(html)
+            page.listing=True
+            rendered=dynamic(source,html,AGENT,policy("https://"+urlsplit(source).netloc),page)
+            if rendered!=html:
+                extra=Page(source); extra.feed(rendered)
+                page.links.update(extra.links)
+                page.feeds.extend(extra.feeds)
+                result["rendered"]=True
             for url,title in page.links.items(): add(url,title,kind)
             hubs = [link for link in page.links if urlsplit(link).hostname == urlsplit(source).hostname
                     and link != source and re.search(r"/(novosti|news|promocii|promotions|nagradni-igri|prize-games|новости|промоции|наградни-игри)/?$", unquote(urlsplit(link).path), re.I)]
@@ -195,7 +211,33 @@ def inspect(job):
                     add(hit.get("link",""), hit.get("title","")+" "+hit.get("snippet",""),kind)
         else:
             for url,title in xml_links(read(source)): add(url,title,kind)
-    except ERRORS as exc: result["error"]=str(exc)
+    except ERRORS as exc:
+        result["error"]=str(exc)
+    if kind=="website" and not result["candidates"] and source!=DIRECTORY:
+        origin="https://"+urlsplit(source).netloc
+        try:
+            policy(origin)
+            for path in ["/feed/", "/sitemap.xml"]:
+                try:
+                    if path=="/feed/":
+                        for url,title in xml_links(allowed(origin+path)):
+                            if urlsplit(url).hostname==urlsplit(source).hostname:
+                                add(url,title,"RSS fallback")
+                    else:
+                        links=sitemap(allowed(origin+path),urlsplit(source).hostname)
+                        for link in links:
+                            if len(result["candidates"])>=6: break
+                            add(link,unquote(urlsplit(link).path).strip("/").split("/")[-1].replace("-"," "),"sitemap")
+                    if result["candidates"]: break
+                except ERRORS as exc:
+                    result["warnings"].append(str(exc))
+        except ERRORS:
+            pass
+    if kind=="Google News" and "error" in result:
+        fallback="https://www.bing.com/search?"+urlencode({"format":"rss","q":query})
+        backup=inspect(("Bing RSS",fallback,query))
+        result["candidates"].update(backup["candidates"])
+        result["fallback"]="failed" if "error" in backup else "Bing RSS"
     return result
 
 
@@ -211,6 +253,8 @@ def read_detail(url):
         if r.headers.get_content_type().startswith("image/"):
             return None, [], [recognize(data)]
         text=data.decode(r.headers.get_content_charset() or "utf-8",errors="replace")
+    parser=Page(url); parser.feed(text)
+    text=dynamic(url,text,AGENT,policy("https://"+p.netloc),parser)
     article=Article()
     article.feed(text); article.flush()
     parser=Page(url); parser.feed(text)
@@ -230,6 +274,7 @@ def check(url):
         article,rules,blocks=read_detail(url)
         heading=(article.heading.strip() or article.title.strip()) if article else ""
         result={"check":"page mentions promotion" if PROMO.search(" ".join(blocks)) else "unconfirmed"}
+        if not article and re.search(r"\.(png|jpe?g|webp)$",urlsplit(url).path,re.I): result["dateMethod"]="image"
         if heading: result["pageTitle"]=heading[:220]
         if WINNER.search(heading): result["kind"]="result"
         # Directory lists and generic category pages can contain several unrelated periods.
@@ -263,7 +308,7 @@ def check(url):
                     _, _, captions = read_detail(image)
                     dates = period(captions)
                 if dates:
-                    return {**result, **dates, "dateSource": image}
+                    return {**result, **dates, "dateSource": image,"dateMethod":"image"}
             except (*ERRORS, subprocess.SubprocessError):
                 continue
         return result

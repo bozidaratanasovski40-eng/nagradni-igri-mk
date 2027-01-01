@@ -2,6 +2,7 @@
 import json
 from datetime import date
 from pathlib import Path
+from reliability import alerts, evidence, health
 from periods import fill_title_period
 from urllib.parse import unquote, urlsplit
 
@@ -26,9 +27,9 @@ for source, report in reports.items():
         previous = entries.get(url, {})
         artwork = {field: previous[field] for field in ("banner", "bannerSource", "firstSeen") if field in previous}
         sources = sorted(set(previous.get("foundVia", [])) | {source})
-        details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if meta.get(key)}
+        details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateMethod","dateExcerpt","pageTitle") if meta.get(key)}
         if meta.get("check")=="unavailable":
-            details.update({k:previous[k] for k in ("prize","entry","start","end","rounds","endTime","dateSource","dateExcerpt","pageTitle") if k in previous})
+            details.update({k:previous[k] for k in ("prize","entry","start","end","rounds","endTime","dateSource","dateMethod","dateExcerpt","pageTitle") if k in previous})
         entries[url] = {**details, **artwork, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
@@ -45,8 +46,15 @@ summary = {"date": today, "sites": len(reports),
            "seen": sum(item.get("lastSeen") == today for item in entries.values()),
            "failed": sorted({urlsplit(url).hostname for url, row in reports.items() if row.get("error") and urlsplit(url).hostname})}
 days = [summary] + [row for row in days if row["date"] != today]
+summary["outages"]=health(reports)
+summary["alerts"]=alerts(days)
+summary["rendered"]=sum(bool(row.get("rendered")) for row in reports.values())
+summary["fallbacks"]=sum(1 for row in reports.values() if row.get("candidates") and (
+    row.get("fallback")=="Bing RSS" or any(isinstance(c,dict) and c.get("channel") in {"RSS fallback","sitemap"} for c in row["candidates"].values())))
+publishers={urlsplit(b["website"]).hostname for b in json.loads(Path("public/brands.json").read_text())}
 stats.write_text(json.dumps(days[:30], indent=2) + "\n")
 for item in entries.values():
     fill_title_period(item, item.get("title"), item.get("pageTitle"))
+    item["confidence"]=evidence(item,publishers)
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

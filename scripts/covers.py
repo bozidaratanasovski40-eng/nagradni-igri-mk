@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import quote, urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from reliability import retry_open as urlopen
 
 from PIL import Image, ImageOps
 from discover import AGENT, TRUSTED, Page, canonical, policy

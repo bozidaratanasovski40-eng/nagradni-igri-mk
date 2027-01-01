@@ -44,3 +44,13 @@ Review contains raw discoveries, including those currently displayed as unreview
 Crawler shows the last 30 recorded days after successful publication. Failed hosts are distinct domains with request errors. A failed workflow that never publishes needs checking in Actions. Existing listings have no inferred discovery date.
 
 Notify requires ONESIGNAL_APP_ID and ONESIGNAL_KEY in the local process environment and a configured native client. Never commit keys. Manual alerts go to all subscribers after confirmation. Check automatic alerts before sending manually to avoid duplicates.
+
+## Discovery reliability
+
+The scheduled runner uses up to three attempts for transient GET failures, with exponential delay and jitter. Requests respect Retry-After, deferring long waits to later runs. The paid search POST is never retried. Empty publisher results trigger same-host feed and sitemap checks. Google News errors trigger a Bing RSS query. The original error stays in review.json.
+
+For optional local rendering install Playwright and Chromium, then set RENDER_JS=1. At most 32 pages per run are rendered, with eight slots reserved for details. Chromium receives the downloaded page and can request same-origin scripts and data permitted by robots.txt. Cross-origin widgets, login-only posts and complex interactions can still be missed. The crawler uses static HTML when rendering fails. Image OCR tries normalized and high-contrast variants. PDF text extraction is followed by bounded OCR for missing or broken text layers on the first six pages.
+
+The editor ranks campaign leads using evidence points, not probability of authenticity. The breakdown covers the publisher host, promotion text, dates, provenance, prize, instructions and multiple referring hosts. Failed verification and image dates reduce the score. Winner notices are unscored. Nothing is auto-approved based on score.
+
+The Crawler tab shows failed hosts and fallback counts. A host with all checks failing on three consecutive calendar days triggers a dashboard warning and a failed final GitHub Actions step after publishing. Earlier reports only record any failure per host. GitHub notification delivery depends on your Actions preferences. This does not send subscriber alerts.
