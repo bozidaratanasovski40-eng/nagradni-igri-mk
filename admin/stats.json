@@ -3,7 +3,7 @@
     "date": "2027-01-01",
     "sites": 403,
     "new": 8,
-    "seen": 83,
+    "seen": 82,
     "failed": [
       "crosig.mk",
       "ddstore.mk",

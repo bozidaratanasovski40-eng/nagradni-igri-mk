@@ -1,6 +1,9 @@
 [
   {
     "pageTitle": "Insert Title Here",
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png",
+    "firstSeen": "2027-01-01",
     "url": "https://alkaloid.com.mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov",
     "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov",
     "source": "alkaloid.com.mk",
@@ -11,18 +14,18 @@
     "check": "unconfirmed",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 25,
       "signals": {
         "publisher": 25
       }
-    },
-    "banner": "covers/aa255d2f50d213138428e447.webp",
-    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png"
+    }
   },
   {
     "pageTitle": "Insert Title Here",
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png",
+    "firstSeen": "2027-01-01",
     "url": "https://alkaloid.com.mk/mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov-mk",
     "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov mk",
     "source": "alkaloid.com.mk",
@@ -33,15 +36,12 @@
     "check": "unconfirmed",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 25,
       "signals": {
         "publisher": 25
       }
-    },
-    "banner": "covers/aa255d2f50d213138428e447.webp",
-    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png"
+    }
   },
   {
     "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
@@ -571,7 +571,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "website",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null
@@ -1488,35 +1488,6 @@
     }
   },
   {
-    "start": "2026-12-15",
-    "end": "2027-03-15",
-    "endTime": "23:59",
-    "dateSource": "https://tikves.com.mk/wp-content/uploads/2026/12/Правила-на-наградната-игра.pdf",
-    "dateExcerpt": "о наградната игра ќе можат да испраќаат пораки преку СМС или Вибер од 15.12.2026 година од 00:00:01 часот до 15.03.2027 година до 23:59:59 часот. Со",
-    "pageTitle": "Правила за наградна игра",
-    "banner": "covers/f127bd0d1f2376bb372873f9.webp",
-    "bannerSource": "https://tikves.com.mk/wp-content/uploads/2026/12/Правила-на-наградната-игра-pdf-424x6001-1-300x300.jpg",
-    "url": "https://tikves.com.mk/%d0%bf%d1%80%d0%b0%d0%b2%d0%b8%d0%bb%d0%b0-%d0%b7%d0%b0-%d0%bd%d0%b0%d0%b3%d1%80%d0%b0%d0%b4%d0%bd%d0%b0-%d0%b8%d0%b3%d1%80%d0%b0-2026/",
-    "title": "Правила за наградна игра",
-    "source": "tikves.com.mk",
-    "foundVia": [
-      "https://tikves.com.mk/"
-    ],
-    "channel": "website",
-    "check": "page mentions promotion",
-    "kind": "announcement",
-    "lastSeen": "2027-01-01",
-    "confidence": {
-      "score": 75,
-      "signals": {
-        "publisher": 25,
-        "promotion": 20,
-        "period": 20,
-        "source": 10
-      }
-    }
-  },
-  {
     "pageTitle": "Верна",
     "banner": "covers/ab988de8a05d8c133c86e56c.webp",
     "bannerSource": "https://verna.mk/uploads/GlavniNagradi.jpg",
@@ -1600,6 +1571,7 @@
   },
   {
     "pageTitle": "Pravila i uslovi učestvovanja u nagradnom konkursu »Za ramazan ispunjen radošću«",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/ba/pravila/pravila-i-uslovi-ucestvovanja-u-nagradnom-konkursu-za-ramazan-ispunjen-radoscu",
     "title": "pravila i uslovi ucestvovanja u nagradnom konkursu za ramazan ispunjen radoscu",
     "source": "www.argeta.com",
@@ -1610,7 +1582,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
@@ -1621,6 +1592,7 @@
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradnem natečaju: Prileti v Planico",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradnem-natecaju-prileti-v-planico",
     "title": "pravila in pogoji sodelovanja v nagradnem natecaju prileti v planico",
     "source": "www.argeta.com",
@@ -1631,7 +1603,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
@@ -1642,6 +1613,7 @@
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri » »Kateri športnik/športnica ti je to sezono najbolj vroč?«, objavljeni dne  5.9. 2024",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-kateri-sportnik-sportnica-ti-je-to-sezono-najbolj-vroc-objavljeni-dne-5-9-2024",
     "title": "pravila in pogoji sodelovanja v nagradni igri kateri sportnik sportnica ti je to sezono najbolj vroc objavljeni dne 5 9 2024",
     "source": "www.argeta.com",
@@ -1652,7 +1624,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
@@ -1663,6 +1634,7 @@
   },
   {
     "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri: “Zakaj bi zamenjal sonce za sneg in si ogledal tekmo svetovnega pokala v alpskem smučanju  4. 1. 2025, v Kranjski Gori«",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-zakaj-bi-zamenjal-sonce-za-sneg",
     "title": "pravila in pogoji sodelovanja v nagradni igri zakaj bi zamenjal sonce za sneg",
     "source": "www.argeta.com",
@@ -1673,7 +1645,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
@@ -1684,6 +1655,7 @@
   },
   {
     "pageTitle": "Pravila nagradne igre „Argeta food korner“",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/ba/pravila/pravila-nagradne-igre-argeta-food-korner",
     "title": "pravila nagradne igre argeta food korner",
     "source": "www.argeta.com",
@@ -1694,7 +1666,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
@@ -1705,6 +1676,7 @@
   },
   {
     "pageTitle": "Splošni pogoji sodelovanja in pravila nagradne igre “Osvoji Argeta Junior nogometno žogo«",
+    "firstSeen": "2027-01-01",
     "url": "https://www.argeta.com/pravila/splosni-pogoji-sodelovanja-in-pravila-nagradne-igre-osvoji-argeta-junior-nogometno-zogo",
     "title": "splosni pogoji sodelovanja in pravila nagradne igre osvoji argeta junior nogometno zogo",
     "source": "www.argeta.com",
@@ -1715,7 +1687,6 @@
     "check": "page mentions promotion",
     "kind": "announcement",
     "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
     "confidence": {
       "score": 45,
       "signals": {
