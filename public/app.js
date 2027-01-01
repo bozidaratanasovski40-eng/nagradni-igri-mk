@@ -11,7 +11,7 @@ let checks=[];
 fetch('checks.json').then(r=>r.json()).then(rows=>{if(Array.isArray(rows)){checks=rows;render()}}).catch(()=>{});
 import {t,tr,sq,translate} from './language.mjs';
 import {recommend,prepare,participation,accepts,filtered as hasFilters,clearFilters} from './personal.mjs';
-import {matches,category,rulesDocument} from './search.mjs';
+import {matches,category,rulesDocument,publisherCards} from './search.mjs';
 const thumbs=new Map();
 fetch('thumbs.json').then(r=>r.json()).then(data=>{for(const [path,width] of Object.entries(data))thumbs.set(path,width);render()}).catch(()=>{});
 let brands=[];
@@ -111,7 +111,7 @@ function catalogue() {
     }
   }
   const targets=new Set([...games.map(g=>g.id),...archives.keys(),...urls]);
-  const leads=discoveries.filter(item=>{
+  const leads=publisherCards(discoveries).filter(item=>{
     if(item.reviewReason)return false;
     if(item.duplicateOf && targets.has(item.duplicateOf) && !saved.has(item.url))return false;
     if(item.documentType==='rules' && targets.has(item.relatedTo) && !saved.has(item.url))return false;

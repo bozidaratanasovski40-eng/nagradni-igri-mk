@@ -34,3 +34,25 @@ export function rulesDocument(item) {
   try{path=decodeURIComponent(new URL(item.url).pathname).split('/').filter(Boolean).pop()||''}catch{}
   return [item.pageTitle,item.title,path.replace(/[-_]+/g,' ')].some(value=>value && prefix.test(value));
 }
+
+// AWT lists a permit and rules beside each campaign. Permit dates can differ
+// from the entry window. Keep documents as evidence without adding cards.
+const awtRules=new Map([
+ ['nagradna-igra','1559/oficijalni-pravila-na-nagradna-igra.pdf'],
+ ['nagradna-igra-2','1564/pravila-za-nagradna-igra-libresse.pdf'],
+ ['nagradna-igra-aroma','1573/pravila-za-nagradna-igra-aroma.pdf'],
+ ['nagradna-igra-listerin','1595/pravila-nagradna-igra-listerine.pdf'],
+ ['nagradna-igra-colgate-palmolive-ajax-i-tinex','1738/pravila-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf']
+]);
+export function publisherCards(rows){
+ const urls=new Set(rows.map(r=>r.url));
+ return rows.flatMap(row=>{
+  if(row.kind==='result'||!/^https:\/\/(?:www\.)?awt\.mk\//i.test(row.url))return [row];
+  const {pathname}=new URL(row.url);
+  if(/\/media\/\d+\/(?:dozvola|odobrenie|(?:oficijalni-)?pravila)-.*\.pdf$/i.test(pathname))return [];
+  const slug=pathname.match(/^\/nagradni-igri\/([^/]+)\/?$/)?.[1];
+  const rule=awtRules.get(slug);
+  const rulesUrl=rule&&'https://awt.mk/media/'+rule;
+  return rulesUrl&&urls.has(rulesUrl)&&!row.rulesUrl?[{...row,rulesUrl}]:[row];
+ });
+}
