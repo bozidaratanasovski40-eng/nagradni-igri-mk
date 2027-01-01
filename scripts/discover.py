@@ -22,7 +22,12 @@ from xml.etree import ElementTree as ET
 BRANDS = json.loads(Path("public/brands.json").read_text())
 BRANDS = [b for b in BRANDS if not b.get("paused")]
 DIRECTORY = "https://nagradnaigra.net/mk/severna-makedonija"
-SITES = sorted({b["website"] for b in BRANDS if b.get("website")} | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
+DIRECT={url for b in BRANDS if not b.get("indexOnly")
+        for url in [b.get("website"),*b.get("alternates",[])] if url}
+INTERNATIONAL={b["website"] for b in BRANDS if b.get("scope")=="international"}
+INDEX_ONLY={b["website"] for b in BRANDS if b.get("indexOnly")}
+INTERNATIONAL_HOSTS={urlsplit(s).hostname for s in INTERNATIONAL}
+SITES = sorted(DIRECT | {DIRECTORY, "https://dinevsnacks.com/", "https://verna.mk/"})
 TRUSTED = {urlsplit(url).hostname for url in SITES} | {"vitaminka.company"}
 PHRASES = [
     ("наградна игра", "nagradna igra", "giveaway", "lojë shpërblyese"),
@@ -58,7 +63,7 @@ def read(url):
         return data.decode(response.headers.get_content_charset() or "utf-8",errors="replace")
 
 
-@lru_cache(maxsize=128)
+@lru_cache(maxsize=384)
 def policy(origin):
     robot = RobotFileParser()
     robot.lines=[]
@@ -132,6 +137,7 @@ def alternatives(words):
 
 def tasks():
     jobs=[("website",url,"") for url in SITES]
+    jobs.extend(("index",url,"") for url in sorted(INDEX_ONLY))
     queries = [alternatives(group) + " Македонија" for group in PHRASES[:-1]]
     queries.append(alternatives(PHRASES[-1]) + " Maqedoni")
     paid=set(queries)
@@ -139,7 +145,7 @@ def tasks():
         names = alternatives([brand["name"], *brand["aliases"]])
         terms = f'{names} {alternatives((*PHRASES[0], "освои", "подаруваме", "fito dhurata"))} Македонија'
         queries.append(terms)
-        if brand.get("website"): paid.add(terms)
+        if brand.get("website") and brand.get("paidSearch",True): paid.add(terms)
         for host in ("facebook.com", "instagram.com"):
             social_query = f"site:{host} {terms}"
             params = urlencode({"format": "rss", "q": social_query})
@@ -170,6 +176,8 @@ def inspect(job):
         if not url or url==source: return
         path=unquote(urlsplit(url).path)
         if re.search(r"/(?:nagradni-igri|prize-games)(?:/page/\d+)?/?$", path, re.I): return
+        if (source in INTERNATIONAL or urlsplit(url).hostname in INTERNATIONAL_HOSTS) and not LOCAL.search(title+" "+unquote(url)):
+            return
         if source==DIRECTORY:
             if urlsplit(url).hostname!="nagradnaigra.net" or not path.startswith("/promocija/"): return
         elif not (PROMO.search(title+" "+path) or profile(urlsplit(source).hostname,url)): return
@@ -185,7 +193,9 @@ def inspect(job):
         result["candidates"][url]={"title":title,"channel":social(url) or channel,
             "kind":"result" if WINNERS.search(title+" "+path) else "announcement"}
     try:
-        if kind=="website":
+        if kind=="index":
+            result["indexOnly"]=True
+        elif kind=="website":
             html=allowed(source)
             page=Page(source); page.feed(html)
             page.listing=True
@@ -242,7 +252,7 @@ def inspect(job):
                     result["warnings"].append(str(exc))
         except ERRORS:
             pass
-    if kind=="website" and "error" in result and not result["candidates"]:
+    if kind=="index" or (kind=="website" and "error" in result and not result["candidates"]):
         host=urlsplit(source).hostname
         q=f'site:{host} ("наградна игра" OR "добитници" OR "nagradna igra") Македонија'
         try:
@@ -250,8 +260,18 @@ def inspect(job):
             for link,title in xml_links(feed):
                 if urlsplit(link).hostname==host: add(link,title,"publisher index")
             result["fallback"]="publisher index"
+            result["indexMatches"]=len(result["candidates"])
         except ERRORS as exc:
             result["warnings"].append(str(exc))
+            result["indexError"]=str(exc)
+        if not result["candidates"]:
+            try:
+                news=read("https://news.google.com/rss/search?"+urlencode({"q":q,"hl":"mk","gl":"MK","ceid":"MK:mk"}))
+                for link,title in xml_links(news):
+                    if urlsplit(link).hostname==host: add(link,title,"publisher news")
+                result["newsChecked"]=True
+            except ERRORS as exc:
+                result["warnings"].append(str(exc))
     if kind=="Google News" and "error" in result:
         fallback="https://www.bing.com/search?"+urlencode({"format":"rss","q":query})
         backup=inspect(("Bing RSS",fallback,query))
@@ -319,6 +339,10 @@ def check(url):
                 r"(?:главна|парична|прва) награда.{0,60}\d[\d. ]+\s*(?:денари|ден\.|МКД)",b,re.I)]
             if prizes: result["prize"]="; ".join(prizes[:5])
         dates=period([heading]+blocks)
+        if not dates and article:
+            from reviewed_dates import explicit_dates
+            parsed=explicit_dates(getattr(article,"content",None) or blocks)
+            if parsed.get("end"): dates=parsed
         if not dates and result.get("kind")!="result" and PROMO.search(heading+" "+unquote(urlsplit(url).path)):
             result["reviewText"]="\n".join(b for b in blocks if re.search(
                 r"правила|трае|период|учеств|награда|пријав|извлек|рок|денари",b,re.I))[:6000]
@@ -408,6 +432,10 @@ if __name__=="__main__":
     games=json.loads(Path("public/campaigns.json").read_text())
     with ThreadPoolExecutor(max_workers=8) as pool:
         report={job[1]:r for job,r in zip(jobs,pool.map(inspect,jobs))}
+        for source in SITES:
+            row=report[source]
+            if row.get("error"):
+                print("Access:",source,row["error"],"indexed leads:",len(row["candidates"]),flush=True)
         urls=sorted({url for row in report.values() for url in row["candidates"]})
         checks=dict(zip(urls,pool.map(check,urls)))
         audits={g["id"]:r for g,r in zip(games,pool.map(audit,games))}

@@ -110,7 +110,11 @@
       "Croatia osiguruvanje",
       "Croatia Osiguranje"
     ],
-    "website": "https://crosig.mk/"
+    "website": "https://crosig.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://web.crosig.mk/"
+    ]
   },
   {
     "name": "НЛБ",
@@ -125,7 +129,11 @@
       "Nestlé",
       "Nestle"
     ],
-    "website": "https://www.nestle.mk/nagradni-igri"
+    "website": "https://www.nestle.mk/nagradni-igri",
+    "scope": "local",
+    "alternates": [
+      "https://www.nestle.mk/"
+    ]
   },
   {
     "name": "Ладна",
@@ -154,7 +162,11 @@
     "aliases": [
       "Neptun"
     ],
-    "website": "https://www.neptun.mk/"
+    "website": "https://www.neptun.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://eastgatemall.mk/store/neptun"
+    ]
   },
   {
     "name": "Жито Лукс",
@@ -276,14 +288,20 @@
       "ZIA",
       "Zia.mk"
     ],
-    "website": "https://zia.mk/"
+    "website": "https://zia.mk/",
+    "scope": "local",
+    "indexOnly": true
   },
   {
     "name": "Сваровски",
     "aliases": [
       "Swarovski"
     ],
-    "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje"
+    "website": "https://www.swarovski.com/en_GB-GB/store/0000208416/swarovski-city-mall-skopje",
+    "scope": "local",
+    "alternates": [
+      "https://royalhouse.mk/"
+    ]
   },
   {
     "name": "Макпетрол",
@@ -314,7 +332,12 @@
     "aliases": [
       "Burger King"
     ],
-    "website": "https://www.skopjecitymall.mk/lokali/burger-king/"
+    "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
+    "scope": "local",
+    "alternates": [
+      "https://eastgatemall.mk/store/bk-cafe"
+    ],
+    "sourceType": "local-partner"
   },
   {
     "name": "Доминос",
@@ -353,7 +376,11 @@
     "aliases": [
       "Anhoch"
     ],
-    "website": "https://www.anhoch.com/"
+    "website": "https://www.anhoch.com/",
+    "scope": "local",
+    "alternates": [
+      "https://www.anhoch.com/contact"
+    ]
   },
   {
     "name": "А1 Македонија",
@@ -410,9 +437,14 @@
     "aliases": [
       "Kit Go",
       "Kit-Go",
-      "Super Kit Go"
+      "Super Kit Go",
+      "SPAR Македонија",
+      "SPAR Macedonia",
+      "СПАР"
     ],
-    "website": "https://www.superkitgo.mk/"
+    "website": "https://spar.mk/",
+    "scope": "local",
+    "sourceType": "successor"
   },
   {
     "name": "Рептил",
@@ -483,7 +515,11 @@
       "Kozuvcanka",
       "Kožuvčanka"
     ],
-    "website": "https://kozuvcanka.com.mk/"
+    "website": "https://kozuvcanka.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://kozuvcanka.com.mk/"
+    ]
   },
   {
     "name": "Ред Бул",
@@ -491,7 +527,11 @@
       "Red Bull",
       "RedBull"
     ],
-    "website": "https://www.redbull.com/mk-mk"
+    "website": "https://www.redbull.com/mk-mk",
+    "scope": "local",
+    "alternates": [
+      "https://www.redbull.com/mk-mk/energydrink"
+    ]
   },
   {
     "name": "Бимилк",
@@ -549,7 +589,11 @@
       "Kinder",
       "Kinder Macedonia"
     ],
-    "website": "https://www.kinder.com/mk/mk/"
+    "website": "https://www.kinder.com/int/en/",
+    "scope": "international",
+    "alternates": [
+      "https://www.ferrero.com/int/en/"
+    ]
   },
   {
     "name": "Доритос",
@@ -596,7 +640,11 @@
       "TTK Banka",
       "TTK Bank"
     ],
-    "website": "https://www.ttk.com.mk/"
+    "website": "https://ttk.com.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://www.ttk.com.mk/"
+    ]
   },
   {
     "name": "Виза",
@@ -671,7 +719,9 @@
       "Xiaomi",
       "Mi Store"
     ],
-    "website": "https://www.neptun.mk/"
+    "website": "https://mi-store.mk/",
+    "scope": "local",
+    "sourceType": "local-partner"
   },
   {
     "name": "Меркур",
@@ -725,7 +775,11 @@
       "DDStore",
       "DD Store"
     ],
-    "website": "https://ddstore.mk/"
+    "website": "https://ddstore.mk/kampanja",
+    "scope": "local",
+    "alternates": [
+      "https://ddstore.mk/mk"
+    ]
   },
   {
     "name": "Ананас",
@@ -778,14 +832,22 @@
     "aliases": [
       "Podravka"
     ],
-    "website": ""
+    "website": "https://podravkagrupa.com/en/market/north-macedonia/",
+    "scope": "local",
+    "alternates": [
+      "https://supa.mk/"
+    ],
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Вегета",
     "aliases": [
       "Vegeta"
     ],
-    "website": ""
+    "website": "https://vegeta.com/mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Маги",
@@ -799,98 +861,130 @@
     "aliases": [
       "Ferrero"
     ],
-    "website": ""
+    "website": "https://www.ferrero.com/int/en/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Нутела",
     "aliases": [
       "Nutella"
     ],
-    "website": ""
+    "website": "https://www.nutella.com/int/en/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Рафаело",
     "aliases": [
       "Raffaello"
     ],
-    "website": ""
+    "website": "https://www.raffaello.com/int/en/about-us",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Фанта",
     "aliases": [
       "Fanta"
     ],
-    "website": ""
+    "website": "https://www.coca-cola.com/mk/mk/brands/fanta",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Спрајт",
     "aliases": [
       "Sprite"
     ],
-    "website": ""
+    "website": "https://www.coca-cola.com/mk/mk/brands/sprite",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Швепс",
     "aliases": [
       "Schweppes"
     ],
-    "website": ""
+    "website": "https://www.coca-cola.com/mk/mk/brands/schweppes",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Кокта",
     "aliases": [
       "Cockta"
     ],
-    "website": ""
+    "website": "https://cockta.eu/mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Цедевита",
     "aliases": [
       "Cedevita"
     ],
-    "website": ""
+    "website": "https://www.cedevita.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Штрумка",
     "aliases": [
       "Strumka"
     ],
-    "website": ""
+    "website": "https://www.grozd.mk/grozd/products/",
+    "scope": "local",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Пелистерка",
     "aliases": [
       "Pelisterka"
     ],
-    "website": ""
+    "website": "https://www.pelisterka.eu/mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Роса",
     "aliases": [
       "Rosa voda"
     ],
-    "website": ""
+    "website": "https://www.coca-cola.com/mk/mk/brands/rosa-homolje",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Књаз Милош",
     "aliases": [
       "Knjaz Miloš"
     ],
-    "website": ""
+    "website": "https://knjaz.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Аква Вива",
     "aliases": [
       "Aqua Viva"
     ],
-    "website": ""
+    "website": "https://prilepskapivarnica.com.mk/aqua-viva/",
+    "scope": "local",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Здравје Радово",
     "aliases": [
       "Zdravje Radovo"
     ],
-    "website": ""
+    "website": "https://www.mlekarazdravje.com.mk/",
+    "scope": "local",
+    "sourceType": "historical-unverified",
+    "indexOnly": true,
+    "paidSearch": false
   },
   {
     "name": "Динев Снекс",
@@ -904,308 +998,430 @@
     "aliases": [
       "Buchen Kozjak"
     ],
-    "website": ""
+    "website": "https://bucenkozjak.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://bucenkozjak.mk/en/about-us/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Мегле",
     "aliases": [
       "Meggle"
     ],
-    "website": ""
+    "website": "https://meggle.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Дукат",
     "aliases": [
       "Dukat"
     ],
-    "website": ""
+    "website": "https://dukat.hr/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Президент",
     "aliases": [
       "Président"
     ],
-    "website": ""
+    "website": "https://www.lactalis-international.com/en/brands/president",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Брилијант",
     "aliases": [
       "Brilijant"
     ],
-    "website": ""
+    "website": "https://vitaminka.com.mk/products/brili-ant-2/",
+    "scope": "local",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Кристал Велес",
     "aliases": [
       "Kristal Veles"
     ],
-    "website": ""
+    "website": "https://kristal.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://kristal.mk/кристал/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Кодак Македонија",
     "aliases": [
       "Kodak Macedonia"
     ],
-    "website": ""
+    "website": "https://www.kodak.com/en/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Дониа",
     "aliases": [
       "Donia"
     ],
-    "website": ""
+    "website": "https://www.donia.com.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://donia.com.mk/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Горенка",
     "aliases": [
       "Gorenjka"
     ],
-    "website": ""
+    "website": "https://gorenjka.si/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Атлантик Група",
     "aliases": [
       "Atlantic Grupa"
     ],
-    "website": ""
+    "website": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Најлепше жеље",
     "aliases": [
       "Najlepše želje"
     ],
-    "website": ""
+    "website": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Штарк",
     "aliases": [
       "Štark"
     ],
-    "website": ""
+    "website": "https://stark.rs/",
+    "scope": "international",
+    "alternates": [
+      "https://www.stark.rs/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Смоки",
     "aliases": [
       "Smoki"
     ],
-    "website": ""
+    "website": "https://smoki.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Чипс Веј",
     "aliases": [
       "Chips Way"
     ],
-    "website": ""
+    "website": "https://chipsway.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Лејс",
     "aliases": [
       "Lay's"
     ],
-    "website": ""
+    "website": "https://www.lays.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Принглс",
     "aliases": [
       "Pringles"
     ],
-    "website": ""
+    "website": "https://www.pringles.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Чио",
     "aliases": [
       "Chio"
     ],
-    "website": ""
+    "website": "https://www.chio.de/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Орео",
     "aliases": [
       "Oreo"
     ],
-    "website": ""
+    "website": "https://www.mondelezinternational.com/our-brands/oreo/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Тоблероне",
     "aliases": [
       "Toblerone"
     ],
-    "website": ""
+    "website": "https://www.mondelezinternational.com/our-brands/toblerone/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Сникерс",
     "aliases": [
       "Snickers"
     ],
-    "website": ""
+    "website": "https://www.snickers.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Твикс",
     "aliases": [
       "Twix"
     ],
-    "website": ""
+    "website": "https://www.twix.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Марс",
     "aliases": [
       "Mars chocolate"
     ],
-    "website": ""
+    "website": "https://www.mars.com/our-brands/mars-snacking",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Нескафе",
     "aliases": [
       "Nescafé"
     ],
-    "website": ""
+    "website": "https://www.nestle.mk/proizvodi/kafe/nescafe",
+    "scope": "local",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Јакобс",
     "aliases": [
       "Jacobs"
     ],
-    "website": ""
+    "website": "https://jacobs.com.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Лаваца",
     "aliases": [
       "Lavazza"
     ],
-    "website": ""
+    "website": "https://www.lavazza.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Баркафе",
     "aliases": [
       "Barcaffè"
     ],
-    "website": ""
+    "website": "https://www.barcaffe.si/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Јафа Црвенка",
     "aliases": [
       "Jaffa Crvenka"
     ],
-    "website": ""
+    "website": "https://www.jaffa.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Бекутан",
     "aliases": [
       "Becutan"
     ],
-    "website": ""
+    "website": "https://becutan.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://alkaloid.com.mk/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Памперс",
     "aliases": [
       "Pampers"
     ],
-    "website": ""
+    "website": "https://www.pampers.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Виолета",
     "aliases": [
       "Violeta"
     ],
-    "website": ""
+    "website": "https://violeta.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Факс",
     "aliases": [
       "Faks Helizim"
     ],
-    "website": ""
+    "website": "https://www.saponia.hr/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Ариел",
     "aliases": [
       "Ariel"
     ],
-    "website": ""
+    "website": "https://www.ariel.co.uk/en-gb",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Ленор",
     "aliases": [
       "Lenor"
     ],
-    "website": ""
+    "website": "https://www.lenor.co.uk/en-gb",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Персил",
     "aliases": [
       "Persil"
     ],
-    "website": ""
+    "website": "https://www.persil.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Силан",
     "aliases": [
       "Silan"
     ],
-    "website": ""
+    "website": "https://www.henkel.rs/brendovi-i-poslovni-sektori/silan-670140",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Фери",
     "aliases": [
       "Fairy"
     ],
-    "website": ""
+    "website": "https://www.pg.co.uk/brands/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Сомат",
     "aliases": [
       "Somat"
     ],
-    "website": ""
+    "website": "https://www.somat.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Финиш",
     "aliases": [
       "Finish"
     ],
-    "website": ""
+    "website": "https://www.reckitt.com/brands/finish/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Доместос",
     "aliases": [
       "Domestos"
     ],
-    "website": ""
+    "website": "https://www.unilever.com/brands/home-care/domestos/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Дав",
     "aliases": [
       "Dove"
     ],
-    "website": ""
+    "website": "https://www.unilever.com/brands/beauty-wellbeing/dove/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Рексона",
     "aliases": [
       "Rexona"
     ],
-    "website": ""
+    "website": "https://www.unilever.com/brands/personal-care/rexona/",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Гарниер",
     "aliases": [
       "Garnier"
     ],
-    "website": ""
+    "website": "https://www.garnier.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Лореал",
     "aliases": [
       "L'Oréal"
     ],
-    "website": ""
+    "website": "https://www.loreal.com/en/adria-balkan/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Мејбелин",
     "aliases": [
       "Maybelline"
     ],
-    "website": ""
+    "website": "https://www.loreal.com/en/consumer-products-division/maybelline-new-york/",
+    "scope": "international",
+    "alternates": [
+      "https://www.dm.mk/marki/maybelline"
+    ],
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Макс Фактор",
@@ -1219,258 +1435,346 @@
     "aliases": [
       "Pantene"
     ],
-    "website": ""
+    "website": "https://pantene.com/en-us/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Жилет",
     "aliases": [
       "Gillette"
     ],
-    "website": ""
+    "website": "https://gillette.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Орал-Б",
     "aliases": [
       "Oral-B"
     ],
-    "website": ""
+    "website": "https://oralb.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Колгејт",
     "aliases": [
       "Colgate"
     ],
-    "website": ""
+    "website": "https://www.colgate.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Палмолив",
     "aliases": [
       "Palmolive"
     ],
-    "website": ""
+    "website": "https://www.colgatepalmolive.com/en-us/brands",
+    "scope": "international",
+    "sourceType": "publisher",
+    "paidSearch": false
   },
   {
     "name": "Еуцерин",
     "aliases": [
       "Eucerin"
     ],
-    "website": ""
+    "website": "https://int.eucerin.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Ла Рош Позе",
     "aliases": [
       "La Roche-Posay"
     ],
-    "website": ""
+    "website": "https://www.laroche-posay.rs/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Хенкел",
     "aliases": [
       "Henkel"
     ],
-    "website": ""
+    "website": "https://www.henkel.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Унилевер",
     "aliases": [
       "Unilever"
     ],
-    "website": ""
+    "website": "https://www.unilever.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Проктер и Гембл",
     "aliases": [
       "Procter & Gamble"
     ],
-    "website": ""
+    "website": "https://us.pg.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Бош",
     "aliases": [
       "Bosch"
     ],
-    "website": ""
+    "website": "https://bosch-promocii.mk/",
+    "scope": "local",
+    "alternates": [
+      "https://www.bosch-home.com/"
+    ],
+    "sourceType": "local-partner",
+    "paidSearch": false
   },
   {
     "name": "Горење",
     "aliases": [
       "Gorenje"
     ],
-    "website": ""
+    "website": "https://mk.gorenje.com/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Беко",
     "aliases": [
       "Beko"
     ],
-    "website": ""
+    "website": "https://www.beko.com/mk-mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Филипс",
     "aliases": [
       "Philips"
     ],
-    "website": ""
+    "website": "https://www.philips.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Хајсенс",
     "aliases": [
       "Hisense"
     ],
-    "website": ""
+    "website": "https://mk.hisense.com/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Тефал",
     "aliases": [
       "Tefal"
     ],
-    "website": ""
+    "website": "https://www.tefal.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "ЛГ Електроникс",
     "aliases": [
       "LG Electronics"
     ],
-    "website": ""
+    "website": "https://www.lgemk-promotions.com/",
+    "scope": "local",
+    "sourceType": "local-partner",
+    "paidSearch": false
   },
   {
     "name": "Хуавеј",
     "aliases": [
       "Huawei"
     ],
-    "website": ""
+    "website": "https://consumer.huawei.com/mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Хонор",
     "aliases": [
       "Honor"
     ],
-    "website": ""
+    "website": "https://www.honor.com/global/",
+    "scope": "international",
+    "alternates": [
+      "https://www.honor.com/global/support/warranty-policy/mk/"
+    ],
+    "paidSearch": false
   },
   {
     "name": "Леново",
     "aliases": [
       "Lenovo"
     ],
-    "website": ""
+    "website": "https://www.lenovo.com/mk/mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Асус",
     "aliases": [
       "ASUS"
     ],
-    "website": ""
+    "website": "https://www.asus.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Дел Технолоџис",
     "aliases": [
       "Dell Technologies"
     ],
-    "website": ""
+    "website": "https://www.dell.com/en-mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "ХП Македонија",
     "aliases": [
       "HP Macedonia"
     ],
-    "website": ""
+    "website": "https://www.hp.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Сони",
     "aliases": [
       "Sony"
     ],
-    "website": ""
+    "website": "https://www.sony.com.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Адидас",
     "aliases": [
       "Adidas"
     ],
-    "website": ""
+    "website": "https://www.adidas.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Најк",
     "aliases": [
       "Nike"
     ],
-    "website": ""
+    "website": "https://www.nike.com/retail/s/nike-shop-east-gate-mall",
+    "scope": "local",
+    "sourceType": "local-partner",
+    "paidSearch": false
   },
   {
     "name": "Пума",
     "aliases": [
       "Puma"
     ],
-    "website": ""
+    "website": "https://eu.puma.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Њу Баланс",
     "aliases": [
       "New Balance"
     ],
-    "website": ""
+    "website": "https://www.newbalance.com/",
+    "scope": "international",
+    "paidSearch": false
   },
   {
     "name": "Џамбо",
     "aliases": [
       "Jumbo"
     ],
-    "website": ""
+    "website": "https://vero.com.mk/mk/marketi/",
+    "scope": "local",
+    "alternates": [
+      "https://vero.com.mk/"
+    ],
+    "sourceType": "local-partner",
+    "paidSearch": false
   },
   {
     "name": "Синеплекс",
     "aliases": [
       "Cineplexx"
     ],
-    "website": ""
+    "website": "https://www.cineplexx.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Матица Македонска",
     "aliases": [
       "Matica Makedonska"
     ],
-    "website": ""
+    "website": "https://matica.com.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Кроација Лајф",
     "aliases": [
       "Croatia Life"
     ],
-    "website": ""
+    "website": "https://cro.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Триглав Осигурување",
     "aliases": [
       "Triglav Osiguruvanje"
     ],
-    "website": ""
+    "website": "https://www.triglav.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Сава Осигурување",
     "aliases": [
       "Sava Osiguruvanje"
     ],
-    "website": ""
+    "website": "https://mk.sava.insure/mk-mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Еуролинк",
     "aliases": [
       "Eurolink"
     ],
-    "website": ""
+    "website": "https://eurolink.com.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Иуте",
     "aliases": [
       "Iute"
     ],
-    "website": ""
+    "website": "https://iute.mk/",
+    "scope": "local",
+    "paidSearch": false
   },
   {
     "name": "Хип",
     "aliases": [
       "HiPP"
     ],
-    "website": ""
+    "website": "https://www.hipp.mk/",
+    "scope": "local",
+    "paidSearch": false
   }
 ]

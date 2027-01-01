@@ -9,10 +9,17 @@
     "entry": "Безготовинска трансакција со Mastercard од Стопанска банка. Проверете ги условите за учество и согласноста за контакт во официјалните правила.",
     "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
     "linkLabel": "Официјални правила",
-    "checked": "2026-12-26",
+    "checked": "2027-01-01",
     "banner": "banners/master-dobivka-2026.webp",
     "alsoListedAt": "https://nagradnaigra.net/promocija/master-dobivka-od-stopanska-banka-c1754adc",
-    "drawDate": "2027-01-15"
+    "drawDate": "2027-01-15",
+    "periodReview": {
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
+      "reviewed": "2027-01-01",
+      "section": "Член 3"
+    }
   },
   {
     "id": "max-factor-117",
@@ -24,7 +31,14 @@
     "entry": "Купување најмалку еден производ Max Factor во dm во Северна Македонија.",
     "url": "https://www.dm.mk/marki/max-factor/nagradna-igra-3282862",
     "linkLabel": "Официјална објава",
-    "checked": "2026-12-26"
+    "checked": "2027-01-01",
+    "periodReview": {
+      "start": "2026-02-01",
+      "end": "2026-03-08",
+      "url": "https://www.dm.mk/marki/max-factor/nagradna-igra-3282862",
+      "reviewed": "2027-01-01",
+      "section": "Период на траење на наградната игра"
+    }
   },
   {
     "id": "milka-xmas-2026",

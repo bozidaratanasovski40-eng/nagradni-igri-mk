@@ -1,0 +1,15 @@
+name: Publisher access audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sources.yml','source-audit/**']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow
+      - run: python3 source-audit/probe.py

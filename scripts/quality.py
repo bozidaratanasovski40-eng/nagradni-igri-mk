@@ -57,14 +57,25 @@ def audit(rows, games, reports=None):
         url=b.get('website')
         host=urlsplit(url).hostname if url else None
         job=(reports or {}).get(url)
-        status='paused' if b.get('paused') else 'search-only' if not url else 'unchecked'
-        if status=='unchecked':
-            if job is not None:
-                status='failed' if job.get('error') else 'checked'
-            elif host in days[0]['failed']:
-                status='last-domain-error'
-        coverage.append(dict(name=b['name'],website=url,status=status,
-                             errorDays=sum(host in d['failed'] for d in days)))
+        routes=[url,*b.get('alternates',[])] if url else []
+        tried=[r for r in routes if r in (reports or {})]
+        direct=[r for r in tried if not reports[r].get('error') and not reports[r].get('indexOnly')]
+        indexed=[r for r in tried if reports[r].get('fallback')=='publisher index' or reports[r].get('newsChecked')]
+        if b.get('paused'): status='paused'
+        elif not url: status='search-only'
+        elif not tried: status='unchecked'
+        elif url in direct: status='checked'
+        elif direct: status='alternate'
+        elif indexed: status='index-only'
+        else: status='failed'
+        record=dict(name=b['name'],website=url,status=status,
+                    scope=b.get('scope','existing'),sourceType=b.get('sourceType','brand'),
+                    errorDays=sum(host in d['failed'] for d in days))
+        if direct: record['reachable']=direct[0]
+        if indexed: record['indexCandidates']=sum(len(reports[r]['candidates']) for r in indexed)
+        if job and job.get('error'): record['primaryError']=job['error'][:120]
+        if job and job.get('indexError'): record['indexError']=job['indexError'][:120]
+        coverage.append(record)
     found={key(r['url']) for r in rows}
     missing=[g['id'] for g in games if not any(key(g[f]) in found for f in ('url','alsoListedAt','rulesUrl','rulesPage') if g.get(f))]
     result=dict(date=days[0]['date'],coverage=Counter(b['status'] for b in coverage),

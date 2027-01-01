@@ -4,7 +4,8 @@ from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
-from discover import check, TRUSTED, urlsplit
+from discover import check, TRUSTED, urlsplit, read_detail
+from reviewed_dates import explicit_dates, reviewed_state
 
 def compare(game, evidence):
     fields = ('start','end','endTime')
@@ -20,11 +21,21 @@ def audit(game):
     try:
         evidence = check(url)
         state = compare(game, evidence)
+        if state == 'unconfirmed' and not url.lower().endswith('.pdf'):
+            article,_,blocks=read_detail(url)
+            details=explicit_dates(getattr(article,'content',None) or blocks)
+            if details.get('end'):
+                evidence.update(details)
+                state=compare(game,evidence)
+            if details.get('ambiguousPeriod'):
+                state='conflict'
     except Exception:
         state, evidence = 'unavailable', {}
-    if state != 'deadline-match':
+    live=state
+    state=reviewed_state(game,live,today)
+    if state not in ('deadline-match','reviewed-archive'):
         print('::warning title=Campaign check::',game['id'],state)
-    return dict(url=url, date=today, state=state, observedEnd=evidence.get('end'))
+    return dict(url=url, date=today, state=state, automated=live, observedEnd=evidence.get('end'), reviewedEnd=game.get('periodReview',{}).get('end'))
 
 if __name__ == '__main__':
     today = datetime.now(ZoneInfo('Europe/Skopje')).date().isoformat()

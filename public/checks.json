@@ -2,43 +2,52 @@
   {
     "url": "https://stb.com.mk/naselenie/karticki/promocii/nagradna-igra-so-mastercard/",
     "date": "2027-01-01",
-    "state": "unconfirmed",
-    "observedEnd": null
+    "state": "reviewed-archive",
+    "observedEnd": null,
+    "automated": "unconfirmed",
+    "reviewedEnd": "2026-12-31"
   },
   {
     "url": "https://www.dm.mk/marki/max-factor/nagradna-igra-3282862",
     "date": "2027-01-01",
-    "state": "unconfirmed",
-    "observedEnd": null
+    "state": "reviewed-archive",
+    "observedEnd": null,
+    "automated": "unconfirmed",
+    "reviewedEnd": "2026-03-08"
   },
   {
     "url": "https://www.kolidfoods.com/uploads/pravilaxmas.pdf",
     "date": "2027-01-01",
     "state": "deadline-match",
-    "observedEnd": "2027-01-15"
+    "observedEnd": "2027-01-15",
+    "automated": "deadline-match"
   },
   {
     "url": "https://dobravoda.com.mk/island/",
     "date": "2027-01-01",
     "state": "deadline-match",
-    "observedEnd": "2027-02-07"
+    "observedEnd": "2027-02-07",
+    "automated": "deadline-match"
   },
   {
     "url": "https://dinevsnacks.com/vkusi-ja-srekjata/pravila/",
     "date": "2027-01-01",
     "state": "deadline-match",
-    "observedEnd": "2027-03-01"
+    "observedEnd": "2027-03-01",
+    "automated": "deadline-match"
   },
   {
     "url": "https://www.maggi.mk/statija/srce-do-pobeda-zaedno-vo-germanija/",
     "date": "2027-01-01",
     "state": "deadline-match",
-    "observedEnd": "2027-01-07"
+    "observedEnd": "2027-01-07",
+    "automated": "deadline-match"
   },
   {
     "url": "https://tikves.com.mk/наградна-игра/",
     "date": "2027-01-01",
     "state": "deadline-match",
-    "observedEnd": "2027-03-15"
+    "observedEnd": "2027-03-15",
+    "automated": "deadline-match"
   }
 ]
