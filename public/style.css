@@ -111,3 +111,4 @@ nav button[aria-pressed=true] span{background:#ffffff26}
   .search input::placeholder{color:#bbbcd3}
 }
 .ticket .game-tools a:not([target]){color:var(--muted);font-weight:600}
+.ticket .sources a.secondary{color:var(--muted);min-height:44px;font-size:14px;text-underline-offset:3px}

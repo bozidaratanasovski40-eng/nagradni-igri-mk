@@ -289,18 +289,26 @@ def check(url):
                    "како да учествувате":"entry","nagrade":"prize","награди":"prize"}.get(label.strip(" ?:").lower())
             if field and 10<len(value)<1000: result[field]=value
         dates=period([heading]+blocks)
-        if dates: return {**result,**dates,"dateSource":url}
+        if dates:
+            result.update(dates,dateSource=url)
+            # A rules attachment may give a more precise closing time.
+            if not rules or dates.get("endTime"): return result
         if not article: return result
         if not (PROMO.search(heading+" "+unquote(urlsplit(url).path)) or "/prize_game/" in url): return result
         attachments = sorted(rules, key=lambda u: not urlsplit(u).path.lower().endswith(".pdf"))
         for rule in attachments[:2]:
             try:
                 _, _, rule_blocks = read_detail(rule)
-                dates = period(rule_blocks)
+                rule_dates = period(rule_blocks)
+                if not rule_dates: continue
                 if dates:
-                    return {**result, **dates, "dateSource": rule}
+                    if rule_dates.get("end") != dates.get("end"): continue
+                    if dates.get("start") and rule_dates.get("start") not in (None,dates["start"]): continue
+                    if not rule_dates.get("endTime"): continue
+                return {**result, **rule_dates, "dateSource": rule}
             except (*ERRORS, subprocess.SubprocessError):
                 continue
+        if dates: return result
         for image, alt in list(article.images.items())[:2]:
             try:
                 dates = period([alt])

@@ -25,3 +25,9 @@ for(const [list,key] of [[reviewed,'id'],[leads,'url']]){
   }
 }
 console.log({brands:brands.length,reviewed:reviewed.length,leads:leads.length});
+
+import {rulesDocument} from '../public/search.mjs';
+assert.ok(rulesDocument({pageTitle:'Правила за наградна игра'}));
+assert.ok(rulesDocument({url:'https://example.mk/Pravila-na-igra.pdf'}));
+assert.ok(!rulesDocument({title:'Купи, наздрави, освои!'}));
+assert.ok(!rulesDocument({kind:'result',title:'Правила и добитници'}));

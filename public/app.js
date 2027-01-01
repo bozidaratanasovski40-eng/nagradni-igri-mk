@@ -1,4 +1,4 @@
-import {matches,category} from './search.mjs';
+import {matches,category,rulesDocument} from './search.mjs';
 let brands=[];
 const $ = selector => document.querySelector(selector);
 const localDay = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Skopje',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -73,7 +73,16 @@ function discoveryText(game, group) {
 }
 
 function catalogue() {
-  const known=new Set(games.flatMap(g=>[key(g.url),key(g.alsoListedAt)]));
+  const known=new Set();
+  let migrated=false;
+  for(const g of games){
+    for(const url of [g.url,g.alsoListedAt,g.rulesPage,g.rulesUrl].filter(Boolean)){
+      known.add(key(url));
+      if(saved.delete(url)){saved.add(g.id);migrated=true;}
+    }
+  }
+  if(migrated)try{localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));}catch{}
+  const today=localDay.format(new Date());
   const urls = new Set(discoveries.map(item => item.url));
   const leads=discoveries.filter(item=>{
     if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;
@@ -82,7 +91,10 @@ function catalogue() {
     if (item.source === 'news.google.com' && !/македонија|скопје|north macedonia|skopje|maqedoni|\.mk\b|наградна игра/i.test(item.title)) return false;
     const local = item.url.replace('pivaraskopje.com.mk/en/prize_game/', 'pivaraskopje.com.mk/prize_game/');
     if (item.url !== local && urls.has(local) && !saved.has(item.url)) return false;
-    return saved.has(item.url) || item.kind==='result' || !known.has(key(item.url));
+    if(item.kind==='result') return true;
+    if(known.has(key(item.url))) return false;
+    if(rulesDocument(item) && item.end>=today) return false;
+    return true;
   });
   return [...games,...leads.map(item=>({
     ...item, id:item.url, brand:item.source,
@@ -257,7 +269,13 @@ function render() {
     const link = card.querySelector('a');
     link.href = game.url;
     link.textContent = game.linkLabel;
-    if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
+    if(game.rulesUrl && /^https:\/\//.test(game.rulesUrl)){
+      const rules=link.cloneNode(false);
+      rules.href=game.rulesUrl;
+      rules.textContent='Официјални правила (PDF)';
+      rules.className='secondary';
+      link.after(rules);
+    }else if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
       const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
     }
     const reminder=actions(article,game,today,group);

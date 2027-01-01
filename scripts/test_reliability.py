@@ -78,3 +78,16 @@ class Reliability(unittest.TestCase):
         with patch("media.recognize",return_value="scanned") as recognize:
             self.assertEqual(media.pdf_blocks(b""),["A"*80,"scanned"])
             recognize.assert_called_once()
+
+    @patch("discover.read_detail")
+    def test_rules_time_only_for_matching_period(self,read):
+        from types import SimpleNamespace
+        page="https://tikves.com.mk/nagradna-igra/"
+        rule=page+"rules.pdf"
+        article=SimpleNamespace(heading="Наградна игра",images={})
+        for year in ("2027","2028"):
+            read.side_effect=[(article,[rule],["Наградната игра трае од 15.12.2026 до 15.03.2027."]),
+                              (None,[],["Наградната игра трае од 15.12.2026 до 15.03."+year+" година до 23:59:59 часот."])]
+            result=discover.check(page)
+            self.assertEqual(result['end'],'2027-03-15')
+            self.assertEqual(result['dateSource'],rule if year=="2027" else page)

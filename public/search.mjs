@@ -25,3 +25,11 @@ function category(item,today,clock) {
 }
 
 export {matches,category};
+
+export function rulesDocument(item) {
+  if(item.kind==='result')return false;
+  const prefix=/^[\s„“"«]*(?:(?:официјални|oficijalni|official)\s+)?(?:правила(?:та)?|pravila|правилник|pravilnik|rules|terms and conditions)(?![\p{L}])/iu;
+  let path='';
+  try{path=decodeURIComponent(new URL(item.url).pathname).split('/').filter(Boolean).pop()||''}catch{}
+  return [item.pageTitle,item.title,path.replace(/[-_]+/g,' ')].some(value=>value && prefix.test(value));
+}
