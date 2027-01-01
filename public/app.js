@@ -102,7 +102,14 @@ function catalogue() {
   if(migrated)try{localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));}catch{}
   const today=localDay.format(new Date());
   const urls = new Set(discoveries.map(item => item.url));
-  const targets=new Set([...games.map(g=>g.id),...urls]);
+  const archives=new Map();
+  for(const row of discoveries){
+    const g=row.archiveGame;
+    if(g?.archived&&g.id===row.relatedTo&&/^https:\/\//.test(g.url)&&!games.some(x=>x.id===g.id)){
+      archives.set(g.id,{...g,linkLabel:tr('Извор за играта','Burimi i lojës')});
+    }
+  }
+  const targets=new Set([...games.map(g=>g.id),...archives.keys(),...urls]);
   const leads=discoveries.filter(item=>{
     if(item.duplicateOf && targets.has(item.duplicateOf) && !saved.has(item.url))return false;
     if(item.documentType==='rules' && targets.has(item.relatedTo) && !saved.has(item.url))return false;
@@ -117,7 +124,7 @@ function catalogue() {
     if(rulesDocument(item) && item.end>=today) return false;
     return true;
   });
-  return [...games,...leads.map(item=>({
+  return [...games,...archives.values(),...leads.map(item=>({
     ...item, id:item.url, brand:item.source,
     title:discoveryTitle(item),
     isLead:true, linkLabel:'Отвори ја објавата'
@@ -338,7 +345,14 @@ function render() {
     }else if(game.dateSource && /^https:\/\//.test(game.dateSource) && game.dateSource!==game.url) {
       const proof=link.cloneNode(false);proof.href=game.dateSource;proof.textContent='Извор на рокот';proof.className='secondary';link.after(proof);
     }
-    const attachments=discoveries.filter(row=>row.relatedTo===game.id && ['rules','winner'].includes(row.documentType));
+    const attachments=discoveries.filter(row=>!row.duplicateOf&&row.relatedTo===game.id && ['rules','winner'].includes(row.documentType))
+      .sort((a,b)=>(a.drawNumber||0)-(b.drawNumber||0));
+    const parent=group==='winners'&&all.find(x=>x.id===game.relatedTo);
+    if(parent){
+      const a=document.createElement('a');a.className='secondary campaign-link';a.href=route(parent);
+      a.textContent=tr('Види ја играта · ','Shiko lojën · ')+parent.title;
+      card.querySelector('.sources').append(a);
+    }
     const linked=new Set([game.url,game.rulesUrl,game.rulesPage,game.dateSource]);
     for(const row of attachments){
       const url=row.documentType==='rules' && /\.pdf$/i.test(row.dateSource||'')?row.dateSource:row.url;
@@ -346,7 +360,7 @@ function render() {
       linked.add(url);
       const a=link.cloneNode(false);
       a.className='secondary';a.href=url;
-      a.textContent=row.documentType==='winner'?discoveryTitle(row):'Правила за учество';
+      a.textContent=row.documentType==='winner'?(row.drawNumber?tr('Добитници · Коло ','Fituesit · Raundi ')+row.drawNumber:discoveryTitle(row)):'Правила за учество';
       card.querySelector('.sources').append(a);
     }
     const reminder=actions(article,game,today,group);

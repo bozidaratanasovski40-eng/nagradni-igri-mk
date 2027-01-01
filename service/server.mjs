@@ -24,7 +24,7 @@ await query('CREATE TABLE IF NOT EXISTS deliveries(endpoint TEXT, campaign TEXT,
 const names=['campaigns','discoveries','brands','logos','draws'];
 const read=name=>JSON.parse(readFileSync('public/'+name+'.json'));
 const games=read('campaigns');
-const index=new Map([...games,...read('discoveries')].map(g=>[g.id||g.url,g.title]));
+const index=new Map([...games,...read('discoveries'),...read('discoveries').flatMap(g=>g.archiveGame?[g.archiveGame]:[])].map(g=>[g.id||g.url,g.title]));
 const previous=await query("SELECT body FROM feeds WHERE name='campaigns'");
 await query('BEGIN');
 for(const name of names)await query('INSERT INTO feeds VALUES($1,$2) ON CONFLICT(name) DO UPDATE SET body=excluded.body',name,JSON.stringify(read(name)));

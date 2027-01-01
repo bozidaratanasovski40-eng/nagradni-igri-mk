@@ -67,7 +67,7 @@ function update(){
      if(personal(g.relatedTo)||follows(g))add('winner',g.firstSeen||g.url);
      continue;
    }
-   if(follows(g)&&(!g.end||g.end>=today())&&(!g.start||g.start<=today()))add('brand',g.firstSeen||g.start||'');
+   if(!g.archived&&follows(g)&&(!g.end||g.end>=today())&&(!g.start||g.start<=today()))add('brand',g.firstSeen||g.start||'');
    if(personal(g.id)&&soon(g))add('end',g.end);
    if(personal(g.id)&&g.drawDate&&soon({end:g.drawDate,endTime:g.drawTime}))add('draw',g.drawDate);
  }

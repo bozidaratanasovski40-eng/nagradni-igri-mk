@@ -27,7 +27,7 @@ def attach(rows):
     from urllib.parse import urlsplit
     for row in rows:
         row.pop('winnerHashes', None)
-        if row.get('kind')!='result' or not row.get('relatedTo'):
+        if row.get('kind')!='result' or row.get('duplicateOf') or not row.get('relatedTo'):
             continue
         url=row['url']
         if urlsplit(url).hostname not in TRUSTED:

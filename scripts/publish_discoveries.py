@@ -31,6 +31,8 @@ for source, report in reports.items():
         details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateMethod","dateExcerpt","pageTitle") if meta.get(key)}
         if meta.get("check")=="unavailable":
             details.update({k:previous[k] for k in ("prize","entry","start","end","rounds","endTime","dateSource","dateMethod","dateExcerpt","pageTitle") if k in previous})
+        if meta.get('kind')=='result' and meta.get('campaignLinks'):
+            details['campaignLinks']=meta['campaignLinks']
         entries[url] = {**details, **artwork, "url": url, "title": title, "source": parts.hostname, "foundVia": sources,
                         "channel": meta.get("channel", "website"), "check": meta.get("check", "unconfirmed"),
                         "kind": meta.get("kind", "announcement"), "lastSeen": date.today().isoformat()}
@@ -59,7 +61,9 @@ for item in entries.values():
     fill_title_period(item, item.get("title"), item.get("pageTitle"))
     item["confidence"]=evidence(item,publishers)
 enrich(list(entries.values()),json.loads(Path("public/campaigns.json").read_text()))
+from winner_match import reconcile
 from winner_codes import attach
-attach(entries.values())
 output = sorted(entries.values(), key=lambda item: (item["source"], item["title"], item["url"]))
+reconcile(output,json.loads(Path("public/campaigns.json").read_text()))
+attach(output)
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

@@ -108,7 +108,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "evropa-scooter-2024",
+      "title": "Во Европа дојди, со скутер во авантура појди!",
+      "brand": "Европа",
+      "archived": true,
+      "url": "https://evropa.com.mk/index.php/en/node/199",
+      "linkLabel": "Извор за играта",
+      "start": "2024-05-15",
+      "end": "2024-09-02"
+    },
+    "relatedTo": "evropa-scooter-2024"
   },
   {
     "pageTitle": "Наградна игра “Во Европа дојди, со скутер во авантура појди!” - Добитници од првото извлекување на 26.06.2024 год. | Evropa",
@@ -123,7 +135,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "evropa-scooter-2024",
+      "title": "Во Европа дојди, со скутер во авантура појди!",
+      "brand": "Европа",
+      "archived": true,
+      "url": "https://evropa.com.mk/index.php/en/node/199",
+      "linkLabel": "Извор за играта",
+      "start": "2024-05-15",
+      "end": "2024-09-02"
+    },
+    "relatedTo": "evropa-scooter-2024"
   },
   {
     "start": "2026-05-21",
@@ -644,21 +668,6 @@
     "documentType": "campaign"
   },
   {
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWFpvcmFOODZCaEY2VElSRmNwbjVNT3RWRmZQd2JuU0RzaWl6SjE4bEs0RmVVQkV2bG52VnhzdDBiN0NHUmJwSTcyTzdoM3JkVXR6RTFjWVRZU3QycFV1OERxazVkTXVxazRLdXNwam5yVXRMVDhHS1g5anVkdzB4eDZmYnh1TWhSWTFVS1RLLUxZVHBOZjE3VDgzTDFORlo0Yk9yY0JhQUZlaDJsZV8yMlBkRjBfYTYydWc5RjBLSGhzVHZGNGhFVWthSlVuQlFBRkZYU0JSZlIxZ25ERkU3VDFIR2U?oc=5",
-    "title": "Magic Chess: Go Go. . 🎁 S8 Lucky Draw Giveaway - Vol. 1 1X Draw Daily! 3 consecutive days, giving away Diamonds daily! 🔥 Event Duration: 11/16 – 11/20 Today's Event: 1. Share a screenshot of your first time activating FAIRY TAIL Synergy. 2. Share a screenshot of your first time activating max-count FAIRY TAIL Synergy. 🎯 How to Participate: 1️⃣ Follow @Magic Chess: Go Go 2️⃣ Like and share the draw event post for the day 3️⃣ Complete the tasks listed in \"Today's Event\" in the comments ⚡ Rewards: ✅ 8 daily winners will receive 888 Diamonds each. 📅 Draw Schedule: 1. All winners will be officially drawn and announced on 11/25. 2. Each player can only win once during the event. 3. All prizes will be distributed in November. 🎯 Important Reminder: This draw is only valid on the MCGG Global Facebook accounts @Magic Chess: Go Go. Following, liking, commenting, and sharing are all required. Rewards are MCGG Diamonds. Winners' eligibility will be re-verified. Each winning player can only receive - Facebook",
-    "source": "news.google.com",
-    "foundVia": [
-      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
-    ],
-    "channel": "Google News",
-    "check": "unconfirmed",
-    "kind": "result",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": null,
-    "documentType": "winner"
-  },
-  {
     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbHB1Mk5FTGluWDBzQWltcWxNQWJaOEFjWTZiU1RNY19mMVdwa2lGUnhFMU5aT29peG4yV194M1ZIclRQS3NKaGh4dUZfUHVsaFpIWEIyZC1pYnBYckw1UFRoMVBsZXpVUF9WWFh1cWNUdmR2RlZvUnR0TlZTU0hjVVJMelBqenVNVWpoWXNhMzBKaVdEZHRuRXAwYkVGbERFaHA4d2NJWll3QmZDeHRBQ2ZMektMYTdjRXhZUzlQWUtiOEllcEpVTmJFRm1OMzZKUkJ0eU5rclJ0LUVldThIbg?oc=5",
     "title": "Stuff The Trailer Toy Drive Toy Giveaway Day: December 19, 2026 10:00 AM – 12:30 PM Macedonia New Life Church 2004 Rock Quarry Rd, Raleigh, NC We need toy donations. 📍 Drop-off locations: Toy Drop-off Locations: Macedonia New Life Church 2004 Rock Quarry Raleigh, NC Jermaine Cherry Qwik Pack & Ship-Knightdale 4033 Village Park Drive Knightdale, NC Shauna McCutcheon Orchid Garden Senior Care 500 Benson Rd. Suite #134 Garner, NC Badu Lounge 520 B Third St. Ayden, NC Marine Toys for Tots Foundation 🌳 #RootedMacLife26 #fyp - Facebook",
     "source": "news.google.com",
@@ -710,51 +719,6 @@
       "signals": {}
     },
     "documentType": "campaign"
-  },
-  {
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOHZyWFVJT2V5b2ltVkg1WmZqOHZMMEtmZkpLNjhzMjFjOU03VFJtRFdTYnduMXlIMERsMkM5cXNIM0oyMVRqMzhnZ0tZakF2Rm9Cb1BVMEY2QU5LczhJMC1feFdvMjJJUURzN29oeDRtYVZJWm5nSWZmdk1FTzhabzlMbk5PaFU2RWNFMDFsUzRTSW1NZnZKNVF1T1B6aWpZM3RTTTZHNFZTVmVqMXVPTnBMN2poeWlPa2x0dmpjR2Y1aGtJVXFOMXJsdkZ1LXpSYVZVWjMtVXAzVXZVaXc?oc=5",
-    "title": "[GIVEAWAY | NEW AT WATSONS | SUNPLAY] GIVEAWAY ALERT! 10 LUCKY WINNERS AWAIT!* 💗 Ready to glow with the NEW SUNPLAY Sarafit UV Tinted Sunscreen SPF50+ PA++++? ☀️✨ Meet your new beauty essential for an AIRY + TINT finish, powered by 10 UV filters* + 10 skincare ingredients for sun protection with a touch of tint! 🌸💕 🎁 HOW TO JOIN THE GIVEAWAY: 1️⃣ Follow @‌sunplaymalaysia and @‌watsonsmy 2️⃣ Like this post ❤️ 3️⃣ Comment below: “Why do you want to try the NEW SUNPLAY Sarafit UV Tinted Sunscreen?” 💗 4️⃣ Tag 2 friends who love a flawless, effortless glow! ✨ 💌 Bonus: Share this post to your IG Story and tag us for an extra chance to win! 📅 Giveaway ends: 21 Nov 2026 🎉 10 lucky winners will stand a chance to win the NEW SUNPLAY Sarafit UV Tinted Sunscreen!* *Terms & Conditions apply. While stocks last. #SunplayMY #SunplayUVTinted #SarafitTintedSunscreen #MeTime #WatsonsGiveaway #ASWatson185 #NewAtWatsons - Facebook",
-    "source": "news.google.com",
-    "foundVia": [
-      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
-    ],
-    "channel": "Google News",
-    "check": "unconfirmed",
-    "kind": "result",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": null,
-    "documentType": "winner"
-  },
-  {
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSFowUnZqbG9naXY4M09kZFljODdGenpCcVBzSmpwRVFHM2kzYjhLbHFKbDl0UGozcGZDZzNaa21Pbk5xekJSNV9qY2FoM1NrV3dfQzZSeDlvSmJKdDdTMDFaWFI2cDlodE9oSG5ManNCakxiUGp3V2NGSkJPT1NhWE5QZUctdVlieGN0Z1d1aFZMcllVN1Y4S1NhdmVHQU4xeloya2w1T1VxOG41NHc3aWI4elZjUW0wRnQzYUhCNHFjV1NvdW5mQXNIV1pHdEFLX0hJNUdB?oc=5",
-    "title": "[𝗚𝗥𝗔𝗡𝗗 𝗢𝗣𝗘𝗡𝗜𝗡𝗚 𝗚𝗜𝗩𝗘𝗔𝗪𝗔𝗬 🎁] Double the openings, double the excitement! 🤩 CHAGEE is bringing more tea moments to your neighbourhood with the Grand Opening of CHAGEE Horizon Mall and CHAGEE Coalfields Retail Park from 12 to 13 December 2026! Get ready for the return of Big Big Cup Tear & Win, an exclusive Buy 1 Free 1 deal and exciting rewards waiting to be uncovered. ✨ And because good things are better shared, we're giving away 6 FREE Milk Tea Vouchers to kick-start the celebration! How to join: 1️⃣ Follow @my.chagee and like this post. 2️⃣ Share this post to your IG Story with #CHAGEEMY and #CHAGEEGrandOpening. 3️⃣ Comment: \"I want to drink #CHAGEE with @...\" and tag your tea buddy. Make sure your profile is set to public so we can view your entry. Terms & Conditions: - Giveaway is open to @my.chagee followers only. - Six winners will be announced in the comments on 11 December 2026. - Winners will receive a DM with voucher redemption details. - Vouchers are redeemable from 14 t - Facebook",
-    "source": "news.google.com",
-    "foundVia": [
-      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
-    ],
-    "channel": "Google News",
-    "check": "unconfirmed",
-    "kind": "result",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": null,
-    "documentType": "winner"
-  },
-  {
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc2VaYjE2Z21mX1lmd3EyOXNNZTE5ZXhoT1UxMXl2N1pNYmRuWmx5Z3JzdXBVa0ZCYVl6TG9uMTFRbDR0TGxva0R0ejRXRnJya2ZUYWtSVVRNd1ZPd2taYk5ZbVA3c3FCcmZuMFoyaUl6QlMyV1VoRlg0RmFNd2V5YUJIeDdPUjJ5QTRMSVdxUmdQQ1N5N3g3YnlUSjhhRlY2eVRaZkFyZVplLU0wekhrSHI2LWg3eHJGSUd6djI3MFl5NlhKSnR5aERQZ0oxYm8xQnlpeQ?oc=5",
-    "title": "🌴GameSir G7 Pro Sunset BLVD / Ocean Breeze Giveaway🌆 Some places never really leave your mind. And it feels like we're about to head back to one of them. To celebrate our long-awaited return to Vice City and another chance to soak in those tropical sunsets, we're giving away GameSir G7 Pro Sunset BLVD / Ocean Breeze. See you there! 🌅 Prize (2 Winners): 1x G7 Pro Sunset BLVD 1x G7 Pro Ocean Breeze ✅How to Enter: 💽Follow GameSir ❤️Like this post 📡Repost Congratulations!🔥 winner here: Darlinx Lingga Eka Cawan Kentang Please DM us for further instruction！=) - Facebook",
-    "source": "news.google.com",
-    "foundVia": [
-      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
-    ],
-    "channel": "Google News",
-    "check": "unconfirmed",
-    "kind": "result",
-    "lastSeen": "2027-01-01",
-    "firstSeen": "2027-01-01",
-    "confidence": null,
-    "documentType": "winner"
   },
   {
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
@@ -839,7 +803,20 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "moretti-2023",
+      "title": "Донеси ја Италија во твојот дом · Birra Moretti",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-dizajnirani-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-04-10",
+      "end": "2023-06-04"
+    },
+    "relatedTo": "moretti-2023",
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/birra-moretti-nagradna-igra-i-dobitnici/"
   },
   {
     "pageTitle": "Birra Moretti наградна игра и добитници",
@@ -856,7 +833,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "moretti-2023",
+      "title": "Донеси ја Италија во твојот дом · Birra Moretti",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-dizajnirani-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-04-10",
+      "end": "2023-06-04"
+    },
+    "relatedTo": "moretti-2023"
   },
   {
     "prize": "Потребни податоци за подигање на наградите се: ‐ име и презиме ‐ телефонски број ‐ е-пошта/ е-маил адреса ‐ Техномаркет локација каде сака да ја подигне наградата ‐ единствен код на наградата",
@@ -944,7 +933,20 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "monster-2023",
+      "title": "Monster · 2023",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/ofici%D1%98alni-pravila-za-ni_monster_07.6-30.7.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-06-07",
+      "end": "2023-07-30"
+    },
+    "relatedTo": "monster-2023",
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/monster-nagradna-igra-i-dobitnici/"
   },
   {
     "start": "2023-06-07",
@@ -966,7 +968,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "monster-2023",
+      "title": "Monster · 2023",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/ofici%D1%98alni-pravila-za-ni_monster_07.6-30.7.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-06-07",
+      "end": "2023-07-30"
+    },
+    "relatedTo": "monster-2023"
   },
   {
     "pageTitle": "Освежи се и освој вредни награди",
@@ -1029,7 +1043,20 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "yamaha-mt03-2025",
+      "title": "Освој уникатен Monster Energy Yamaha MT–03 мотор",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2025-03-03",
+      "end": "2025-04-24"
+    },
+    "relatedTo": "yamaha-mt03-2025",
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/"
   },
   {
     "pageTitle": "Освој уникатен Monster Energy Yamaha MT–03 мотор, наградна игра и добитници",
@@ -1046,7 +1073,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "yamaha-mt03-2025",
+      "title": "Освој уникатен Monster Energy Yamaha MT–03 мотор",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2025-03-03",
+      "end": "2025-04-24"
+    },
+    "relatedTo": "yamaha-mt03-2025"
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -1063,7 +1102,18 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "yamaha-2024",
+      "title": "Освој уникатен Yamaha мотор · 2024",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/pravila-za-organizira%D1%9Ae-na-nagradna-igra-monster-2024.pdf",
+      "linkLabel": "Извор за играта"
+    },
+    "relatedTo": "yamaha-2024",
+    "duplicateOf": "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-yamaha-motor-nagradna-igra-i-dobitnici/"
   },
   {
     "pageTitle": "Освој уникатен Yamaha мотор, наградна игра и добитници",
@@ -1080,7 +1130,17 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "yamaha-2024",
+      "title": "Освој уникатен Yamaha мотор · 2024",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/pravila-za-organizira%D1%9Ae-na-nagradna-igra-monster-2024.pdf",
+      "linkLabel": "Извор за играта"
+    },
+    "relatedTo": "yamaha-2024"
   },
   {
     "pageTitle": "Правила за наградната игра „За сите навивачи“",
@@ -1319,6 +1379,7 @@
     "lastSeen": "2027-01-01",
     "confidence": null,
     "documentType": "winner",
+    "matchReason": "reviewed",
     "relatedTo": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba"
   },
   {
@@ -1337,7 +1398,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "kras-2026",
+      "title": "Награди се и заслади се со Краш",
+      "brand": "Рамстор · Краш",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-30",
+      "end": "2026-11-25"
+    },
+    "relatedTo": "kras-2026"
   },
   {
     "start": "2026-05-14",
@@ -1356,7 +1429,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "unilever-2026",
+      "title": "Пролет со Унилевер",
+      "brand": "Рамстор · Унилевер",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-05-14",
+      "end": "2026-06-14"
+    },
+    "relatedTo": "unilever-2026"
   },
   {
     "url": "https://ramstore.com.mk/wp-content/uploads/2026/11/so-nivea-i-ramstor-do-podaroczi-za-naјloјalnite-potroshuvachi-od-01.pdf",
@@ -1371,7 +1456,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "nivea-2026",
+      "title": "Месец на Нивеа",
+      "brand": "Рамстор · Нивеа",
+      "archived": true,
+      "url": "https://ramstore.com.mk/wp-content/uploads/2026/09/pravila-za-ni-so-pechat-od-mf.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-01",
+      "end": "2026-11-18"
+    },
+    "relatedTo": "nivea-2026"
   },
   {
     "start": "2026-07-28",
@@ -1470,7 +1567,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "hell-2026",
+      "title": "Hell · Најлојални купувачи",
+      "brand": "Рамстор · Hell",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-05-15",
+      "end": "2026-07-01"
+    },
+    "relatedTo": "hell-2026"
   },
   {
     "start": "2026-10-01",
@@ -1570,7 +1679,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 2,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "pageTitle": "Добитници од четвртото извлекување од наградната игра „Мастерплан“",
@@ -1587,7 +1699,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 4,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "entry": "Рокот за исплата на наградите изнесува 60 дена од денот на извлекувањето. Исплатата ќе се реализира на трансакциска сметка на добитникот.",
@@ -1627,23 +1742,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
-  },
-  {
-    "pageTitle": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
-    "firstSeen": "2027-01-01",
-    "url": "https://stb.com.mk/novosti/dobitnici-na-grantovi-sonmen-vol8/",
-    "title": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8",
-    "source": "stb.com.mk",
-    "foundVia": [
-      "https://stb.com.mk/"
-    ],
-    "channel": "publisher profile",
-    "check": "unconfirmed",
-    "kind": "result",
-    "lastSeen": "2027-01-01",
-    "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 1,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "pageTitle": "Соопштение за добитници од петтото извлекување на наградната игра со Mastercard",
@@ -1660,7 +1762,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 5,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "pageTitle": "Соопштение за добитници од шестото извлекување на наградната игра со Mastercard",
@@ -1677,7 +1782,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 6,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "pageTitle": "Трето коло добитници од големата наградна игра со Mastercard",
@@ -1694,7 +1802,10 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "drawNumber": 3,
+    "relatedTo": "master-dobivka-2026"
   },
   {
     "pageTitle": "Заврши наградно доделување на шест iPhone 16 PRO MAX од Телекабел",
@@ -1916,7 +2027,19 @@
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
-    "documentType": "winner"
+    "documentType": "winner",
+    "matchReason": "reviewed",
+    "archiveGame": {
+      "id": "stobi-2026",
+      "title": "Крцкај си награди · Стоби Флипс и Чоко Стоби",
+      "brand": "Витаминка",
+      "archived": true,
+      "url": "https://krckajsinagradi.mk/wp-content/uploads/2026/10/Oficijalni-pravila-na-nagradna-igra-06.10.2026.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-28",
+      "end": "2026-12-13"
+    },
+    "relatedTo": "stobi-2026"
   },
   {
     "pageTitle": "VIVA",

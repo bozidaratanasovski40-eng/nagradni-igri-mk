@@ -1,0 +1,218 @@
+{
+  "archive": {
+    "evropa-scooter-2024": {
+      "id": "evropa-scooter-2024",
+      "title": "Во Европа дојди, со скутер во авантура појди!",
+      "brand": "Европа",
+      "archived": true,
+      "url": "https://evropa.com.mk/index.php/en/node/199",
+      "linkLabel": "Извор за играта",
+      "start": "2024-05-15",
+      "end": "2024-09-02"
+    },
+    "moretti-2023": {
+      "id": "moretti-2023",
+      "title": "Донеси ја Италија во твојот дом · Birra Moretti",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/birra-moretti-dizajnirani-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-04-10",
+      "end": "2023-06-04"
+    },
+    "monster-2023": {
+      "id": "monster-2023",
+      "title": "Monster · 2023",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/ofici%D1%98alni-pravila-za-ni_monster_07.6-30.7.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2023-06-07",
+      "end": "2023-07-30"
+    },
+    "yamaha-mt03-2025": {
+      "id": "yamaha-mt03-2025",
+      "title": "Освој уникатен Monster Energy Yamaha MT–03 мотор",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2025-03-03",
+      "end": "2025-04-24"
+    },
+    "yamaha-2024": {
+      "id": "yamaha-2024",
+      "title": "Освој уникатен Yamaha мотор · 2024",
+      "brand": "Пивара Скопје",
+      "archived": true,
+      "url": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/pravila-za-organizira%D1%9Ae-na-nagradna-igra-monster-2024.pdf",
+      "linkLabel": "Извор за играта"
+    },
+    "kras-2026": {
+      "id": "kras-2026",
+      "title": "Награди се и заслади се со Краш",
+      "brand": "Рамстор · Краш",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-30",
+      "end": "2026-11-25"
+    },
+    "unilever-2026": {
+      "id": "unilever-2026",
+      "title": "Пролет со Унилевер",
+      "brand": "Рамстор · Унилевер",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-05-14",
+      "end": "2026-06-14"
+    },
+    "nivea-2026": {
+      "id": "nivea-2026",
+      "title": "Месец на Нивеа",
+      "brand": "Рамстор · Нивеа",
+      "archived": true,
+      "url": "https://ramstore.com.mk/wp-content/uploads/2026/09/pravila-za-ni-so-pechat-od-mf.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-01",
+      "end": "2026-11-18"
+    },
+    "hell-2026": {
+      "id": "hell-2026",
+      "title": "Hell · Најлојални купувачи",
+      "brand": "Рамстор · Hell",
+      "archived": true,
+      "url": "https://ramstore.com.mk/category/nagradni-igri/",
+      "linkLabel": "Извор за играта",
+      "start": "2026-05-15",
+      "end": "2026-07-01"
+    },
+    "stobi-2026": {
+      "id": "stobi-2026",
+      "title": "Крцкај си награди · Стоби Флипс и Чоко Стоби",
+      "brand": "Витаминка",
+      "archived": true,
+      "url": "https://krckajsinagradi.mk/wp-content/uploads/2026/10/Oficijalni-pravila-na-nagradna-igra-06.10.2026.pdf",
+      "linkLabel": "Извор за играта",
+      "start": "2026-10-28",
+      "end": "2026-12-13"
+    }
+  },
+  "review": {
+    "https://evropa.com.mk/mk/nagradna-igra-na-ad-evropa-skopje-vo-evropa-dojdi-so-skuter-vo-avantura-pojdi-dobitnici-od-vtoro": {
+      "campaign": "evropa-scooter-2024",
+      "title": "Наградна игра на АД Европа Скопје “Во Европа дојди, со скутер во авантура појди!” - добитници од второ извлекување на 07.08.2024"
+    },
+    "https://evropa.com.mk/index.php/mk/nagradna-igra-vo-evropa-dojdi-so-skuter-vo-avantura-pojdi-dobitnici-od-prvoto-izvlekuvane-na": {
+      "campaign": "evropa-scooter-2024",
+      "title": "Наградна игра “Во Европа дојди, со скутер во авантура појди!” - Добитници од првото извлекување на 26.06.2024 год."
+    },
+    "https://pivaraskopje.com.mk/en/prize_game/birra-moretti-nagradna-igra-i-dobitnici/": {
+      "campaign": "moretti-2023",
+      "title": "birra moretti nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/prize_game/birra-moretti-nagradna-igra-i-dobitnici/": {
+      "campaign": "moretti-2023",
+      "title": "birra moretti nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/en/prize_game/monster-nagradna-igra-i-dobitnici/": {
+      "campaign": "monster-2023",
+      "title": "monster nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/prize_game/monster-nagradna-igra-i-dobitnici/": {
+      "campaign": "monster-2023",
+      "title": "monster nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/en/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/": {
+      "campaign": "yamaha-mt03-2025",
+      "title": "osvoј unikaten monster energy yamaha mt 03 motor nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-monster-energy-yamaha-mt-03-motor-nagradna-igra-i-dobitnici/": {
+      "campaign": "yamaha-mt03-2025",
+      "title": "osvoј unikaten monster energy yamaha mt 03 motor nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/en/prize_game/osvo%d1%98-unikaten-yamaha-motor-nagradna-igra-i-dobitnici/": {
+      "campaign": "yamaha-2024",
+      "title": "osvoј unikaten yamaha motor nagradna igra i dobitnici"
+    },
+    "https://pivaraskopje.com.mk/prize_game/osvo%d1%98-unikaten-yamaha-motor-nagradna-igra-i-dobitnici/": {
+      "campaign": "yamaha-2024",
+      "title": "osvoј unikaten yamaha motor nagradna igra i dobitnici"
+    },
+    "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitniczi-21-vi-rodenden-za-veb.pdf": {
+      "campaign": "https://nagradnaigra.net/promocija/21-godina-ramstor-rasteme-so-vas-eaed94ba",
+      "title": "Добитници на Наградна игра “21 Година Рамстор – растеме со Вас!” на Рамстор Маркетите и Рамстор Мол 26.10.2026 – 20.12.2026 година"
+    },
+    "https://ramstore.com.mk/wp-content/uploads/2026/12/dobitnici.png": {
+      "campaign": "kras-2026",
+      "title": "Добитници од наградната игра ,,Награди се и заслади се со Краш”(30.10.2026-25.11.2026)"
+    },
+    "https://ramstore.com.mk/wp-content/uploads/2026/06/izveshtaj.pdf": {
+      "campaign": "unilever-2026",
+      "title": "Добитници од наградната игра ,,Пролет со Унилевер” 14.05.2026-14.06.2026"
+    },
+    "https://ramstore.com.mk/wp-content/uploads/2026/11/so-nivea-i-ramstor-do-podaroczi-za-naјloјalnite-potroshuvachi-od-01.pdf": {
+      "campaign": "nivea-2026",
+      "title": "Добитници од наградната игра на Нивеа (01.10.2026-18.11.2026)"
+    },
+    "https://ramstore.com.mk/wp-content/uploads/2026/07/1-krug.pdf": {
+      "campaign": "hell-2026",
+      "title": "Најлојални купувачи во период од 15.05 до 01.07.2026 и добитници од наградната игра Hell"
+    },
+    "https://stb.com.mk/novosti/prvi-dobitnici-od-golemata-nagradna-igra-so-mastercard/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Први добитници од големата наградна игра со Mastercard",
+      "round": 1
+    },
+    "https://stb.com.mk/novosti/vtoro-kolo-dobitnici-od-golemata-nagradna-igra-so-mastercard/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Второ коло добитници од големата наградна игра со Mastercard",
+      "round": 2
+    },
+    "https://stb.com.mk/novosti/treto-kolo-dobitnici-od-golemata-nagradna-igra-so-mastercard/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Трето коло добитници од големата наградна игра со Mastercard",
+      "round": 3
+    },
+    "https://stb.com.mk/novosti/dobitnici-od-cetvrtoto-izvlekuvanje-od-nagradnata-igra-masterplan/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Добитници од четвртото извлекување од наградната игра „Мастерплан“",
+      "round": 4
+    },
+    "https://stb.com.mk/novosti/soopstenie-za-dobitnici-od-pettoto-izvlekuvanje-na-nagradnata-igra-so-mastercard/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Соопштение за добитници од петтото извлекување на наградната игра со Mastercard",
+      "round": 5
+    },
+    "https://stb.com.mk/novosti/soopstenie-za-dobitnici-od-sestoto-izvlekuvanje-na-nagradnata-igra-so-mastercard-1/": {
+      "campaign": "master-dobivka-2026",
+      "title": "Соопштение за добитници од шестото извлекување на наградната игра со Mastercard",
+      "round": 6
+    },
+    "https://vitaminka.company/vitaminka-a-dodeli-glavnata-nagrada-od-golemata-nagradna-igra-krcka-si-nagradi-so-stobi-flips-i-choko-stobi/": {
+      "campaign": "stobi-2026",
+      "title": "vitaminka a dodeli glavnata nagrada od golemata nagradna igra krcka si nagradi so stobi flips i choko stobi"
+    },
+    "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWFpvcmFOODZCaEY2VElSRmNwbjVNT3RWRmZQd2JuU0RzaWl6SjE4bEs0RmVVQkV2bG52VnhzdDBiN0NHUmJwSTcyTzdoM3JkVXR6RTFjWVRZU3QycFV1OERxazVkTXVxazRLdXNwam5yVXRMVDhHS1g5anVkdzB4eDZmYnh1TWhSWTFVS1RLLUxZVHBOZjE3VDgzTDFORlo0Yk9yY0JhQUZlaDJsZV8yMlBkRjBfYTYydWc5RjBLSGhzVHZGNGhFVWthSlVuQlFBRkZYU0JSZlIxZ25ERkU3VDFIR2U?oc=5": {
+      "exclude": "foreign giveaway invitation",
+      "title": "Magic Chess: Go Go. . 🎁 S8 Lucky Draw Giveaway - Vol. 1 1X Draw Daily! 3 consecu"
+    },
+    "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOHZyWFVJT2V5b2ltVkg1WmZqOHZMMEtmZkpLNjhzMjFjOU03VFJtRFdTYnduMXlIMERsMkM5cXNIM0oyMVRqMzhnZ0tZakF2Rm9Cb1BVMEY2QU5LczhJMC1feFdvMjJJUURzN29oeDRtYVZJWm5nSWZmdk1FTzhabzlMbk5PaFU2RWNFMDFsUzRTSW1NZnZKNVF1T1B6aWpZM3RTTTZHNFZTVmVqMXVPTnBMN2poeWlPa2x0dmpjR2Y1aGtJVXFOMXJsdkZ1LXpSYVZVWjMtVXAzVXZVaXc?oc=5": {
+      "exclude": "foreign giveaway invitation",
+      "title": "[GIVEAWAY | NEW AT WATSONS | SUNPLAY] GIVEAWAY ALERT! 10 LUCKY WINNERS AWAIT!* 💗"
+    },
+    "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSFowUnZqbG9naXY4M09kZFljODdGenpCcVBzSmpwRVFHM2kzYjhLbHFKbDl0UGozcGZDZzNaa21Pbk5xekJSNV9qY2FoM1NrV3dfQzZSeDlvSmJKdDdTMDFaWFI2cDlodE9oSG5ManNCakxiUGp3V2NGSkJPT1NhWE5QZUctdVlieGN0Z1d1aFZMcllVN1Y4S1NhdmVHQU4xeloya2w1T1VxOG41NHc3aWI4elZjUW0wRnQzYUhCNHFjV1NvdW5mQXNIV1pHdEFLX0hJNUdB?oc=5": {
+      "exclude": "foreign giveaway invitation",
+      "title": "[𝗚𝗥𝗔𝗡𝗗 𝗢𝗣𝗘𝗡𝗜𝗡𝗚 𝗚𝗜𝗩𝗘𝗔𝗪𝗔𝗬 🎁] Double the openings, double the excitement! 🤩 CHAGEE "
+    },
+    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc2VaYjE2Z21mX1lmd3EyOXNNZTE5ZXhoT1UxMXl2N1pNYmRuWmx5Z3JzdXBVa0ZCYVl6TG9uMTFRbDR0TGxva0R0ejRXRnJya2ZUYWtSVVRNd1ZPd2taYk5ZbVA3c3FCcmZuMFoyaUl6QlMyV1VoRlg0RmFNd2V5YUJIeDdPUjJ5QTRMSVdxUmdQQ1N5N3g3YnlUSjhhRlY2eVRaZkFyZVplLU0wekhrSHI2LWg3eHJGSUd6djI3MFl5NlhKSnR5aERQZ0oxYm8xQnlpeQ?oc=5": {
+      "exclude": "foreign giveaway invitation",
+      "title": "🌴GameSir G7 Pro Sunset BLVD / Ocean Breeze Giveaway🌆 Some places never really le"
+    },
+    "https://stb.com.mk/novosti/dobitnici-na-grantovi-sonmen-vol8/": {
+      "exclude": "grant",
+      "title": "Прогласени добитниците на грантови од „Сонуваме. Менуваме“ vol.8"
+    }
+  }
+}

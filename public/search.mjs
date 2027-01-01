@@ -18,6 +18,7 @@ function matches(text,query,brands) {
 }
 function category(item,today,clock) {
   if(item.kind==='result') return 'winners';
+  if(item.archived)return 'archive';
   if(!item.end) return 'unknown';
   if(item.end<today || (item.end===today && item.endTime && clock>=item.endTime)) return 'archive';
   if(item.start>today || (item.rounds?.length && !item.rounds.some(r=>r.start<=today && today<=r.end))) return 'upcoming';

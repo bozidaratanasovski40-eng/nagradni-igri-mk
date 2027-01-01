@@ -279,6 +279,9 @@ def read_detail(url):
     parser=Page(url); parser.feed(text)
     rules=[link for link,label in parser.links.items() if urlsplit(link).hostname==p.hostname and link!=url and
            re.search(r"правила|pravila|terms|официјални услови",label+" "+unquote(urlsplit(link).path),re.I)]
+    article.campaign_links = [link for link,label in parser.links.items()
+        if link!=url and urlsplit(link).hostname==p.hostname and
+        re.search(r'правила|услови за учество|види ја играта|детали за играта|campaign rules|pravil[a]', label,re.I)][:8]
     article.images = {}
     for src, alt in parser.images:
         image = canonical(urljoin(url, src))
@@ -294,6 +297,7 @@ def check(url):
         heading=(article.heading.strip() or article.title.strip()) if article else ""
         result={"check":"page mentions promotion" if PROMO.search(" ".join(blocks)) else "unconfirmed"}
         if not article and re.search(r"\.(png|jpe?g|webp)$",urlsplit(url).path,re.I): result["dateMethod"]="image"
+        if getattr(article,'campaign_links',None):result['campaignLinks']=article.campaign_links
         if heading: result["pageTitle"]=heading[:220]
         if WINNER.search(heading): result["kind"]="result"
         # Directory lists and generic category pages can contain several unrelated periods.
