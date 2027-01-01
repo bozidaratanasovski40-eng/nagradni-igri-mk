@@ -40,5 +40,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory='public')) as
         assert page.input_value('#search')==''
         assert not errors,errors
         page.close()
+    page=browser.new_page(viewport=dict(width=360,height=780))
+    page.goto(f'http://127.0.0.1:{server.server_port}/#archive')
+    page.wait_for_selector('.dock')
+    page.evaluate('navigator.serviceWorker.ready.then(r=>r.active.state)')
+    page.locator('#cards .save').first.click()
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_selector('.dock')
+    page.context.set_offline(True)
+    page.reload(wait_until='domcontentloaded')
+    page.click('[data-dest=saved]')
+    page.wait_for_selector('#cards article')
+    assert page.locator('#cards article').count()==1
     browser.close()
     server.shutdown()
