@@ -19,7 +19,7 @@ if(live){
 }
 const token=randomUUID();
 const read=(path,fallback)=>existsSync(join(dir,path))?JSON.parse(readFileSync(join(dir,path))):fallback;
-const paths={games:'public/campaigns.json',brands:'public/brands.json',decisions:'admin/decisions.json',leads:'public/discoveries.json'};
+const paths={games:'public/campaigns.json',brands:'public/brands.json',decisions:'admin/decisions.json',pending:'admin/pending.json',leads:'public/discoveries.json'};
 const push=Boolean(process.env.ONESIGNAL_APP_ID && process.env.ONESIGNAL_KEY);
 let version=randomUUID();
 function suggestions(){
@@ -50,22 +50,33 @@ function validate({games,brands,decisions}){
   }
   for(const d of decisions){
     https(d.url);
-    assert(['approved','rejected','merged'].includes(d.action));
-    if(d.action!=='rejected') assert(games.some(g=>g.id===d.target));
+    assert(['approved','rejected','merged','finished','winner'].includes(d.action));
+    if(['approved','merged'].includes(d.action)) assert(games.some(g=>g.id===d.target));
   }
 }
 function publish(data){
   assert.equal(data.version,version);
   validate(data);
   const blocked=new Set(data.decisions.map(d=>d.url));
-  data.leads=state().leads.filter(g=>!blocked.has(g.url));
+  const current=state();
+  data.pending=current.pending.filter(g=>!blocked.has(g.url));
+  const actions=new Map(data.decisions.map(d=>[d.url,d.action]));
+  data.leads=[...current.leads,...current.pending.filter(g=>blocked.has(g.url))].filter(g=>{
+    const a=actions.get(g.url);
+    if(!a)return true;
+    if(!['finished','winner'].includes(a))return false;
+    delete g.reviewReason;
+    g.archived=a==='finished';
+    g.kind=g.archived?'announcement':'result';
+    return true;
+  });
   if(!live)return {preview:true};
   try {
     for(const [key,path] of Object.entries(paths)){
       if(JSON.stringify(read(path,[]))!==JSON.stringify(data[key]))
         writeFileSync(join(dir,path),JSON.stringify(data[key],null,2)+'\n');
     }
-    git('add','public/brands.json','public/campaigns.json','public/discoveries.json','admin/decisions.json');
+    git('add','admin/pending.json','public/brands.json','public/campaigns.json','public/discoveries.json','admin/decisions.json');
     if(git('diff','--cached','--name-only')){
       git('commit','-m','Review Dobivka catalogue and monitored sources');
       git('push','origin','HEAD:main');

@@ -33,11 +33,13 @@ def recognize(data):
         except (OSError,ValueError,Image.DecompressionBombError):
             return ""
         best=""
-        for mode,image in [(6,gray),(11,gray.point(lambda n:255 if n>145 else 0))]:
+        for mode,image,langs in [(6,gray,"mkd+eng+sqi"),(11,gray.point(lambda n:255 if n>145 else 0),"mkd+eng+sqi"),(4,gray,"mkd")]:
+            if langs=="mkd" and not any("А"<=ch<="я" for ch in best) and best.count(".")>=4:
+                break
             buf=BytesIO()
             image.save(buf,format="PNG")
             try:
-                output=run(["tesseract","stdin","stdout","-l","mkd+eng+sqi","--psm",str(mode)],buf.getvalue())
+                output=run(["tesseract","stdin","stdout","-l",langs,"--psm",str(mode)],buf.getvalue())
             except (OSError,subprocess.SubprocessError):
                 continue
             text=" ".join(output.decode(errors="replace").split())
@@ -64,14 +66,16 @@ def pdf_blocks(data):
     with TemporaryDirectory() as folder:
         # Render only pages without a usable text layer, including mixed scans.
         for index, page in enumerate(pages[:6]):
-            if sum(c.isalpha() for c in page) >= 60 and page.count("�") < 4 and page.count("(cid:") < 3:
+            if not (index<2 and "наград" in page.lower() and not period([page])) and sum(c.isalpha() for c in page) >= 60 and page.count("�") < 4 and page.count("(cid:") < 3:
                 continue
             number = str(index + 1)
             prefix = Path(folder) / "scan"
             try:
                 run(["pdftoppm", "-f", number, "-l", number, "-singlefile",
                      "-scale-to", "2200", "-png", "-", str(prefix)], data)
-                pages[index] = recognize(prefix.with_suffix(".png").read_bytes()) or page
+                scan = recognize(prefix.with_suffix(".png").read_bytes())
+                if scan and (period([scan]) or len(scan)>len(page.strip())):
+                    pages[index] = page+"\n\n"+scan
             except (OSError, subprocess.SubprocessError):
                 continue
     return [block for page in pages for block in page.split("\n\n") if block.strip()]

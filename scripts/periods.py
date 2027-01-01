@@ -1,5 +1,6 @@
 """Resolve campaign entry periods from article text, headings and official rules."""
 import re
+import unicodedata
 from datetime import date
 from html.parser import HTMLParser
 
@@ -12,8 +13,8 @@ FULL = rf"(?:20\d{{2}}-\d{{2}}-\d{{2}}|\d{{1,2}}[./-]\d{{1,2}}[./-]20\d{{2}}|\d{
 START = rf"(?:{FULL}|\d{{1,2}}[./]\d{{1,2}}\.?|\d{{1,2}}\s+{MONTH}|\d{{1,2}})"
 TIME = r"(?:\s+(?:во|од|at)\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:часот|часотa|часа|час)?)?"
 RANGE = re.compile(rf"(?<![\d./])({START})\.?(?:\s*(?:година|год\.?|г\.))?{TIME}\s*[,;]?\s*(?:[–—-]|(?:па\s+)?(?:с[еѐ]\s+)?до\b|until\b|to\b|deri (?:më|me)\b)\s*({FULL})(?!\d)",re.I)
-END = re.compile(rf"(?:краен рок|пријав(?:и|ување|ете се)|учествувај(?:те)?|играта трае|траење на играта|игра трае|entries close|entry deadline)[^.!?\n]{{0,45}}?(?:до|until|on|:)\s*({FULL})(?!\d)",re.I)
-CONTEXT = re.compile(r"наградн|игра(?:та)?|промоциј|пријав|учеств|времетраење|период|траење|lojë shpërblyese|nagradna igra|giveaway|promotion|entry period",re.I)
+END = re.compile(rf"(?:(?:рокот за (?:оставање коментари|учество|пријавување) е)|(?:краен рок|пријав(?:и|ување|ете се)|учествувај(?:те)?|играта трае|траење на играта|игра трае|entries close|entry deadline)[^.!?\n]{{0,45}}?(?:до|until|on|:))\s*({FULL})(?!\d)",re.I)
+CONTEXT = re.compile(r"рокот за оставање коментари|учество|наградн|игра(?:та)?|промоциј|пријав|учеств|времетраење|период|траење|lojë shpërblyese|nagradna igra|giveaway|promotion|entry period",re.I)
 DRAW = re.compile(r"извлекувањ|објавување на добитни|подигнување|подигање|доделување|tërheqja e fituesve|draw date|prize collection",re.I)
 WINNER = re.compile(r"^\s*(?:објава (?:на|за) |соопштение за )?добитни|ги (?:објави|извлече) добитни|ја додели главната награда|winners announced",re.I)
 
@@ -46,7 +47,24 @@ def fill_title_period(item, *titles):
         item.update(dates, dateSource=item["url"])
 
 
+def clean_mk(value):
+    value = " ".join(unicodedata.normalize("NFKC", value).replace("\u00ad","").split())
+    value = re.sub(r"(?<=\d)\s*[-‐‑–—−]\s*(?:ви|ри|ти|ми|ли|ра|ва|та)\b", "", value, flags=re.I)
+    value = re.sub(r"(?<=\d)\s*([./])\s*(?=\d)",r"\1",value)
+    value = re.sub(r"(?<=\d)\s*[-‐‑−]\s*(?=\d)","-",value)
+    value = re.sub(r"(?<=\d)\.?(?:\s*год(?:ина)?\.?)?\s+(?:па\s+)?(?:с[еѐ]\s+)?(?:заклучно\s+)?до\s+(?:заклучно\s+)?(?:со\s+)?(?=\d)", " до ", value,flags=re.I)
+    value = re.sub(r"заклучно\s+со\s+(?=\d)", "до ", value, flags=re.I)
+    # Repair OCR lookalikes only inside a complete numeric date.
+    return re.sub(r"(?<!\w)[0-9ОOоoIl]{1,2}[./][0-9ОOоoIl]{1,2}[./]2[0ОOоo][0-9ОOоoIl]{2}(?!\d)",
+                  lambda m:m[0].translate(str.maketrans("ОOоoIl","000011")),value)
+
 def period(blocks):
+    blocks = [clean_mk(b) for b in blocks if b.strip()]
+    # Join short fragmented headings only to an adjacent date, never a draw.
+    for i,b in enumerate(blocks[:-1]):
+        if len(b)<110 and CONTEXT.search(b) and not DRAW.search(b) and re.search(r"(?:од|до|трае|период|игра|учество|рок|е)\s*:?$",b,re.I) and re.match(r"(?:од\s+)?\d",blocks[i+1],re.I):
+            blocks[i+1]=b+" "+blocks[i+1]
+
     # Official rules often include separate dates for accepting claims and collecting prizes.
     duration = [b for b in blocks if re.match(r"\s*(?:времетраење|траење|период на траење) на наградната игра\b", b, re.I)]
     return extract(duration) or extract(blocks)

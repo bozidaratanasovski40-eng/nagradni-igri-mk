@@ -1,0 +1,745 @@
+[
+  {
+    "pageTitle": "Insert Title Here",
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png",
+    "firstSeen": "2027-01-01",
+    "url": "https://alkaloid.com.mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov",
+    "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov",
+    "source": "alkaloid.com.mk",
+    "foundVia": [
+      "https://alkaloid.com.mk/"
+    ],
+    "channel": "sitemap",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
+  },
+  {
+    "pageTitle": "Insert Title Here",
+    "banner": "covers/aa255d2f50d213138428e447.webp",
+    "bannerSource": "https://alkaloid.com.mk/images/og/alkaloid-share.png",
+    "firstSeen": "2027-01-01",
+    "url": "https://alkaloid.com.mk/mk/osvojuvachot-na-srebren-medal-na-shahovskata-olimpijada-toni-lazov-na-priem-kaj-generalniot-direktorpretsedatel-na-uo-na-alkaloid-ad-zhivko-mukaetov-mk",
+    "title": "osvojuvachot na srebren medal na shahovskata olimpijada toni lazov na priem kaj generalniot direktorpretsedatel na uo na alkaloid ad zhivko mukaetov mk",
+    "source": "alkaloid.com.mk",
+    "foundVia": [
+      "https://alkaloid.com.mk/"
+    ],
+    "channel": "sitemap",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
+  },
+  {
+    "pageTitle": "Наградна игра Colgate",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra/",
+    "title": "nagradna igra",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/3d0d5b47845ab3730de89e53.webp",
+    "bannerSource": "https://awt.mk/media/1562/ff-2016-poster-1920x560.jpg"
+  },
+  {
+    "pageTitle": "Наградна игра Colgate, Palmolive, Ajax и Tinex",
+    "url": "https://awt.mk/nagradni-igri/nagradna-igra-colgate-palmolive-ajax-i-tinex/",
+    "title": "nagradna igra colgate palmolive ajax i tinex",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "banner": "covers/3ffcb6f8d1b92c75752d5b7b.webp",
+    "bannerSource": "https://awt.mk/media/1737/winning-game-tinex-mak.jpg"
+  },
+  {
+    "url": "https://awt.mk/media/1739/dozvola-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
+    "title": "Дозвола за приредување на наградна игра",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://awt.mk/media/1559/oficijalni-pravila-na-nagradna-igra.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 20,
+      "signals": {
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://awt.mk/media/1738/pravila-nagradna-igra-colgate-palmolive-ajax-i-tinex.pdf",
+    "title": "тука",
+    "source": "awt.mk",
+    "foundVia": [
+      "https://awt.mk/nagradni-igri/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "ВЛЕЗИ ВО ИГРАТА",
+    "banner": "covers/d511994c2486ebefd42c38b2.webp",
+    "bannerSource": "https://dinevsnacks.com/baner-nagradna-share.jpg",
+    "url": "https://dinevsnacks.com/vkusi-ja-srekjata/registracija/",
+    "title": "Вкуси ја среќата – наградна игра. Награди: патување во Disneyland Paris за двајца ×1, iPhone 16 128GB White ×1, Smartwatch Fuego HKY15 ×3, слатко изненадување ×28. 1. Купи минимум 3 производи Dinev x 4U, 2. чувај ја фискалната сметка, 3. регистрирај ја на dinevsnacks.com. Учеството е дозволено само за полнолетни лица.",
+    "source": "dinevsnacks.com",
+    "foundVia": [
+      "https://dinevsnacks.com/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRlJUVkM4LXVrelhqN1I3ejQ5Y0lFbDd3aW1zZEVlLUVYamxYVDYwNTNKLTVGMFNEcU1DTGRZUFZublEyR1JoVGJ4NFhtY1RMTmxwZmwwa0FmdE9LMlBDQVBUbXpabUNVcUMtMlNWTlNzVXlld244UDZXbzRFMk1iMWtPMzY1SHY0S240SXdvNk1TYmk3LTMtSnFtVW5PSzFqY29zRi1jOFdMSVNnWUc0bExLUHVyZ0RHUnlwWjVab1lOWG9LbVRPOVk1ckVBRVN4Tkl3WU9kTnhWV0twWHBF?oc=5",
+    "title": "GIVEAWAY: one of my favorite products of 2026! I’m teaming up with ThermoWorks to give away a Gravitas scale! If you want more consistent bread, you need to weigh your ingredients. Here’s why I love this scale: The display detaches, so a big bowl never hides the numbers It reads to 0.1 g, which is great for salt, yeast, and small starter feeds It holds up to 11lbs (5 kg), so there’s plenty of room for dough To enter: Like this post Follow Sourdough Educator & Microbakery • Parker Cook and ThermoWorks Comment SCALE I’ll send you a DM confirming your entry as well as a link to the scale so you can explore its features. - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYklYd1VTVkFlbEZ1Y01CWGtxNkJlbWF6RVdqOTFQd1YzVmtCZ1BmLU05UUYwRXpuZEhoa0hKNG9neTVxRm0xaEh1U1JIWXFDSlJ2UGcybkxHXzVkaXZrXzVFMHBLZXhVbmQzTDVBNXM1X2tQN1FYQm84ekNJeDYzNUM2dXJSSWtpVENfSmNkOHVhakYzY0kwMlpUdko2anUwMVI1V1NjR0VhUWdJanFaZUstUnZWazNLR200bDZzZzlRcC15Q2RscG9lUU5qdjhDeXo4bkQ5VDl5cnpu?oc=5",
+    "title": "It's MERKUR Casino Milton Keynes’ 1st Birthday 🎂, and Halloween celebration on Saturday 31st October Head down after the game 🏒, for a chance to win £5,000 in their Cash Giveaway, as well as their party in the Kings Club \"MASSAOKE: Halloween Rocks\" Customers attending the casino will receive one free prize draw ticket on entry. Customers must be present within the casino when their name is drawn to claim. Draw times will not be advertised in advance. Over 18s only - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbXlEZVpwb2dQejJ3QWZWSU5HWjV6b2lQajJxdTh0dW5uc0pwRlZndEVYbl94bEUxM255aUN5RVk3QWo3U1Vxb1dWY09wZXB5cFZYeDdMd1FrV2JxVGNuMzV4cTB1bmpSOHRvLWxUM21MQnhTblU0WUxjMzNSMXV0UGwxZE56cW1hVFl0czRVMEpIeUFfTFNEUzczRUZ5dmZ4RXdpSy01bnNSbTZURGpEajR1LWhrRWRZSGY3bHNPTHF3WmxfUDVwVF9FeWRtcm1QRU9TODhZZjNfMGk0YXlGcA?oc=5",
+    "title": "MK Christmas Glaze Ball Ham 🎄 OPEN FOR BULK ORDERS AND RESELLER! 💯 Perfect for the Holiday Season 🎄 🔥BUY 1 TAKE 1🔥 🏷️₱125 ONLY❤️ ✅FREE 1 HAM PAPER BAG 📌500grams each LEGIT NA MASARAP💯 SUBOK NA NG MARAMI SINCE 2020🤩💯 IDEAL GIFT FOR: 🎁COMPANY GIVEAWAY 🎁FAMILY and FRIENDS 🎁CHRISTMAS PARTY 🎁BRGY OFFICIALS ✅ 3 DAYS FOR ROOM TEMPERATURE ✅ 2 TO 3 WEEKS CHILLED AREA ✅ 8 MONTHS FREEZER ✅TRUSTED SINCE 2020🤩 DM us for Inquiries Fb: Mac Khaycee Page: MK MEAT BY MAC KHAYCEE ☎️Contact number: (0981) 235 5728 (2) 8661 6605 📌 MOP: Gcash,BDO, eastwest bank, Maya wallet 🚚 Grab or Lalamove rate shouldered by the buyer, also available for Pick Up 📍MALABON CITY - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbHB1Mk5FTGluWDBzQWltcWxNQWJaOEFjWTZiU1RNY19mMVdwa2lGUnhFMU5aT29peG4yV194M1ZIclRQS3NKaGh4dUZfUHVsaFpIWEIyZC1pYnBYckw1UFRoMVBsZXpVUF9WWFh1cWNUdmR2RlZvUnR0TlZTU0hjVVJMelBqenVNVWpoWXNhMzBKaVdEZHRuRXAwYkVGbERFaHA4d2NJWll3QmZDeHRBQ2ZMektMYTdjRXhZUzlQWUtiOEllcEpVTmJFRm1OMzZKUkJ0eU5rclJ0LUVldThIbg?oc=5",
+    "title": "Stuff The Trailer Toy Drive Toy Giveaway Day: December 19, 2026 10:00 AM – 12:30 PM Macedonia New Life Church 2004 Rock Quarry Rd, Raleigh, NC We need toy donations. 📍 Drop-off locations: Toy Drop-off Locations: Macedonia New Life Church 2004 Rock Quarry Raleigh, NC Jermaine Cherry Qwik Pack & Ship-Knightdale 4033 Village Park Drive Knightdale, NC Shauna McCutcheon Orchid Garden Senior Care 500 Benson Rd. Suite #134 Garner, NC Badu Lounge 520 B Third St. Ayden, NC Marine Toys for Tots Foundation 🌳 #RootedMacLife26 #fyp - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVDVkandKczBVLWhrcVdIWGMyMDdTd3M1UVh5NVFvTkpHVWRlaFV2X2F2NGVJMFIzbERxdW5Id2RFY2hZNldBbUUyRVp6SHNBSURabUtCUFludW16UjlUQlFMaFBlT2tsNk1aT3l2UjBMV2tDSTdLMFNuS3Uyemxmd2owUWhacVkzbi1qcUwyZ0F3YlFvTnVXbEI4MzFNTGVpLU8xMkNONFp4MlFwNk84Q2RCNUlhM1VWWWtBWTBvZUkzRlM3UFdKazAwTllBa1k2ZkE?oc=5",
+    "title": "The best way to spread Christmas cheer is... to have a GIVEAWAY! ✨🎅 We're giving a lucky winner a little something to make their holidays merrier: 🛒 $150 Grocery Gift Card + ⛽ $50 Gas Gift Card Here's how to enter: 🎄 Follow PenAir Credit Union (we'll be checking 😉) ❤️ Like this post 🎁 Share this post 👪Tag a family member in the comments At PenAir, Enhancing Lives is what we're all about, and there's no better time to spread a little extra joy than the holiday season! A winner will be selected at random and contacted directly via DM on December 16. Good luck, and happy holidays! 🎅✨ See the full rules & regulations here: https://brnw.ch/21x7sqG - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMnpKa0tpOTJKNVFHMk5BYWRzNTRVdFNFSVdsNW5WY2I5dTVVaFNyQkZrWmQyZE94YWpIMEpBSWo4LXFXNlVfUGZhUUdFUHpfQV92TzFQWVdPRUoyTGRZcmtObW82eEszSGVJa0xxVnVwQzdmM2NBUENObEVRX2tYWC1GV0RkSVpxczljUGhKOVZHRURPT18xc1RGbmNKTFhERHJBSmhaNWN2TDAxLW94cFFmTGNZOUlXOGRfNGV5QWlRNlRZWDFQeHNCaDdKWlVmSEtYZ293bkIyTnVIcXF5bU54eWNpUQ?oc=5",
+    "title": "The holidays are here and you deserve some extra pampering 🧖‍♀️ Treat yourself, and enter to win this week’s giveaway! Giveaway 40 - self-care package that includes: soap, a loofah, bath bombs, loose leaf chai tea, and cinnamon incense with a marble holder. How to Enter: 1. Make sure you’re following sneedsnursery 2. Comment below and tell us how you like to de-stress during the holidays 🧘🏻 This giveaway is part of our #50giveawaysfor50years anniversary celebration! It will close on Monday, Dec 7th at 11:59pm ET and the randomly selected winner will be contacted through an IG DM. Winner must be able to pick up giveaway package. No returns or exchanges allowed. #sneedsnursery #giveaway #rva - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "firstSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NZ1NKTlc2MTRkdEI3OTJNaEZzd096WEM3bGJoUFc3TDRnMVhUQTA2NzRiV3ZZdjhHSzNhTWhFYVJzckt0ZGRKTGU1VDN1UW9JQWFrakNn?oc=5",
+    "title": "🎄 Learn Macedonian Christmas Giveaway 🎁 We’re giving away 3 lifetime Premium memberships: every level, phrase and conversation in the app, forever. How to enter: 1️⃣ Download Learn Macedonian (link in bio) 2️⃣ Follow @learnmacedonianapp 3️⃣ - Instagram",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Ainstagram.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2026-12-30",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORk1hdFJBWkFXcG9xaEF1N1FPbldSUE9seEZhd3J2dmdCbmxva1k4bC0yLUFOTGhDYmd5M3BMN3ROanhHZWZhMk94OXhnbFh0ZjJ0UmdRa0pvR0JyUTlOc2puT29yd2xoS1JlYTF1aTV5T2hvRVVDQ3RaWFdTSDctR0Q2V0ZOLTZaMjhra1pIQlZQWUkyY25ZbU1jMHQ3empnR1pseWcxMTk1S05yUnRPWDJFckdJeVVYT2RoZHpCaGQ1M1Z6eTNOaXU2LVlIV0lJVHc?oc=5",
+    "title": "🦃 Shiloh Cares Food Shelf is hosting its annual turkey giveaway for North Minneapolis families! 📅 Wednesday, November 18 | 10:30 AM–3:30 PM 📍 1201 W Broadway Ave, Minneapolis | Enter at Door 3 First come, first served, while supplies last! Questions? Call 651-440-8113. - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPM1BnN1dtdkpGZG45TldYdC1HMmhWMmJsTGtuN1Yta2VTb2o4cV9UcmlSV0J4MlB2a2RCZGdFa09Nd3YySHpBLUhGVTJFMEMyeXlXNkZKWlhwMmtELUhkRnFCcFZQVkw3ZUFzdWhwbzVwbjBRYTY3b3BVdjhDTFdvcHZGLWE3bzF6MWRIYmpYdkQ3NTJNVW1TX2hzU3hDRGZqcGlUWW5MdWtLNW1lRW53cFJLX1lOM09ORW1kM2ZTR1VTYXluUVJ2OFR6US1PbExvazRYcnFmYVdya0I4?oc=5",
+    "title": "🦃🍂Our annual Turkey Giveaway is coming up. If you or anyone you know is in need of a turkey this holiday season please see flyer for all the information. Help spread the word! #macedoniapbharvest #thebestisyettocome - Facebook",
+    "source": "news.google.com",
+    "foundVia": [
+      "https://news.google.com/rss/search?q=site%3Afacebook.com+%28%22%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%BD%D0%B0+%D0%B8%D0%B3%D1%80%D0%B0%22+OR+giveaway%29+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0+when%3A90d&hl=mk&gl=MK&ceid=MK%3Amk"
+    ],
+    "channel": "Google News",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2026-12-31",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "missing-local-evidence"
+  },
+  {
+    "url": "https://online.fliphtml5.com/juqiw/nagradna-igra-2025_FINAL_FINALflaer/",
+    "title": "nagradna igra 2025_FINAL_FINALflaer",
+    "source": "online.fliphtml5.com",
+    "foundVia": [
+      "https://vero.com.mk/",
+      "https://vero.com.mk/mk/marketi/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "Правила за наградната игра „За сите навивачи“",
+    "banner": "covers/e5d086f7d893896e49b0f96e.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/za-site-navivaci.jpg",
+    "url": "https://pivaraskopje.com.mk/en/prize_game/pravila-za-nagradnata-igra-za-site-navivachi/",
+    "title": "pravila za nagradnata igra za site navivachi",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "publisher profile",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
+  },
+  {
+    "pageTitle": "Правила за наградната игра „За сите навивачи“",
+    "banner": "covers/e5d086f7d893896e49b0f96e.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/za-site-navivaci.jpg",
+    "url": "https://pivaraskopje.com.mk/prize_game/pravila-za-nagradnata-igra-za-site-navivachi/",
+    "title": "pravila za nagradnata igra za site navivachi",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "publisher profile",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
+  },
+  {
+    "url": "https://telekabel.com.mk/wp-content/uploads/2026/06/Правила-за-наградната-игра-30-години-лојалност-вози-со-стил.pdf",
+    "title": "Правила за наградната игра – 30 години лојалност – вози со стил",
+    "source": "telekabel.com.mk",
+    "foundVia": [
+      "https://telekabel.com.mk/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
+  },
+  {
+    "pageTitle": "VIVA",
+    "url": "https://vivaks.com.mk/Новости_и_настани.aspx",
+    "title": "27. 4 2022 Наградна игра - Viva Fresh 1,5л пиј и тротинет добиј!",
+    "source": "vivaks.com.mk",
+    "foundVia": [
+      "https://vivaks.com.mk/"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 25,
+      "signals": {
+        "publisher": 25
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "archive-index"
+  },
+  {
+    "pageTitle": "Pravila i uslovi učestvovanja u nagradnom konkursu »Za ramazan ispunjen radošću«",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/ba/pravila/pravila-i-uslovi-ucestvovanja-u-nagradnom-konkursu-za-ramazan-ispunjen-radoscu",
+    "title": "pravila i uslovi ucestvovanja u nagradnom konkursu za ramazan ispunjen radoscu",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradnem natečaju: Prileti v Planico",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradnem-natecaju-prileti-v-planico",
+    "title": "pravila in pogoji sodelovanja v nagradnem natecaju prileti v planico",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri » »Kateri športnik/športnica ti je to sezono najbolj vroč?«, objavljeni dne  5.9. 2024",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-kateri-sportnik-sportnica-ti-je-to-sezono-najbolj-vroc-objavljeni-dne-5-9-2024",
+    "title": "pravila in pogoji sodelovanja v nagradni igri kateri sportnik sportnica ti je to sezono najbolj vroc objavljeni dne 5 9 2024",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Pravila in pogoji sodelovanja v nagradni igri: “Zakaj bi zamenjal sonce za sneg in si ogledal tekmo svetovnega pokala v alpskem smučanju  4. 1. 2025, v Kranjski Gori«",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/pravila/pravila-in-pogoji-sodelovanja-v-nagradni-igri-zakaj-bi-zamenjal-sonce-za-sneg",
+    "title": "pravila in pogoji sodelovanja v nagradni igri zakaj bi zamenjal sonce za sneg",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Pravila nagradne igre „Argeta food korner“",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/ba/pravila/pravila-nagradne-igre-argeta-food-korner",
+    "title": "pravila nagradne igre argeta food korner",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Splošni pogoji sodelovanja in pravila nagradne igre “Osvoji Argeta Junior nogometno žogo«",
+    "firstSeen": "2027-01-01",
+    "url": "https://www.argeta.com/pravila/splosni-pogoji-sodelovanja-in-pravila-nagradne-igre-osvoji-argeta-junior-nogometno-zogo",
+    "title": "splosni pogoji sodelovanja in pravila nagradne igre osvoji argeta junior nogometno zogo",
+    "source": "www.argeta.com",
+    "foundVia": [
+      "https://www.argeta.com/mk"
+    ],
+    "channel": "sitemap",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "other-market"
+  },
+  {
+    "pageTitle": "Novosti Archive - jana",
+    "banner": "covers/ce344e34b87a68c6754c0338.webp",
+    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png",
+    "url": "https://www.jana-water.com/novosti?categ=13",
+    "title": "Nagradne igre",
+    "source": "www.jana-water.com",
+    "foundVia": [
+      "https://www.jana-water.com/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "archive-index"
+  },
+  {
+    "pageTitle": "Pravila nagradnog natječaja: Najdraže nogometne uspomene",
+    "banner": "covers/ce344e34b87a68c6754c0338.webp",
+    "bannerSource": "https://www.jana-water.com/wp-content/themes/jana/assets/images/graphics/oblaci1.png",
+    "url": "https://www.jana-water.com/novosti/pravila-nagradnog-natjecaja-najdraze-nogometne-uspomene",
+    "title": "Više",
+    "source": "www.jana-water.com",
+    "foundVia": [
+      "https://www.jana-water.com/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "rules",
+    "reviewReason": "undated-rules"
+  },
+  {
+    "pageTitle": "Dorina те носи во чокошопингтерапија",
+    "banner": "covers/5de6993de0f2659adcc094e0.webp",
+    "bannerSource": "https://www.kras.hr/datastore/imagestore/720xauto/720xauto_1554121089KRS╠i-Banner-1920x800px-mk.jpg?v=1554229339",
+    "url": "https://www.kras.hr/mk/novosti/dorina-tie-nosi-vo-chokoshopinghtierapija",
+    "title": "01. 04. 2019. Dorina те носи во чокошопингтерапија Учествувај во натпреварот и освои 100.000 ден. ваучер од Skopje City Mall more",
+    "source": "www.kras.hr",
+    "foundVia": [
+      "https://www.kras.hr/mk"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "Известување за правила на пополнување на стари изданија од албумот Životinjsko carstvo",
+    "banner": "covers/15314b75b269b7643ef9a970.webp",
+    "bannerSource": "https://www.kras.hr/datastore/imagestore/720xauto/720xauto_1559722460ZC_OBAVIJEST_1920x800.jpg?v=1559727056",
+    "url": "https://www.kras.hr/mk/novosti/izviestuvanjie-za-pravila-na-popolnuvanjie-na-stari-izdanija-od-albumot-zivotinjsko-carstvo",
+    "title": "12. 02. 2020. Известување за правила на пополнување на стари изданија од албумот Životinjsko carstvo Испратете ни го својот награден лист пополнет според правилата до 31.08. и освојте сладок пакет! more",
+    "source": "www.kras.hr",
+    "foundVia": [
+      "https://www.kras.hr/mk"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
+  },
+  {
+    "url": "https://www.lig-at.com/LUKOIL-Macedonia/mk/News/News/fudbalskiot-tim-na-lukoil-makedonija-shampion-na_1",
+    "title": "Фудбалскиот тим на ЛУКОИЛ Македонија ја освои шампионската титула во големото финале на Бизнис Лигата.",
+    "source": "www.lig-at.com",
+    "foundVia": [
+      "https://www.lukoil.com.mk/",
+      "https://www.lukoil.com.mk/mk/ForMotorists/Promotions"
+    ],
+    "channel": "website",
+    "check": "unconfirmed",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 0,
+      "signals": {}
+    },
+    "documentType": "campaign",
+    "reviewReason": "unrelated"
+  },
+  {
+    "pageTitle": "Како да станете и вие добитник?Добитници",
+    "url": "https://www.riocaffe.com.mk/nagradna-igra",
+    "title": "Наградни Игри",
+    "source": "www.riocaffe.com.mk",
+    "foundVia": [
+      "https://www.riocaffe.com.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "Сподели го задоволството - Доведи пријател и освој бонус!",
+    "banner": "covers/072fb2ca9e90f26c3464f9ee.webp",
+    "bannerSource": "https://www.unibank.mk/2024%2f06%2f07%2fUni_roditeli_630_x_300.jpg",
+    "url": "https://www.unibank.mk/pocetna/vesti-i-mediumi/promocii/ns-newsarticle-spodeli-go-zadovolstvoto---dovedi-prijatel-i-osvoj-bonus.nspx",
+    "title": "ns newsarticle spodeli go zadovolstvoto   dovedi prijatel i osvoj bonus.nspx",
+    "source": "www.unibank.mk",
+    "foundVia": [
+      "https://www.unibank.mk/"
+    ],
+    "channel": "website",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-01",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
+    },
+    "documentType": "campaign"
+  }
+]

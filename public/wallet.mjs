@@ -107,7 +107,7 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
  }
  if(game?.drawDate&&instant(game.drawDate,game.drawTime)>Date.now())add(panel,'p',tr('Следно извлекување · ','Shorti tjetër · ')+game.drawDate.split('-').reverse().join('.'));
  add(panel,'p',tr('Првиот запис го опишува означеното учество. Сметките остануваат само на уредот.','Regjistrimi i parë përshkruan pjesëmarrjen e shënuar. Faturat ruhen vetëm në pajisje.'));
- const editor=add(panel,'div');
+ const editor=add(panel,'div','','record-editor');
  function edit(r={}){
   editor.replaceChildren();
   const form=add(editor,'form');
@@ -128,8 +128,9 @@ export async function wallet(parent,id,entry,game,winners,back,remove){
   if(blob)button(form,tr('Отстрани фотографија','Hiq foton'),()=>{
    blob=null;preview.replaceChildren();photo.value='';
   });
-  const submit=add(form,'button',tr('Зачувај запис','Ruaj regjistrimin'),'primary');submit.type='submit';
-  button(form,tr('Откажи','Anulo'),()=>editor.replaceChildren());
+  const actions=add(form,'div','','record-actions');
+  const submit=add(actions,'button',tr('Зачувај запис','Ruaj regjistrimin'),'primary');submit.type='submit';
+  button(actions,tr('Откажи','Anulo'),()=>editor.replaceChildren());
   photo.onchange=async()=>{
    const file=photo.files[0];if(!file)return;
    submit.disabled=photo.disabled=true;

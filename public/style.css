@@ -325,3 +325,9 @@ dialog.art{inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:
 .directory:has(#cards:empty) #status{background:var(--surface);color:var(--muted)}
 #status button{margin:14px auto 0;background:var(--action);border-radius:24px;min-height:44px}
 .wallet section[hidden]{display:none}
+#planner .wallet .record-actions{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:18px 0 10px}
+#planner .wallet .record-actions button{width:100%;min-height:48px;height:auto;margin:0;padding:12px 14px;font:600 15px/1.3 system-ui;border:0;border-radius:15px;transition:transform .14s}
+#planner .wallet .record-actions button:not(.primary){background:var(--soft);color:var(--ink)}
+#planner .wallet .record-actions button:active{transform:scale(.97)}
+.record-editor:not(:empty)+button{display:none}
+@media(max-width:390px){#planner .wallet .record-actions{grid-template-columns:1fr;gap:8px}}

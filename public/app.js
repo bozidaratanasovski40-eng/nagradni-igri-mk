@@ -51,11 +51,11 @@ async function initBrands() {
 }
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
-const labels = {all:'Сите',active:'Активни',archive:'Завршени',winners:'Објави за добитници',unknown:'Непотврден рок',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
+const labels = {all:'Сите',active:'Активни',archive:'Завршени',winners:'Објави за добитници',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
 for(const key in labels)labels[key]=t(labels[key]);
 function currentTab() {
   const hash=location.hash.slice(1);
-  return hash==='discoveries' ? 'unknown' : Object.hasOwn(labels,hash) ? hash : 'active';
+  return Object.hasOwn(labels,hash) ? hash : 'active';
 }
 let tab = currentTab();
 let games = [];
@@ -112,7 +112,7 @@ function catalogue() {
   }
   const targets=new Set([...games.map(g=>g.id),...archives.keys(),...urls]);
   const leads=publisherCards(discoveries).filter(item=>{
-    if(item.reviewReason)return false;
+    if(item.reviewReason || (!item.archived && !item.end && item.kind!=='result'))return false;
     if(item.duplicateOf && targets.has(item.duplicateOf) && !saved.has(item.url))return false;
     if(item.documentType==='rules' && targets.has(item.relatedTo) && !saved.has(item.url))return false;
     if (/ја освои шампионската|освој бонус за препорака|доведи пријател и освој бонус/i.test(item.title)) return false;

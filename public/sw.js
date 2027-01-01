@@ -1,4 +1,4 @@
-const cacheName = 'dobivka-' + self.registration.scope + '-v19';
+const cacheName = 'dobivka-' + self.registration.scope + '-v20';
 const files = ['./','index.html','app.js','brands.json','banners/dinev-4u-2026.webp','banners/dobra-voda-island-2026.webp','banners/maggi-germanija-2026.webp','banners/master-dobivka-2026.webp','banners/milka-xmas-2026.webp','banners/tikves-2026.webp','style.css','campaigns.json','discoveries.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 files.push('ui.mjs','runtime.mjs','profile.mjs','backup.mjs','scan.mjs','wallet.mjs','connect.mjs','personal.mjs','language.mjs','planner.mjs','search.mjs','preferences.js','privacy.html','terms.html','logos.json','bootstrap-nav.css','lottery.css','lottery.js','draws.json',
   ...[39,37,25,38,9,24,31,33,30,22].flatMap(id => ['tickets/'+id+'.webp','backs/'+id+'.webp']));

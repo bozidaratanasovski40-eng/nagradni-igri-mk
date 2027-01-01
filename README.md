@@ -64,3 +64,9 @@ Publisher profiles recognize specific links and participation wording for Tikve≈
 Optional AI review runs locally. Extract review.json from the latest review-candidates artifact in the project root. With a local Ollama instance and a downloaded local model, run
     DOBIVKA_LOCAL_MODEL=your-local-model python3 scripts/review_ai.py
 Use a local-only model and disable cloud inference. The script queries only loopback, processes at most ten new or changed unresolved excerpts per invocation and retains only verbatim evidence in ignored review-suggestions.json. Refresh the editor to see suggestions. It never publishes AI output.
+
+### Review before publication
+
+New URLs wait in admin/pending.json. Run `npm run admin:publish` with authenticated Git access in WSL and open the one-time loopback URL printed in that terminal. The Review tab shows pending items first. Edit dates to promote a campaign (Skopje dates inclusive), use Finished for closed posts without dates, Winners for announcements or Reject for unrelated pages. Save draft stages changes. Publish to GitHub updates main. Refresh any separately hosted static build after publication.
+
+An owner-only snapshot built with admin/preview.py is for draft export only. Download changes before closing the page, then use Import draft in the local editor. Check for conflicts before publishing. Never include the snapshot in public, mobile builds or shared hosting.

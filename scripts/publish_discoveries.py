@@ -9,8 +9,13 @@ from urllib.parse import unquote, urlsplit
 
 path = Path("public/discoveries.json")
 entries = {item["url"]: item for item in json.loads(path.read_text())} if path.exists() else {}
+published = set(entries)
+pending = Path("admin/pending.json")
+if pending.exists():
+    entries.update({r["url"]:r for r in json.loads(pending.read_text())})
 before = set(entries)
-blocked = {row["url"] for row in json.loads(Path("admin/decisions.json").read_text())}
+decisions = {row["url"]:row["action"] for row in json.loads(Path("admin/decisions.json").read_text())}
+blocked = {url for url,a in decisions.items() if a not in ("finished","winner")}
 reports = json.loads(Path("review.json").read_text())
 for source, report in reports.items():
     for url, candidate in report.get("candidates", {}).items():
@@ -26,6 +31,9 @@ for source, report in reports.items():
         title = title.removesuffix(" Детали")
         title = title.replace("arrow icon", "").strip() or slug or parts.hostname
         previous = entries.get(url, {})
+        if previous and decisions.get(url) == 'finished':
+            previous["lastSeen"]=date.today().isoformat()
+            continue
         artwork = {field: previous[field] for field in ("banner", "bannerSource", "firstSeen") if field in previous}
         sources = sorted(set(previous.get("foundVia", [])) | {source})
         details = {key: meta[key] for key in ("prize","entry","start","end","rounds","endTime","dateSource","dateMethod","dateExcerpt","pageTitle") if meta.get(key)}
@@ -68,4 +76,7 @@ reconcile(output,json.loads(Path("public/campaigns.json").read_text()))
 attach(output)
 from quality import audit
 audit(output,json.loads(Path("public/campaigns.json").read_text()),reports)
+from moderation import split
+output, waiting = split(output, published, decisions)
+pending.write_text(json.dumps(waiting, ensure_ascii=False, indent=2)+"\n")
 path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")

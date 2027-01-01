@@ -23,12 +23,14 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}label>*{di
 <div id="rows"></div>
 <dialog><form><h2></h2><div id="fields"></div><div class="bar"><button class="primary">Save draft</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
 <script type="module">
-const token=location.hash.slice(1)||sessionStorage.getItem('editor');
+const snapshot=document.querySelector('#snapshot');
+const token=snapshot?'draft': location.hash.slice(1)||sessionStorage.getItem('editor');
 if(!token){document.body.textContent='Open the private link printed by the editor.';throw Error('Missing session')}
-sessionStorage.setItem('editor',token);
-history.replaceState(null,'','/');
+if(!snapshot)sessionStorage.setItem('editor',token);
+if(!snapshot)history.replaceState(null,'','/');
 const $=s=>document.querySelector(s), dialog=$('dialog');
 async function api(path,data){
+ if(snapshot)return JSON.parse(snapshot.textContent);
  const response=await fetch('/'+path,{method:data?'POST':'GET',headers:{'X-Admin':token},body:data?JSON.stringify(data):undefined});
  const result=await response.json();
  if(!response.ok)throw Error(result.error);
@@ -56,6 +58,15 @@ function edit(title,items,save){
    else {if(type!=='long')input.type=type;input.value=value||'';if(type==='long')input.rows=3}
    input.name=name;input.required=!optional;
  }
+ const form=$('form');
+ if(form.elements.start){
+   const status=el($('#fields'),'strong','');
+   const update=()=>{
+     const {start,end}=form.elements;
+     status.textContent=!start.value||!end.value?'Enter both dates to publish':start.value>end.value?'Invalid period':end.value<today?'Завршена · Finished':start.value>today?'Претстојна · Upcoming':'Активна · Active';
+   };
+   form.elements.start.oninput=form.elements.end.oninput=update;update();
+ }
  $('form').onsubmit=e=>{
    e.preventDefault();
    const data=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
@@ -65,12 +76,14 @@ function edit(title,items,save){
  };
  dialog.showModal();
 }
-function decide(g,action,target){state.decisions.push({url:g.url,action,target})}
+function decide(g,action,target){state.decisions=state.decisions.filter(d=>d.url!==g.url);state.decisions.push({url:g.url,action,target})}
 function campaign(g={},lead=false){
- const fields=[['title','Game',g.pageTitle||g.title],['brand','Company',g.brand||g.source],['url','Official HTTPS link',g.url,'url'],['start','Start',g.start,'date'],['end','Deadline',g.end,'date'],['prize','Prize',g.prize,'long'],['entry','Participation',g.entry,'long'],['banner','Artwork · HTTPS or bundled image path',g.banner,'text',true]];
+ const fields=[['title','Game',g.pageTitle||g.title],['brand','Company',g.brand||g.source],['url','Official HTTPS link',g.url,'url'],['start','Start',g.start,'date'],['end','Deadline',g.end,'date'],['prize','Prize',g.prize,'long',true],['entry','Participation',g.entry,'long',true],['banner','Artwork · HTTPS or bundled image path',g.banner,'text',true]];
  fields.original=g;
  edit(lead?'Review and approve':'Campaign',fields,data=>{
   const id=g.id||crypto.randomUUID();
+  data.entry||='Проверете ги условите во официјалната објава.';
+  data.prize||='Погледнете ја официјалната објава за наградите.';
   const game={...data,id,checked:today,linkLabel:g.linkLabel||'Официјална објава'};
   if(g.id)Object.assign(g,game);
   else state.games.unshift({...game,firstSeen:today});
@@ -85,18 +98,21 @@ function brand(b){
 }
 function render(){
  const {leads,games,brands,decisions,stats,live,push}=state;
- const queue=leads.filter(g=>!decisions.some(d=>d.url===g.url)).sort((a,b)=>(b.confidence?.score??-1)-(a.confidence?.score??-1));
- $('#mode').textContent=(live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
+ const actions=new Map(decisions.map(d=>[d.url,d.action]));
+ const waiting=new Set(state.pending.map(g=>g.url));
+ const queue=[...state.pending,...leads].filter(g=>!actions.has(g.url)||(!waiting.has(g.url)&&['finished','winner'].includes(actions.get(g.url))))
+  .sort((a,b)=>Number(waiting.has(b.url))-Number(waiting.has(a.url)) || (b.confidence?.score??-1)-(a.confidence?.score??-1));
+ $('#mode').textContent=(snapshot?'Private review · drafts only':live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
  $('#undo').disabled=!stack.length;$('#publish').disabled=!stack.length;
- $('#publish').textContent=live?'Publish to GitHub':'Validate draft';
+ $('#publish').textContent=snapshot?'Download changes':live?'Publish to GitHub':'Validate draft';
  $('#outages').textContent=stats[0]?.alerts?.length?'Unavailable for 3 days · '+stats[0].alerts.join(', '):'';
  $('#metrics').replaceChildren();
- for(const [label,count] of [['To review',queue.length],['Reviewed',games.length],['Monitoring',brands.filter(b=>!b.paused).length],['New on latest run',stats[0]?.new??'—'],['Failed hosts',stats[0]?.failed.length??'—']]){
+ for(const [label,count] of [['Pending approval',queue.filter(g=>waiting.has(g.url)).length],['Reviewed',games.length],['Monitoring',brands.filter(b=>!b.paused).length],['New on latest run',stats[0]?.new??'—'],['Failed hosts',stats[0]?.failed.length??'—']]){
   const box=el($('#metrics'),'div','');el(box,'strong',count);el(box,'span',label);
  }
  $('nav').replaceChildren();
  for(const name of ['Review','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
- $('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
+ $('#add').hidden=!!snapshot&&tab==='Companies';$('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
  $('#add').onclick=()=>tab==='Companies'?brand():campaign();
  const rows=$('#rows');rows.replaceChildren();
  const coverage=state.coverage||{};
@@ -122,6 +138,10 @@ function render(){
     const a=el(text,'a',new URL(url).hostname+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';
   }
   if(tab==='Review'){
+    el(text,'strong',waiting.has(g.url)?'Pending approval':actions.get(g.url)||'Existing listing');
+    if(g.pageTitle && g.title!==g.pageTitle)el(text,'small',g.title);
+    if(g.dateExcerpt)el(text,'small',g.dateExcerpt);
+    if(g.suggestedStatus)el(text,'small','Suggested · '+g.suggestedStatus);
     el(text,'small',[g.kind,g.start,g.end].filter(Boolean).join(' · '));
     if(g.relatedTo||g.duplicateOf){
       const id=g.relatedTo||g.duplicateOf;
@@ -135,7 +155,9 @@ function render(){
       el(text,'strong','Evidence · '+g.confidence.score+'/100');
       el(text,'small',Object.entries(g.confidence.signals).map(([key,n])=>key+' '+(n>0?'+':'')+n).join(' · '));
     }
-    button(row,'Review',()=>campaign(g,true),'primary');
+    button(row,'Finished',()=>change(()=>decide(g,'finished')));
+    button(row,'Winners',()=>change(()=>decide(g,'winner')));
+    button(row,'Edit dates',()=>campaign(g,true),'primary');
     button(row,'Merge',()=>edit('Keep existing campaign and suppress duplicate',[['target','Keep campaign','','select']],d=>decide(g,'merged',d.target)));
     button(row,'Reject',()=>change(()=>decide(g,'rejected')));
   }else if(tab==='Campaigns'){
@@ -159,12 +181,49 @@ function render(){
       const a=el(text,'a',(result?.reachable===url?'Reached · ':'Alternate · ')+new URL(url).hostname+' ↗');
       a.href=url;a.target='_blank';a.rel='noreferrer';
     }
-    button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
+    if(snapshot)continue;button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
   }else el(text,'small',games.find(x=>x.id===g.target)?.title||g.url);
  }
  if(!rows.children.length)el(rows,'div',tab==='Crawler'?'No reports yet. The next successful crawl will record the first summary.':'No matching records','row');
 }
+// Transfer editorial edits only. Never transfer the admin session or raw queue.
+const original=structuredClone(state);
+const keys={games:'id',brands:'name',decisions:'url'};
+if(!snapshot){
+ const picker=el($('header .bar'),'input','');picker.type='file';picker.accept='.json';picker.hidden=true;
+ button($('header .bar'),'Import draft',()=>picker.click());
+ picker.onchange=async()=>{
+  try{
+   const patch=JSON.parse(await picker.files[0].text());
+   const next=structuredClone(state);
+   for(const [key,id] of Object.entries(keys)){
+    for(const {before,after} of patch[key]){
+     const idx=next[key].findIndex(x=>x[id]===(before||after)[id]);
+     if(JSON.stringify(next[key][idx])!==JSON.stringify(before))throw Error('Conflict · '+(before||after)[id]);
+     if(idx<0)next[key].push(after);
+     else next[key][idx]=after;
+    }
+   }
+   change(()=>state=next);
+   $('#feedback').textContent='Imported. Review before publishing.';
+  }catch(e){$('#feedback').textContent='Import failed · '+e.message}
+  picker.value='';
+ };
+}
 $('#publish').onclick=async()=>{
+ if(snapshot){
+  const patch={};
+  for(const [key,id] of Object.entries(keys)){
+   patch[key]=state[key].flatMap(after=>{
+    const before=original[key].find(x=>x[id]===after[id]);
+    return JSON.stringify(before)===JSON.stringify(after)?[]:[{before,after}];
+   });
+  }
+  const a=document.createElement('a');a.download='dobivka-review.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(patch)],{type:'application/json'}));a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  $('#feedback').textContent='Import this file in the local editor to publish. Nothing published yet.';return;
+ }
  if(state.live&&!confirm('Publish all edits to main? New active games can trigger automatic alerts.'))return;
  document.body.inert=true;
  try{
