@@ -16,6 +16,7 @@
       "www.skopjecitymall.mk",
       "www.superkitgo.mk",
       "www.swarovski.com",
+      "www.ttk.com.mk",
       "zia.mk"
     ],
     "errors": {
@@ -30,6 +31,7 @@
       "www.skopjecitymall.mk": "HTTP Error 429: Too Many Requests",
       "www.superkitgo.mk": "<urlopen error [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1081)>",
       "www.swarovski.com": "HTTP Error 403: Forbidden",
+      "www.ttk.com.mk": "<urlopen error timed out>",
       "zia.mk": "disallowed by robots.txt"
     },
     "outages": [
@@ -44,6 +46,7 @@
       "www.skopjecitymall.mk",
       "www.superkitgo.mk",
       "www.swarovski.com",
+      "www.ttk.com.mk",
       "zia.mk"
     ],
     "alerts": [],
