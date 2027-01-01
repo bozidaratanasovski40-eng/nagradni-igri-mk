@@ -829,7 +829,7 @@
       "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
     ],
     "channel": "publisher profile",
-    "check": "unavailable",
+    "check": "page mentions promotion",
     "kind": "result",
     "lastSeen": "2027-01-01",
     "confidence": null,
@@ -1302,12 +1302,6 @@
     "documentType": "rules"
   },
   {
-    "prize": "Вкупниот награден фонд на наградната игра изнесува 546.911,00 денари (петстотини четриест и шест илјади деветстотини и единаест денари). Организаторот ќе има обврска да го подмири и данокот на доход согласно Законот за данокот на личен доход на главната награда – Мотор Yamaha 125R.",
-    "start": "2022-05-16",
-    "end": "2022-07-20",
-    "endTime": "23:59",
-    "dateSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/oficijalni-pravila-monster_2022_final__so-dopolnuvanje.pdf",
-    "dateExcerpt": "одина. Учесниците во наградната игра, ќе можат да испраќаат пораки од 16.05.2022 година од 00:00:01 часот до 20.07.2022 година до 23:59:59 часот. 3.3",
     "pageTitle": "Правила за организирање на наградна игра „Освој уникатен Yamaha мотор!”",
     "banner": "covers/7a8d59d7cb311182232942b0.webp",
     "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/04/viber_image.jpg",
@@ -1322,13 +1316,10 @@
     "kind": "announcement",
     "lastSeen": "2027-01-01",
     "confidence": {
-      "score": 85,
+      "score": 45,
       "signals": {
         "publisher": 25,
-        "promotion": 20,
-        "period": 20,
-        "source": 10,
-        "prize": 10
+        "promotion": 20
       }
     },
     "documentType": "rules"
