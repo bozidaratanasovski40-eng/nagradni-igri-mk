@@ -1,3 +1,5 @@
+import {t,tr,sq,translate} from './language.mjs';
+import {prepare,participation,accepts,filtered as hasFilters,clearFilters} from './personal.mjs';
 import {matches,category,rulesDocument} from './search.mjs';
 let brands=[];
 const $ = selector => document.querySelector(selector);
@@ -15,9 +17,9 @@ function drawFeature(today) {
   const game = games.find(g=>g.id==='dinev-4u-2026' && category(g,today,skopjeClock())==='active') ||
     games.find(g=>g.banner && category(g,today,skopjeClock())==='active');
   const area = $('#feature');
-  area.hidden = !game || tab !== 'active' || Boolean($('#search').value.trim());
+  area.hidden = hasFilters() || !game || tab !== 'active' || Boolean($('#search').value.trim());
   if (area.hidden) return;
-  $('#feature-brand').textContent = game.brand+' · До '+dateLabel(game.end);
+  $('#feature-brand').textContent = game.brand+tr(' · До ',' · Deri më ')+dateLabel(game.end);
   $('#feature-title').textContent = game.title;
   $('#feature-prize').textContent = game.prize;
   $('#feature-img').src = game.banner;
@@ -35,6 +37,7 @@ async function initBrands() {
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('dobivka.saved') || '[]')); } catch {}
 const labels = {all:'Сите',active:'Активни',archive:'Завршени',winners:'Објави за добитници',unknown:'Непотврден рок',saved:'Зачувани',upcoming:'Претстојни',dated:'Со објавен рок'};
+for(const key in labels)labels[key]=t(labels[key]);
 function currentTab() {
   const hash=location.hash.slice(1);
   return hash==='discoveries' ? 'unknown' : Object.hasOwn(labels,hash) ? hash : 'active';
@@ -66,6 +69,7 @@ function discoveryTitle(item) {
 
 function discoveryText(game, group) {
   if (game.entry) return game.entry;
+  if(sq)return group==='winners'?'Hap njoftimin për të parë fituesit dhe udhëzimet.':'Kontrollo afatin dhe kushtet në njoftimin e organizatorit.';
   if (group === 'winners') return 'Отворете ја објавата за да ја проверите листата на добитници и начинот на подигнување на наградата.';
   if (group === 'unknown') return 'Не најдовме јасен краен рок. Пред да учествувате, проверете ги датумите и условите во изворната објава.';
   if (group === 'archive') return 'Рокот за учество истече. Во изворната објава можете да ги проверите правилата и информациите за извлекувањето.';
@@ -117,7 +121,7 @@ function setupSave(button,game,reminder) {
   function sync() {
     const selected=saved.has(game.id);
     button.querySelector('span').textContent=selected?'Зачувано':'Зачувај';
-    button.setAttribute('aria-label',(selected?'Отстрани од зачувани: ':'Зачувај: ')+game.title);
+    button.setAttribute('aria-label',(selected?tr('Отстрани од зачувани: ','Hiq nga të ruajturat: '):tr('Зачувај: ','Ruaj: '))+game.title);
     reminder.hidden=!selected;
     button.title = button.getAttribute('aria-label');
     button.setAttribute('aria-pressed',String(selected));
@@ -126,7 +130,7 @@ function setupSave(button,game,reminder) {
   button.onclick=()=>{
     if(saved.has(game.id))saved.delete(game.id);else saved.add(game.id);
     try {localStorage.setItem('dobivka.saved',JSON.stringify([...saved]));} catch {}
-    if(tab==='saved')render();else {sync();updateTabs(catalogue(),localDay.format(new Date()),skopjeClock());}
+    render();
   };
 }
 function skopjeClock() {
@@ -237,16 +241,27 @@ function render() {
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
   drawFeature(today);
   const all=catalogue(),clock=skopjeClock();
-  const results=all.filter(game=>matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt,
+  prepare(all,brands,saved,render,game=>{
+    clearFilters();
+    $('#search').value='';
+    tab=category(game,localDay.format(new Date()),skopjeClock());
+    history.replaceState(null,'','#'+tab);
+    render();
+    const target=document.getElementById('game-'+game.id);
+    if(target){target.querySelector('details').open=true;target.scrollIntoView({block:'center'});}
+  });
+  const results=all.filter(game=>accepts(game)&&matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt,
     game.isLead && new URL(game.url).hostname.split('.')[0]].filter(Boolean).join(' '),query,brands));
   updateTabs(results,today,clock);
   const filtered=results.filter(game=>tab==='all'||(tab==='saved'?saved.has(game.id):category(game,today,clock)===tab))
     .sort((a,b)=>tab==='archive'?(b.end||'').localeCompare(a.end||''):(a.end||'9999').localeCompare(b.end||'9999'));
   $('#cards').replaceChildren();
   $('#status').textContent=filtered.length ? labels[tab]+' · '+filtered.length : query ? 'Нема резултати за пребарувањето.' : 'Нема објави во оваа категорија.';
+  $('#status').textContent=t($('#status').textContent);
   if(!filtered.length && query && results.length) {
     const more=document.createElement('button');
     more.textContent='Прикажи ги сите резултати ('+results.length+')';
+    more.textContent=t(more.textContent);
     more.onclick=()=>document.querySelector('[data-tab=all]').click();
     $('#status').append(' ',more);
   }
@@ -268,7 +283,7 @@ function render() {
     }
     showCover(card,game);
     const [label,cls]=statusFor(game,group,today);
-    const badge=card.querySelector('.badge');badge.textContent=label;if(cls)badge.classList.add(cls);
+    const badge=card.querySelector('.badge');badge.textContent=t(label);if(cls)badge.classList.add(cls);
     const link = card.querySelector('a');
     link.href = game.url;
     link.textContent = game.linkLabel;
@@ -293,7 +308,12 @@ function render() {
       card.querySelector('.sources').append(a);
     }
     const reminder=actions(article,game,today,group);
+    participation(article,game,group);
     setupSave(card.querySelector('.save'),game,reminder);
+    if(sq){
+      for(const sel of ['.date','.checked']){const el=card.querySelector(sel);el.textContent=t(el.textContent)}
+      translate(card);
+    }
     $('#cards').append(card);
   }
 }
@@ -376,8 +396,8 @@ function actions(article,game,today,group){
     }catch(e){if(e.name==='AbortError')return}
     try{
       await navigator.clipboard.writeText(game.url);
-      share.lastChild.textContent='Копирано';
-      setTimeout(()=>share.lastChild.textContent='Сподели',2200);
+      share.lastChild.textContent=t('Копирано');
+      setTimeout(()=>share.lastChild.textContent=t('Сподели'),2200);
     }catch{prompt('Копирај ја врската',game.url)}
   };
   const report=control('a','Пријави грешка','M5 21V4h8l2 3h6v10h-8l-2-3H5');

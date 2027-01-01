@@ -1,3 +1,4 @@
+import {t,tr} from './language.mjs';
 const tickets = [
   [39, 'Доме сладок доме'], [37, 'Мега милионер'], [25, 'Титаниум'],
   [38, 'Урбан стил'], [9, 'Хороскоп'], [24, 'Дијамант'],
@@ -19,7 +20,7 @@ for (const [index, [id, name]] of tickets.entries()) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.onclick = () => {
     current = index;
-    preview.querySelector('#position').textContent = 'ГРЕПКА  ' + (index+1) + ' / ' + tickets.length;
+    preview.querySelector('#position').textContent = tr('ГРЕПКА  ','BILETA  ') + (index+1) + ' / ' + tickets.length;
     preview.querySelector('strong').textContent = name;
     const detail = preview.querySelector('img');
     const sides = preview.querySelectorAll('[data-side]');
@@ -27,7 +28,7 @@ for (const [index, [id, name]] of tickets.entries()) {
     const magnify = preview.querySelector('#magnify');
     function setZoom(enabled) {
       zoom.setAttribute('aria-pressed', String(enabled));
-      zoom.setAttribute('aria-label', enabled ? 'Намали' : 'Зголеми');
+      zoom.setAttribute('aria-label', t(enabled ? 'Намали' : 'Зголеми'));
       magnify.querySelector('span').textContent = zoom.getAttribute('aria-label');
       magnify.setAttribute('aria-pressed', String(enabled));
       zoom.parentElement.scrollTo(0, 0);
@@ -65,7 +66,7 @@ function selectSection() {
   if (preview.open) preview.close();
   document.querySelector('#rewards').hidden = lottery;
   document.querySelector('#lottery').hidden = !lottery;
-  document.title = 'Добивка · ' + (lottery ? 'Лото' : 'Наградни игри');
+  document.title = 'Добивка · ' + t(lottery ? 'Лото' : 'Наградни игри');
   sections.forEach((link, index) => {
     const selected = index === Number(lottery);
     link.classList.toggle('active', selected);
@@ -92,10 +93,10 @@ function showDraws() {
     const card = document.createElement('section');
     card.className = 'round';
     const heading = document.createElement('h3');
-    heading.textContent = draw.round + '. коло · ' + draw.date.split('-').reverse().join('.');
+    heading.textContent = draw.round + tr('. коло · ','. shorti · ') + draw.date.split('-').reverse().join('.');
     if (latest) {
       const badge = document.createElement('span');
-      badge.textContent = 'Последно коло';
+      badge.textContent = t('Последно коло');
       heading.prepend(badge);
     }
     const pair = document.createElement('div');
@@ -103,7 +104,7 @@ function showDraws() {
     for (const [name, values] of [['Лото 7', draw.balls], ['Џокер', draw.joker]]) {
       const panel = document.createElement('article');
       const title = document.createElement('strong');
-      title.textContent = name;
+      title.textContent = t(name);
       const numbers = document.createElement('div');
       for (const value of values) {
         const ball = document.createElement('b');
@@ -116,7 +117,7 @@ function showDraws() {
     card.append(heading,pair);
     historyList.append(card);
   }
-  if (!historyList.children.length) historyList.textContent = 'Нема достапни резултати за овој период.';
+  if (!historyList.children.length) historyList.textContent = t('Нема достапни резултати за овој период.');
 }
 const periods = document.querySelectorAll('[data-days]');
 for (const option of periods) option.onclick = () => {

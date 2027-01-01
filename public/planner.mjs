@@ -1,0 +1,42 @@
+const wall=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Skopje',dateStyle:'short',timeStyle:'medium'});
+export function instant(day,time='23:59:59'){
+  if(!day)return NaN;
+  const target=Date.parse(day+'T'+time+'Z');
+  if(!Number.isFinite(target))return NaN;
+  let utc=target;
+  for(let i=0;i<2;i++)utc+=target-Date.parse(wall.format(utc).replace(' ','T')+'Z');
+  return utc;
+}
+export function soon(game,now=Date.now()){
+  const left=instant(game.end,game.endTime)-now;
+  return game.kind!=='result'&&left>0&&left<=72*3600000&&(!game.start||instant(game.start,'00:00')<=now);
+}
+const patterns={
+ car:/автомобил|возило|џип|jeep|toyota|volkswagen|veturë|makinë|автомобил/,
+ money:/паричн|денари|ден\.|евра|€|мкд|mkd|cash|para në dorë/,
+ trip:/патува|летува|одмор|ноќева|авионск|дизниленд|исланд|дубаи|udhëtim|pushime/,
+ tech:/телефон|телевизор|лаптоп|слушалк|таблет|компјутер|iphone|samsung|garmin|smartwatch|playstation|macbook|laptop|телефони/,
+ voucher:/ваучер|подарочн|картичк|voucher|купон/
+};
+export function prizeMatch(g,key){
+  if(!key)return true;
+  const text=[g.prize,...(g.prizes||[]).map(p=>p.description),g.title].join(' ').toLowerCase();
+  return patterns[key]?.test(text)||false;
+}
+export function free(g){
+  if(typeof g.noPurchase==='boolean')return g.noPurchase;
+  const s=(g.entry||'').toLowerCase();
+  return /без (?:задолжително )?купување|не е потребно купување|no purchase necessary|pa blerje/.test(s)
+    && !/фискална|купете|купи |купи[тм]|сметка|sms|смс|уплат|плаќање/.test(s);
+}
+export function agenda(items,now=Date.now()){
+  const rows=[];
+  for(const g of items){
+    if(g.kind==='result')continue;
+    for(const [kind,date,time] of [['end',g.end,g.endTime],['draw',g.drawDate,g.drawTime]]){
+      const at=instant(date,time);
+      if(at>now)rows.push({g,kind,date,time,at});
+    }
+  }
+  return rows.sort((a,b)=>a.at-b.at);
+}

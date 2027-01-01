@@ -31,3 +31,17 @@ assert.ok(rulesDocument({pageTitle:'Правила за наградна игр�
 assert.ok(rulesDocument({url:'https://example.mk/Pravila-na-igra.pdf'}));
 assert.ok(!rulesDocument({title:'Купи, наздрави, освои!'}));
 assert.ok(!rulesDocument({kind:'result',title:'Правила и добитници'}));
+
+import {instant,soon,free,agenda,prizeMatch} from '../public/planner.mjs';
+const clock=Date.parse('2027-01-01T12:00Z');
+const sample={end:'2027-01-04',endTime:'13:00',drawDate:'2027-01-05'};
+assert.equal(instant('2027-07-01','14:00'),Date.parse('2027-07-01T12:00Z'));
+assert.ok(soon(sample,clock));
+assert.ok(!soon(sample,clock-1));
+assert.ok(!soon(sample,clock+72*3600000));
+assert.ok(!soon({...sample,kind:'result'},clock));
+assert.deepEqual(agenda([sample,{kind:'result',end:sample.end}],clock).map(x=>x.kind),['end','draw']);
+assert.ok(free({entry:'Без купување'}));
+assert.ok(!free({entry:'Купете производ и испратете сметка'}));
+assert.ok(!free({}));
+assert.ok(prizeMatch({prizes:[{description:'Патување во Рим'}]},'trip'));
