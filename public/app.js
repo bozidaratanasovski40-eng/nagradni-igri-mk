@@ -19,7 +19,9 @@ function drawFeature(today) {
   const area = $('#feature');
   area.hidden = hasFilters() || !game || tab !== 'active' || Boolean($('#search').value.trim());
   if (area.hidden) return;
-  $('#feature-brand').textContent = game.brand+tr(' · До ',' · Deri më ')+dateLabel(game.end);
+  const deadline=document.createElement('span');
+  deadline.textContent=tr('До ','Deri më ')+dateLabel(game.end);
+  $('#feature-brand').replaceChildren(game.brand,deadline);
   $('#feature-title').textContent = game.title;
   $('#feature-prize').textContent = game.prize;
   $('#feature-img').src = game.banner;
@@ -147,6 +149,12 @@ function updateTabs(items,today,clock) {
     if(name==='all') button.hidden=!$('#search').value.trim() && tab!=='all';
     else button.hidden=['dated','upcoming'].includes(name) && !count && tab!==name;
     button.setAttribute('aria-pressed',String(tab===name));
+  }
+  const current=document.querySelector('nav button[aria-pressed=true]');
+  if(current && current.parentElement.dataset.selected!==tab){
+    const bar=current.parentElement;
+    bar.dataset.selected=tab;
+    bar.scrollLeft+=current.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-current.offsetWidth)/2;
   }
 }
 async function loadDiscoveries(url) {

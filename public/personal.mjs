@@ -64,7 +64,8 @@ function update(){
  const count=notices.filter(n=>!data.read.includes(n.key)).length;
  $('#personal').replaceChildren();
  for(const [id,label,path] of menu){
-  const b=node($('#personal'),'button');b.dataset.panel=id;b.innerHTML=icon(path);node(b,'span',label);
+  const b=node($('#personal'),'button');b.dataset.panel=id;b.innerHTML=icon(path);b.setAttribute('aria-label',label);
+  node(b,'span',({entries:tr('Учества','Të miat'),news:tr('Новости','Njoftimet')})[id]||label);
   if(id==='news'&&count)node(b,'b',count);
   b.onclick=()=>show(id);
  }
@@ -73,6 +74,9 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Skopje'}).form
 export function prepare(all,companies,bookmarks,render,goto){
  items=all;brands=companies;saved=bookmarks;refresh=render;openCard=goto;
  reset.hidden=!filtered();
+ const count=flags.filter((_,i)=>on(i)).length+Number(Boolean(select.value));
+ $('#refine summary span').textContent=tr('Филтри','Filtra')+(count?' · '+count:'');
+ $('#refine').classList.toggle('applied',!!count);
  update();
 }
 export function participation(article,g,group){
