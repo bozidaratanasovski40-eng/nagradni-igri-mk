@@ -84,7 +84,7 @@ export function translate(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
    const n=walker.currentNode;
-   if(n.parentElement.matches('script,style,h3.title,.prize,.entry,.brand'))continue;
+   if(n.parentElement?.matches('script,style,h3.title,.prize,.entry,.brand'))continue;
    const text=n.data.trim();
    if(words.has(text))n.data=n.data.replace(text,words.get(text));
  }

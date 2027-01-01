@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['service/**', 'release/**', 'compose*.yaml', '.github/workflows/beta.yml']
+    paths: ['public/*.mjs', 'public/*.js', 'public/index.html', 'service/**', 'release/**', 'compose*.yaml', '.github/workflows/beta.yml']
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,12 @@ jobs:
           test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/)" = 401
           curl -kfsS -u tester:smoke https://localhost/ui.mjs >/dev/null
           test "$(curl -ks -o /dev/null -w '%{http_code}' -u tester:smoke https://localhost/dashboard.html)" = 404
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install playwright
+      - run: python3 release/browser.py
+        env:
+          CHROME_BIN: /usr/bin/google-chrome

@@ -1,3 +1,4 @@
+import {tr} from "./language.mjs";
 const options=document.querySelector('#options');
 document.querySelector('#settings').onclick=()=>options.showModal();
 const alerts=document.querySelector('#alerts');
@@ -8,8 +9,8 @@ if(window.Capacitor?.isNativePlatform?.()) {
     if(subscribed) await module.init();
     function display(){
       alerts.hidden=false;
-      alerts.textContent=subscribed?'Исклучи известувања':'Вклучи известувања';
-      notice.textContent=subscribed?'Избравте известувања за нови проверени игри. Проверете ги и дозволите на уредот.':'Со вклучување, OneSignal ќе го регистрира уредот за известувања за нови проверени игри.';
+      alerts.textContent=subscribed?tr('Исклучи известувања','Çaktivizo njoftimet'):tr('Вклучи известувања','Aktivizo njoftimet');
+      notice.textContent=subscribed?tr('Избравте известувања за нови проверени игри. Проверете ги и дозволите на уредот.','Zgjodhët njoftime për lojëra të reja të verifikuara. Kontrolloni lejet e pajisjes.'):tr('Со вклучување, OneSignal ќе го регистрира уредот за известувања за нови проверени игри.','Me aktivizimin, OneSignal do të regjistrojë pajisjen për njoftime për lojëra të reja të verifikuara.');
     }
     display();
     alerts.onclick=async()=>{
@@ -19,8 +20,8 @@ if(window.Capacitor?.isNativePlatform?.()) {
         subscribed=accepted;
         localStorage.setItem('dobivka.alerts',accepted?'yes':'no');
         display();
-        if(!accepted && !module.disabled()) notice.textContent='Дозволете известувања во поставките на уредот.';
-      } catch { notice.textContent='Промената не успеа. Обидете се повторно.'; }
+        if(!accepted && !module.disabled()) notice.textContent=tr('Дозволете известувања во поставките на уредот.','Lejoni njoftimet te cilësimet e pajisjes.');
+      } catch { notice.textContent=tr('Промената не успеа. Обидете се повторно.','Ndryshimi dështoi. Provo përsëri.'); }
       finally { alerts.disabled=false; }
     };
   }).catch(()=>{});
