@@ -10,7 +10,7 @@ cd nagradni-igri-mk
 bash release/beta.sh beta.example.com
 ```
 
-Replace beta.example.com with your hostname. Caddy provisions HTTPS. The script generates local credentials once and checks both the public 401 and authenticated feed. Use username tester. Retrieve its password from ~/.dobivka-beta/HOSTNAME/tester on the server. Save the secrets securely outside the server. Never commit or send them in chat. The private gateway blocks the admin API and strips Authorization. Leave cloud sign-in disabled in this configuration. For admin access tunnel port 8080 over SSH, open /dashboard.html and use ADMIN_TOKEN from .env.
+Replace beta.example.com with your hostname. Caddy provisions HTTPS. The script generates local credentials once and checks both the public 401 and authenticated feed. Use username tester. Retrieve its password from ~/.dobivka-beta/HOSTNAME/tester on the server. Save the secrets securely outside the server. Never commit or send them in chat. The private gateway blocks the reports API and strips Authorization. Leave cloud sign-in disabled in this configuration. For reports access tunnel port 8080 over SSH, open /dashboard.html and use ADMIN_TOKEN from .env.
 
 After a successful deployment run bash release/update.sh from the repository on an hourly system timer or cron, e.g.
 
@@ -35,3 +35,11 @@ Use --create only once. Back up ~/.dobivka/upload.p12 and retain its password se
 ## Release gate
 
 Keep private until the server test and mobile jobs pass, reviewed dates and direct links are checked, and the owner approves publication. Inspect admin/coverage.json after discovery. Search-only means a search task exists without a direct site. Checked means the site job returned without error. Neither guarantees that all games were found. Investigate reviewedWithoutExactSource, check public/checks.json and review held records before changing the approved feed.
+
+## Phone publishing
+
+Open https://YOUR-HOST/admin.html over HTTPS. Enter the private tester credentials at the gateway and then the owner's ADMIN_TOKEN from the server .env in the editor. Keep the owner key separate from the tester password in your password manager. Rotate a compromised key in .env and recreate the API container. Sign out when finished. The separate reports dashboard stays tunnel-only.
+
+Review lists pending items first. Select Edit & approve, enter the dates, then save the draft. Use Campaigns to correct an existing game. Finished and Winners can classify posts without invented dates. Reject suppresses an unwanted link. Undo works before publication. Tap Publish and confirm to commit all staged changes. Unsaved edits stay in the tab. Reload after a conflict and reapply the changes. Sign-in lasts eight hours at most and a service restart invalidates sessions.
+
+The connected website reads the published catalogue on refresh. New active campaigns can trigger configured web push. Publication stores overrides and decisions in the PostgreSQL editorial table. Keep one API replica. Back up the database before upgrades and never remove the database volume during updates. The update job imports new pending links from GitHub without replacing editorial decisions. Company monitoring remains managed in GitHub. Changes do not update the separate static preview, GitHub files or already bundled offline copies. Native clients must point to a reachable connected feed.

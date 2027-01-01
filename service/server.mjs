@@ -1,3 +1,4 @@
+import {editor} from './editor.mjs';
 import {interested} from './accounts.mjs';
 import {accounts} from './accounts.mjs';
 import {createServer} from 'node:http';
@@ -26,7 +27,9 @@ await query('CREATE TABLE IF NOT EXISTS deliveries(endpoint TEXT, campaign TEXT,
 const vault=await accounts(query,env);
 await query('CREATE TABLE IF NOT EXISTS interests(endpoint TEXT PRIMARY KEY, brands TEXT)');
 const names=['campaigns','discoveries','brands','logos','draws'];
-const read=name=>JSON.parse(readFileSync('public/'+name+'.json'));
+const bundled=name=>JSON.parse(readFileSync('public/'+name+'.json'));
+const desk=await editor(query,token,bundled);
+const read=name=>name==='campaigns'?desk.state.games:name==='discoveries'?desk.state.leads:bundled(name);
 const games=read('campaigns');
 const index=new Map([...games,...read('discoveries'),...read('discoveries').flatMap(g=>g.archiveGame?[g.archiveGame]:[])].map(g=>[g.id||g.url,g.title]));
 const previous=await query("SELECT body FROM feeds WHERE name='campaigns'");
@@ -36,10 +39,10 @@ await query('COMMIT');
 const push=env.VAPID_PUBLIC&&env.VAPID_PRIVATE&&env.VAPID_CONTACT?(await import('web-push')).default:null;
 if(push)push.setVapidDetails(env.VAPID_CONTACT,env.VAPID_PUBLIC,env.VAPID_PRIVATE);
 const pending=previous.length?games.filter(g=>g.checked&&!JSON.parse(previous[0].body).some(p=>p.id===g.id)):[];
-async function notify(){
-  if(!push||!pending.length)return;
+async function notify(batch=pending){
+  if(!push||!batch.length)return;
   const now=new Date(),timeZone='Europe/Skopje';
-  for(const g of pending){
+  for(const g of batch){
     if(category(g,now.toLocaleDateString('en-CA',{timeZone}),now.toLocaleTimeString('en-GB',{timeZone}))!=='active')continue;
     for(const {endpoint,body,brands} of await query('SELECT subscriptions.endpoint,body,brands FROM subscriptions LEFT JOIN interests ON subscriptions.endpoint=interests.endpoint')){
       if(brands&&!interested(g,JSON.parse(brands),read('brands')))continue;
@@ -67,9 +70,15 @@ createServer(async(req,res)=>{
  const path=req.url.split('?')[0];
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
  try{
+  if(path.startsWith('/api/editor/'))return await desk.handle(req,res,path,send,(next,old)=>{
+    index.clear();
+    for(const row of [...next.games,...next.leads,...next.leads.flatMap(r=>r.archiveGame?[r.archiveGame]:[])])index.set(row.id||row.url,row.title);
+    notify(next.games.filter(g=>!old.games.some(x=>x.id===g.id))).catch(()=>console.warn('Notification batch failed'));
+  });
   if(path==='/api/vault')return vault?await vault.handle(req,send):send(404,{});
   const name=path.split('/').pop().replace(/\.json$/,'');
   if(req.method==='GET'&&names.includes(name)){
+   if(name==='campaigns'||name==='discoveries')return send(200,read(name));
    const [feed]=await query('SELECT body FROM feeds WHERE name=$1',name);
    res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'public,max-age=120'});return res.end(feed.body);
   }

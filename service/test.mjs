@@ -33,4 +33,36 @@ try{
  await stop();await start();
  assert.equal((await dashboard()).reports[0].resolved,1);
  console.log('Access, validation, aggregation, resolution and restart passed');
+ const editor=async(path,data,key='',cookie='')=>fetch('http://127.0.0.1:8090/api/editor/'+path,{
+   method:data?'POST':'GET',headers:{'X-Editor':'phone','X-Editor-Key':key,Cookie:cookie},body:data?JSON.stringify(data):undefined});
+ async function login(){
+   const r=await editor('login',{},token);
+   assert.equal(r.status,200);
+   const header=r.headers.get('set-cookie');
+   assert.match(header,/HttpOnly; Secure; SameSite=Strict/);
+   return header.split(';')[0];
+ }
+ assert.equal((await editor('state')).status,401);
+ assert.equal((await editor('publish',{})).status,401);
+ assert.equal((await editor('login',{},'bad')).status,401);
+ let session=await login();
+ const state=async()=> (await editor('state',null,'',session)).json();
+ const before=await state();
+ const item={...game,id:randomUUID(),url:'https://example.mk/dobivka-test',title:'Мобилна проверка'};
+ const patch={version:before.version,games:[item],decisions:before.pending.slice(0,3).map(({url},i)=>({url,action:['approved','finished','rejected'][i],target:item.id}))};
+ const publish=data=>editor('publish',data,'',session);
+ assert.equal((await publish({...patch,games:[{...item,end:'2026-02-30'}]})).status,400);
+ assert.equal((await publish({...patch,games:[{...item,url:'javascript:void(0)'}]})).status,400);
+ assert.deepEqual((await Promise.all([publish(patch),publish(patch)])).map(r=>r.status).sort(),[200,409]);
+ const after=await state();
+ assert.equal(after.pending.length,before.pending.length-patch.decisions.length);
+ if(before.pending[1])assert(after.leads.some(g=>g.url===before.pending[1].url&&g.archived));
+ assert.equal((await publish({version:after.version,games:[{...item,title:'Edited'}],decisions:[]})).status,200);
+ await editor('logout',{},'',session);
+ assert.equal((await editor('state',null,'',session)).status,401);
+ await stop();await start();
+ session=await login();
+ assert.equal((await state()).pending.length,after.pending.length);
+ assert.equal((await (await request('campaigns')).json()).find(g=>g.id===item.id).title,'Edited');
+ console.log('Admin authentication, moderation, edit, concurrent publish and persistence passed');
 }finally{if(child?.exitCode===null&&!child.killed)await stop();rmSync(temp,{recursive:true,force:true})}

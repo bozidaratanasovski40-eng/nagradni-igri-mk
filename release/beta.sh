@@ -31,3 +31,7 @@ code=$(curl --retry 8 --retry-delay 4 --retry-all-errors -sS -o /dev/null -w '%{
 [[ "$code" == 401 ]] || { echo "Private gate failed ($code)"; exit 1; }
 printf 'user = "tester:%s"\n' "$(cat "$private/tester")" | curl --config - -fsS "https://$domain/campaigns.json" >/dev/null
 echo "Private preview https://$domain · tester credential in $private/tester"
+printf 'user = "tester:%s"\n' "$(cat "$private/tester")" | curl --config - -fsS "https://$domain/admin.html" >/dev/null
+status=$(printf 'user = "tester:%s"\n' "$(cat "$private/tester")" | curl --config - -sS -H 'X-Editor: phone' -o /dev/null -w '%{http_code}' "https://$domain/api/editor/state")
+[[ "$status" == 401 ]] || { echo "Editor access check failed ($status)"; exit 1; }
+echo "Phone editor https://$domain/admin.html · owner key ADMIN_TOKEN in server .env"

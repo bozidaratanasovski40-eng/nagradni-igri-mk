@@ -9,3 +9,10 @@ release/*
 
 !service/
 !service/**
+!admin/
+admin/*
+!admin/index.html
+!admin/pending.json
+!admin/decisions.json
+!admin/coverage.json
+!admin/stats.json

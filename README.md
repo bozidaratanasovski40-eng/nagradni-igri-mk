@@ -66,6 +66,7 @@ Optional AI review runs locally. Extract review.json from the latest review-cand
 Use a local-only model and disable cloud inference. The script queries only loopback, processes at most ten new or changed unresolved excerpts per invocation and retains only verbatim evidence in ignored review-suggestions.json. Refresh the editor to see suggestions. It never publishes AI output.
 
 ### Review before publication
+For direct mobile publishing use the [connected phone editor](release/BETA.md#phone-publishing). The steps below are for the separate local Git editor.
 
 New URLs wait in admin/pending.json. Run `npm run admin:publish` with authenticated Git access in WSL and open the one-time loopback URL printed in that terminal. The Review tab shows pending items first. Edit dates to promote a campaign (Skopje dates inclusive), use Finished for closed posts without dates, Winners for announcements or Reject for unrelated pages. Save draft stages changes. Publish to GitHub updates main. Refresh any separately hosted static build after publication.
 

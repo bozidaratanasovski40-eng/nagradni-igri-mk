@@ -29,6 +29,22 @@ jobs:
           test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/)" = 401
           curl -kfsS -u tester:smoke https://localhost/ui.mjs >/dev/null
           test "$(curl -ks -o /dev/null -w '%{http_code}' -u tester:smoke https://localhost/dashboard.html)" = 404
+          curl -kfsS -u tester:smoke https://localhost/admin.html >/dev/null
+          test "$(curl -ks -u tester:smoke -H 'X-Editor: phone' -o /dev/null -w '%{http_code}' https://localhost/api/editor/state)" = 401
+          set +x
+          python3 - <<'PY'
+          import os, ssl, json, urllib.request as http, base64, uuid
+          opener=http.build_opener(http.HTTPCookieProcessor(),http.HTTPSHandler(context=ssl._create_unverified_context()))
+          def api(path,body=None,**headers):
+              req=http.Request('https://localhost/'+path,None if body is None else json.dumps(body).encode(),{
+                  'Authorization':'Basic '+base64.b64encode(b'tester:smoke').decode(),'X-Editor':'phone',**headers})
+              return json.load(opener.open(req,timeout=10))
+          api('api/editor/login',{},**{'X-Editor-Key':os.environ['ADMIN_TOKEN']})
+          state=api('api/editor/state')
+          game={**state['games'][0],'id':str(uuid.uuid4()),'url':'https://example.mk/ci-check'}
+          api('api/editor/publish',{'version':state['version'],'games':[game],'decisions':[]})
+          assert any(x['id']==game['id'] for x in api('campaigns.json'))
+          PY
   interface:
     runs-on: ubuntu-latest
     timeout-minutes: 8

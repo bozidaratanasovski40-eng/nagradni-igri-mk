@@ -16,6 +16,14 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}label>*{di
 #metrics div{background:#e8e7fe;color:#3b3487;border-radius:18px;padding:16px}#metrics strong{font-size:26px}
 #metrics div:first-child{background:#4036aa;color:white}#feedback{color:#4236a5;font-weight:600}
 @media(max-width:600px){body{padding:12px}.text{flex-basis:100%}button{font-size:14px}}
+header{position:sticky;top:0;background:#f5f6fc;z-index:2;padding:8px 0}
+header .bar{margin:0}#feedback{position:sticky;top:120px;background:#f5f6fc;z-index:1}
+@media(max-width:620px){
+ header h1{font-size:18px;margin:0}header .bar{width:100%}header .primary{flex:1}
+ .row{padding:15px 12px;gap:8px}.row button{flex:1 0 auto}
+ button{min-height:44px;padding:10px}input,select,textarea,label>*{font-size:16px}
+ dialog{padding:16px;max-height:90dvh}dialog .bar{position:sticky;bottom:0;background:white;padding:10px 0;margin:0}
+}
 </style>
 <header><div><h1>✦ Добивка / Editor</h1><div id="mode"></div></div><div class="bar"><button id="undo">Undo</button><button id="publish" class="primary">Publish</button></div></header>
 <div id="feedback" role="status"></div><div id="outages" role="status" style="color:#a52d22;font-weight:650"></div><section id="metrics"></section>
@@ -24,12 +32,38 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}label>*{di
 <dialog><form><h2></h2><div id="fields"></div><div class="bar"><button class="primary">Save draft</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
 <script type="module">
 const snapshot=document.querySelector('#snapshot');
-const token=snapshot?'draft': location.hash.slice(1)||sessionStorage.getItem('editor');
+const phone=!snapshot&&location.pathname==='/admin.html';
+if(phone)document.querySelector("dialog .primary").textContent="Save changes";
+const token=phone?'phone':snapshot?'draft': location.hash.slice(1)||sessionStorage.getItem('editor');
 if(!token){document.body.textContent='Open the private link printed by the editor.';throw Error('Missing session')}
-if(!snapshot)sessionStorage.setItem('editor',token);
-if(!snapshot)history.replaceState(null,'','/');
+if(!phone&&!snapshot)sessionStorage.setItem('editor',token);
+if(!phone&&!snapshot)history.replaceState(null,'','/');
 const $=s=>document.querySelector(s), dialog=$('dialog');
-async function api(path,data){
+async function signIn(){
+ const box=document.createElement('dialog');
+ box.innerHTML='<form><h2>Добивка · Admin</h2><label>Admin key<input type="password" autocomplete="current-password" required></label><p role="alert"></p><button class="primary">Sign in</button></form>';
+ document.body.append(box);
+ box.oncancel=e=>e.preventDefault();
+ box.showModal();
+ await new Promise(resolve=>{
+  box.querySelector('form').onsubmit=async e=>{
+   e.preventDefault();
+   try{
+    const r=await fetch('/api/editor/login',{method:'POST',headers:{'X-Editor':'phone','X-Editor-Key':box.querySelector('input').value.trim()}});
+    if(r.ok){box.remove();resolve();return}
+   }catch{}
+   box.querySelector('p').textContent='Check your key and connection, then retry.';
+  };
+ });
+}
+async function api(path,data,retry=true){
+ if(phone){
+  const r=await fetch('/api/editor/'+path,{method:data?'POST':'GET',headers:{'X-Editor':'phone','Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(r.status===401&&retry){await signIn();return api(path,data,false)}
+  const result=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(result.error||'Server unavailable. Retry shortly.');
+  return result;
+ }
  if(snapshot)return JSON.parse(snapshot.textContent);
  const response=await fetch('/'+path,{method:data?'POST':'GET',headers:{'X-Admin':token},body:data?JSON.stringify(data):undefined});
  const result=await response.json();
@@ -81,11 +115,11 @@ function campaign(g={},lead=false){
  const fields=[['title','Game',g.pageTitle||g.title],['brand','Company',g.brand||g.source],['url','Official HTTPS link',g.url,'url'],['start','Start',g.start,'date'],['end','Deadline',g.end,'date'],['prize','Prize',g.prize,'long',true],['entry','Participation',g.entry,'long',true],['banner','Artwork · HTTPS or bundled image path',g.banner,'text',true]];
  fields.original=g;
  edit(lead?'Review and approve':'Campaign',fields,data=>{
-  const id=g.id||crypto.randomUUID();
+  const id=lead?crypto.randomUUID():g.id||crypto.randomUUID();
   data.entry||='Проверете ги условите во официјалната објава.';
   data.prize||='Погледнете ја официјалната објава за наградите.';
   const game={...data,id,checked:today,linkLabel:g.linkLabel||'Официјална објава'};
-  if(g.id)Object.assign(g,game);
+  if(!lead&&g.id)Object.assign(g,game);
   else state.games.unshift({...game,firstSeen:today});
   if(lead)decide(g,'approved',id);
  });
@@ -102,9 +136,9 @@ function render(){
  const waiting=new Set(state.pending.map(g=>g.url));
  const queue=[...state.pending,...leads].filter(g=>!actions.has(g.url)||(!waiting.has(g.url)&&['finished','winner'].includes(actions.get(g.url))))
   .sort((a,b)=>Number(waiting.has(b.url))-Number(waiting.has(a.url)) || (b.confidence?.score??-1)-(a.confidence?.score??-1));
- $('#mode').textContent=(snapshot?'Private review · drafts only':live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
+ $('#mode').textContent=(phone?'Live catalogue':snapshot?'Private review · drafts only':live?'GitHub · main':'Private sandbox · no writes')+' · '+stack.length+' unsaved changes';
  $('#undo').disabled=!stack.length;$('#publish').disabled=!stack.length;
- $('#publish').textContent=snapshot?'Download changes':live?'Publish to GitHub':'Validate draft';
+ $('#publish').textContent=phone?'Publish ('+stack.length+')':snapshot?'Download changes':live?'Publish to GitHub':'Validate draft';
  $('#outages').textContent=stats[0]?.alerts?.length?'Unavailable for 3 days · '+stats[0].alerts.join(', '):'';
  $('#metrics').replaceChildren();
  for(const [label,count] of [['Pending approval',queue.filter(g=>waiting.has(g.url)).length],['Reviewed',games.length],['Monitoring',brands.filter(b=>!b.paused).length],['New on latest run',stats[0]?.new??'—'],['Failed hosts',stats[0]?.failed.length??'—']]){
@@ -112,7 +146,7 @@ function render(){
  }
  $('nav').replaceChildren();
  for(const name of ['Review','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
- $('#add').hidden=!!snapshot&&tab==='Companies';$('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
+ $('#add').hidden=(!!snapshot||phone)&&tab==='Companies';$('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
  $('#add').onclick=()=>tab==='Companies'?brand():campaign();
  const rows=$('#rows');rows.replaceChildren();
  const coverage=state.coverage||{};
@@ -157,13 +191,13 @@ function render(){
     }
     button(row,'Finished',()=>change(()=>decide(g,'finished')));
     button(row,'Winners',()=>change(()=>decide(g,'winner')));
-    button(row,'Edit dates',()=>campaign(g,true),'primary');
+    button(row,phone?'Edit & approve':'Edit dates',()=>campaign(g,true),'primary');
     button(row,'Merge',()=>edit('Keep existing campaign and suppress duplicate',[['target','Keep campaign','','select']],d=>decide(g,'merged',d.target)));
     button(row,'Reject',()=>change(()=>decide(g,'rejected')));
   }else if(tab==='Campaigns'){
     el(text,'small',g.brand+' · '+g.start+' – '+g.end);
     button(row,'Edit',()=>campaign(g));
-    if(g.start<=today&&today<=g.end){
+    if(!phone&&g.start<=today&&today<=g.end){
       const send=button(row,'Notify',async()=>{
         if(!confirm('Send this title to all subscribers? '+g.title))return;
         send.disabled=true;
@@ -181,15 +215,20 @@ function render(){
       const a=el(text,'a',(result?.reachable===url?'Reached · ':'Alternate · ')+new URL(url).hostname+' ↗');
       a.href=url;a.target='_blank';a.rel='noreferrer';
     }
-    if(snapshot)continue;button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
+    if(snapshot||phone)continue;button(row,'Edit',()=>brand(g));button(row,g.paused?'Resume':'Pause',()=>change(()=>g.paused=!g.paused));
   }else el(text,'small',games.find(x=>x.id===g.target)?.title||g.url);
  }
  if(!rows.children.length)el(rows,'div',tab==='Crawler'?'No reports yet. The next successful crawl will record the first summary.':'No matching records','row');
 }
 // Transfer editorial edits only. Never transfer the admin session or raw queue.
-const original=structuredClone(state);
+let original=structuredClone(state);
 const keys={games:'id',brands:'name',decisions:'url'};
-if(!snapshot){
+if(phone){
+ button($('header .bar'),'Sign out',async()=>{
+  if(stack.length&&!confirm('Discard unpublished edits?'))return;
+  await api('logout',{});stack=[];location.reload();
+ });
+}else if(!snapshot){
  const picker=el($('header .bar'),'input','');picker.type='file';picker.accept='.json';picker.hidden=true;
  button($('header .bar'),'Import draft',()=>picker.click());
  picker.onchange=async()=>{
@@ -223,6 +262,25 @@ $('#publish').onclick=async()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(patch)],{type:'application/json'}));a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   $('#feedback').textContent='Import this file in the local editor to publish. Nothing published yet.';return;
+ }
+ if(phone){
+  if(!confirm('Publish these changes to Dobivka? New active campaigns may trigger alerts.'))return;
+  const patch={version:state.version};
+  for(const key of ['games','decisions']){
+   const base=new Map(original[key].map(x=>[x[keys[key]],JSON.stringify(x)]));
+   patch[key]=state[key].filter(x=>base.get(x[keys[key]])!==JSON.stringify(x));
+  }
+  $('#publish').disabled=true;
+  $('#feedback').textContent='Publishing…';
+  const locked=[...document.querySelectorAll('body > :not(dialog):not(script)')];
+  locked.forEach(el=>el.inert=true);
+  try{
+   const result=await api('publish',patch);
+   state=result.state;original=structuredClone(state);stack=[];
+   $('#feedback').textContent='Published · '+result.commit;
+  }catch(e){$('#feedback').textContent=e.message}
+  finally{locked.forEach(el=>el.inert=false);render()}
+  return;
  }
  if(state.live&&!confirm('Publish all edits to main? New active games can trigger automatic alerts.'))return;
  document.body.inert=true;

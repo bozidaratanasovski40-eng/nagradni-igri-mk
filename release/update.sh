@@ -9,7 +9,7 @@ git diff --quiet && git diff --cached --quiet || exit 1
 git fetch origin main
 git merge-base --is-ancestor HEAD FETCH_HEAD
 [[ $(git rev-parse HEAD) != $(git rev-parse FETCH_HEAD) ]] || exit 0
-if git diff --name-only HEAD FETCH_HEAD | grep -Ev '^(public/([a-z]+\.json|(covers|thumbs)/[a-z0-9_-]+\.webp)|admin/(stats|coverage)\.json)$'; then
+if git diff --name-only HEAD FETCH_HEAD | grep -Ev '^(public/([a-z]+\.json|(covers|thumbs)/[a-z0-9_-]+\.webp)|admin/(stats|coverage|pending)\.json)$'; then
   echo 'Review code changes and redeploy manually'
   exit 1
 fi
