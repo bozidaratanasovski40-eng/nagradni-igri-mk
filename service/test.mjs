@@ -45,7 +45,10 @@ try{
  assert.equal((await editor('state')).status,401);
  assert.equal((await editor('publish',{})).status,401);
  assert.equal((await editor('login',{},'bad')).status,401);
+ const adminPage=async cookie=>(await fetch('http://127.0.0.1:8090/admin.html',{headers:{cookie}})).text();
+ assert(!(await adminPage('')).includes('id="rows"'));
  let session=await login();
+ assert((await adminPage(session)).includes('id="rows"'));
  const state=async()=> (await editor('state',null,'',session)).json();
  const before=await state();
  const item={...game,id:randomUUID(),url:'https://example.mk/dobivka-test',title:'Мобилна проверка'};
@@ -64,6 +67,12 @@ try{
  session=await login();
  assert.equal((await state()).pending.length,after.pending.length);
  assert.equal((await (await request('campaigns')).json()).find(g=>g.id===item.id).title,'Edited');
+ const latest=await state();
+ assert.equal(latest.history.length,2);
+ const restored=await publish({version:latest.version,restore:latest.history[0].id});
+ assert.equal(restored.status,200);
+ assert.equal((await state()).games.find(g=>g.id===item.id).title,item.title);
+ assert.equal((await publish({version:latest.version,restore:latest.history[0].id})).status,409);
  console.log('Admin authentication, moderation, edit, concurrent publish and persistence passed');
 }finally{if(child?.exitCode===null&&!child.killed)await stop();rmSync(temp,{recursive:true,force:true})}
 
@@ -87,3 +96,8 @@ const now=new Date('2027-01-01T10:00Z');
 assert.deepEqual(publications(updated,old,now).map(x=>x.id),['active','result']);
 assert.deepEqual(publications(updated,updated,now),[]);
 console.log('Private alerts, opt-out and public notification selection passed');
+
+const {rewards}=await import('./rewards.mjs');
+const good={url:'https://example.mk/game',start:'2027-01-01',end:'2027-01-30',checked:'2027-01-01'};
+assert.deepEqual(rewards('campaigns',[good,{...good,url:'https://www.loto.mk'},{...good,rulesUrl:'https://maxbet.mk/test'},{...good,title:'Лото 7'}]),[good]);
+assert.deepEqual(rewards('discoveries',[{...good,kind:'result'}]),[]);

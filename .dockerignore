@@ -16,3 +16,4 @@ admin/*
 !admin/decisions.json
 !admin/coverage.json
 !admin/stats.json
+!admin/login.html

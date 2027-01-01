@@ -8,6 +8,8 @@ if [[ -n "${ONESIGNAL_APP_ID:-}" ]]; then
 else
   npm run android
 fi
+: "${FEED_URL:?Set connected HTTPS origin}"
+node release/play.mjs
 cd android
 sed -i.bak -E "s/versionCode [0-9]+/versionCode $BUILD_NUMBER/" app/build.gradle
 bash gradlew --no-daemon bundleRelease

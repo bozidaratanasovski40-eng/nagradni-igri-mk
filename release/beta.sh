@@ -18,6 +18,7 @@ if [[ ! -e .env ]]; then
     echo "PREVIEW_HASH='$hash'"
     echo "DB_PASS=$(openssl rand -hex 32)"
     echo "ADMIN_TOKEN=$(openssl rand -hex 32)"
+    echo "ADMIN_TOTP_SECRET=$(openssl rand 20 | base32)"
   } > "$private/server.env"
   cp "$private/server.env" .env
 fi

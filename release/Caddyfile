@@ -8,5 +8,6 @@
     }
     reverse_proxy web:8080 {
         header_up -Authorization
+        header_up X-Real-IP {remote_host}
     }
 }

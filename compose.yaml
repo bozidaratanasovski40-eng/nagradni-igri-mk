@@ -16,11 +16,18 @@ services:
       context: .
       dockerfile: service/Dockerfile
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 10s
+      timeout: 6s
+      retries: 3
     depends_on:
       db:
         condition: service_healthy
     environment:
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set a random token}
+      ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET:?set a random authenticator secret}
       AUTH_URL: ${AUTH_URL:-}
       AUTH_PUBLIC: ${AUTH_PUBLIC:-}
       AUTH_SECRET: ${AUTH_SECRET:-}

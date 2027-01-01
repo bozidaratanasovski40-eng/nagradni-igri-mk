@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['release/play.mjs', 'public/**', 'package*.json', 'capacitor.config.json', 'scripts/mobile.mjs', '.github/workflows/mobile.yml']
+    paths: ['service/rewards.mjs','release/push.sh','release/alerts.js','release/play.mjs', 'public/**', 'package*.json', 'capacitor.config.json', 'scripts/mobile.mjs', '.github/workflows/mobile.yml']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,16 @@ jobs:
         with: {node-version: 22, cache: npm}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
-      - run: npm ci && npm run android
+      - run: npm ci
+      - name: Sync Android with optional native alerts
+        env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+        run: |
+          if [[ -n "$ONESIGNAL_APP_ID" ]]; then
+            bash release/push.sh android
+          else
+            npm run android
+          fi
       - run: node release/check.mjs
       - run: node release/play.mjs
         env:

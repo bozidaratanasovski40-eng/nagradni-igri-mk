@@ -1,3 +1,4 @@
+import {rewards} from './rewards.mjs';
 import {publications,ownerAlerts,nativeAlerts} from './alerts.mjs';
 import {editor} from './editor.mjs';
 import {interested} from './accounts.mjs';
@@ -82,16 +83,24 @@ createServer(async(req,res)=>{
  const path=req.url.split('?')[0];
  const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
  try{
-  if(path.startsWith('/api/editor/'))return await desk.handle(req,res,path,send,owner,(next,old)=>{
+  if(path==='/admin.html'||path.startsWith('/api/editor/'))return await desk.handle(req,res,path,send,owner,(next,old,restore)=>{
     index.clear();
     for(const row of [...next.games,...next.leads,...next.leads.flatMap(r=>r.archiveGame?[r.archiveGame]:[])])index.set(row.id||row.url,row.title);
+    if(restore)return;
     const batch=publications(next,old);
-    nativeAlerts(batch,env).catch(()=>console.warn('Native notification failed'));
+    const allowed=new Set([...rewards('campaigns',next.games),...rewards('discoveries',next.leads)].map(r=>r.id||r.url));
+    nativeAlerts(batch.filter(g=>allowed.has(g.id)),env).catch(()=>console.warn('Native notification failed'));
     notify(batch).catch(()=>console.warn('Notification batch failed'));
   });
+  if(path==='/healthz'){
+    await query('SELECT 1');
+    return send(desk.state.games.length?200:503,{ready:Boolean(desk.state.games.length)});
+  }
+  const mobile=path.match(/^\/play\/(campaigns|discoveries|brands)\.json$/);
+  if(mobile&&req.method==='GET')return send(200,rewards(mobile[1],read(mobile[1])));
   if(path==='/api/vault')return vault?await vault.handle(req,send):send(404,{});
   const name=path.split('/').pop().replace(/\.json$/,'');
-  if(req.method==='GET'&&names.includes(name)){
+  if(req.method==='GET'&&names.includes(name)&&[('/api/'+name),('/'+name+'.json')].includes(path)){
    if(name==='campaigns'||name==='discoveries')return send(200,read(name));
    const [feed]=await query('SELECT body FROM feeds WHERE name=$1',name);
    res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'public,max-age=120'});return res.end(feed.body);

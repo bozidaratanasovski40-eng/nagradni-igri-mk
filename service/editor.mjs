@@ -57,7 +57,7 @@ function apply(current,patch){
     if(!action)(waiting.has(url)?pending:leads).push(row);
     else if(['finished','winner'].includes(action)){
       const fields=decisions.get(url).fields;
-      const post={...row,...fields,archived:action==='finished',kind:action==='winner'?'result':'announcement'};
+      const post={...row,...fields,playReviewed:Boolean(fields),archived:action==='finished',kind:action==='winner'?'result':'announcement'};
       for(const k of ['reviewReason','duplicateOf','suggestedStatus'])delete post[k];
       if(fields&&fields.end!==row.end){
         for(const k of ['endTime','rounds','dateExcerpt','dateSource'])delete post[k];
@@ -74,29 +74,62 @@ export async function editor(query,token,readPublic){
   const saved=await query('SELECT body FROM editorial WHERE id=1');
   const overrides=saved.length?JSON.parse(saved[0].body):{games:[],decisions:[],posts:[]};
   function merge(base,extra,key){return [...keyed([...base,...extra],key).values()]}
+  function hydrate(overrides){
   const restored=merge(seed.leads,overrides.posts,'url');
   const known=keyed(restored,'url');
-  let state=apply({...seed,games:merge(seed.games,overrides.games,'id'),leads:restored,
+  return apply({...seed,games:merge(seed.games,overrides.games,'id'),leads:restored,
     pending:seed.pending.filter(r=>!known.has(r.url)),decisions:merge(seed.decisions,overrides.decisions,'url')},{games:[],decisions:[]});
+  }
+  let state=hydrate(overrides);
+  let history=overrides.history||[];
+  const summaries=()=>history.map(({at,id,description})=>({at,id,description}));
+  const secret=process.env.ADMIN_TOTP_SECRET;
+  if(process.env.DATABASE_URL&&!/^[A-Z2-7]{32}$/.test(secret||''))throw Error('Configure ADMIN_TOTP_SECRET');
+  const otp=secret?new (await import('otpauth')).TOTP({secret}):null;
+  const failures=new Map();
+  await query('CREATE TABLE IF NOT EXISTS editor_codes(id INTEGER PRIMARY KEY, tick BIGINT)');
   await query('INSERT INTO editorial VALUES(1,$1,$2) ON CONFLICT(id) DO UPDATE SET version=excluded.version',state.version,JSON.stringify(overrides));
   const meta={live:true,push:false,suggestions:{},stats:read('stats'),coverage:read('coverage'),brands:readPublic('brands')};
   async function handle(req,res,path,send,owner,onChange){
-    if(req.headers['x-editor']!=='phone')return send(403,{});
+
     const sid=req.headers.cookie?.split(/; */).find(v=>v.startsWith(cookie+'='))?.slice(cookie.length+1);
+    const valid=sessions.get(sid)>Date.now();
+    if(path==='/admin.html'&&req.method==='GET'){
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'});
+      return res.end(readFileSync(valid?'admin/index.html':'admin/login.html'));
+    }
+    if(req.headers['x-editor']!=='phone')return send(403,{});
     const post=req.method==='POST';
     const setCookie=(id,age)=>res.setHeader('Set-Cookie',cookie+'='+id+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+age);
     if(path==='/api/editor/login'&&post){
+      const ip=req.headers['x-real-ip']||req.socket.remoteAddress;
+      const now=Date.now();
+      for(const [addr,row] of failures)if(row.until<=now)failures.delete(addr);
+      const attempts=failures.get(ip)||{count:0,until:now+60000};
+      if(attempts.count>=6)return send(429,{error:'Retry in one minute'});
+      attempts.count++;
+      failures.set(ip,attempts);
       const key=Buffer.from(req.headers['x-editor-key']||'');
-      if(key.length!==Buffer.byteLength(token)||!timingSafeEqual(key,Buffer.from(token)))return send(401,{error:'Invalid admin key'});
+      const deny=()=>send(401,{error:'Invalid credentials'});
+      if(key.length!==Buffer.byteLength(token)||!timingSafeEqual(key,Buffer.from(token)))return deny();
+      if(otp){
+        const delta=otp.validate({token:req.headers['x-editor-code']||'',window:1,timestamp:now});
+        if(delta===null)return deny();
+        const tick=Math.floor(now/30000)+delta;
+        const rows=await query('INSERT INTO editor_codes VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET tick=excluded.tick WHERE editor_codes.tick<excluded.tick RETURNING tick',tick);
+        if(!rows.length)return deny();
+      }
+      failures.delete(ip);
+      sessions.delete(sid);
       const id=randomUUID();
       for(const [k,expiry] of sessions)if(expiry<Date.now())sessions.delete(k);
       if(sessions.size>=20)sessions.delete(sessions.keys().next().value);
-      sessions.set(id,Date.now()+8*3600000);setCookie(id,28800);
+      sessions.set(id,Date.now()+3600000);setCookie(id,3600);
       return send(200,{ok:true});
     }
-    if(!(sessions.get(sid)>Date.now()))return send(401,{error:'Sign in again'});
+    if(!valid)return send(401,{error:'Sign in again'});
     if(path==='/api/editor/logout'&&post){sessions.delete(sid);setCookie('',0);return send(200,{ok:true})}
-    if(path==='/api/editor/state'&&req.method==='GET')return send(200,{...meta,...state});
+    if(path==='/api/editor/state'&&req.method==='GET')return send(200,{...meta,...state,history:summaries()});
     if(!['/api/editor/publish','/api/editor/alerts'].includes(path)||!post)return send(404,{});
     let raw='';
     req.setEncoding('utf8');
@@ -108,8 +141,13 @@ export async function editor(query,token,readPublic){
     try{
       const patch=JSON.parse(raw);
       if(patch.version!==current.version)return conflict();
-      next=apply(current,patch);
+      if(patch.restore){
+        const item=history.find(x=>x.id===patch.restore);
+        assert(item);
+        next=hydrate(item.snapshot);
+      }else next=apply(current,patch);
     }catch{return send(400,{error:'Check campaign dates, URLs and duplicate records.'})}
+    const snapshot=next=>{
     const differences=(key,id)=>{
       const original=keyed(seed[key],id);
       return next[key].filter(row=>changed(row,original.get(row[id])));
@@ -117,11 +155,21 @@ export async function editor(query,token,readPublic){
     const changes={games:differences('games','id'),decisions:differences('decisions','url')};
     const pinned=keyed(changes.decisions,'url');
     changes.posts=next.leads.filter(r=>pinned.has(r.url));
+    return changes;
+    };
+    const changes=snapshot(next);
+    const restore=Boolean(JSON.parse(raw).restore);
+    const description=restore?'Restore':[
+      ...next.games.filter(g=>changed(g,keyed(current.games,'id').get(g.id))).map(g=>g.title),
+      ...next.decisions.filter(d=>changed(d,keyed(current.decisions,'url').get(d.url))).map(d=>d.action+' · '+new URL(d.url).hostname)
+    ].join(', ').slice(0,250);
+    changes.history=[{at:new Date().toISOString(),id:randomUUID(),description,snapshot:snapshot(current)},...history].slice(0,15);
     const updated=await query('UPDATE editorial SET version=$1,body=$2 WHERE id=1 AND version=$3 RETURNING version',next.version,JSON.stringify(changes),current.version);
     if(!updated.length)return conflict();
     state=next;
-    onChange(next,current);
-    return send(200,{commit:next.version.slice(0,8),state:{...meta,...next}});
+    history=changes.history;
+    onChange(next,current,restore);
+    return send(200,{commit:next.version.slice(0,8),state:{...meta,...next,history:summaries()}});
   }
   return {handle,get state(){return state}};
 }

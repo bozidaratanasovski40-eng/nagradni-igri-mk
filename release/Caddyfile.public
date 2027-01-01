@@ -1,0 +1,10 @@
+{$DOMAIN} {
+    encode zstd gzip
+    @blocked path /dashboard.html /api/admin*
+    respond @blocked 404
+    @editor path /admin.html /admin-sw.js /api/editor/*
+    header @editor X-Robots-Tag "noindex, nofollow"
+    reverse_proxy web:8080 {
+        header_up X-Real-IP {remote_host}
+    }
+}

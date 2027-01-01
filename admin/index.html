@@ -41,27 +41,14 @@ if(!token){document.body.textContent='Open the private link printed by the edito
 if(!phone&&!snapshot)sessionStorage.setItem('editor',token);
 if(!phone&&!snapshot)history.replaceState(null,'','/');
 const $=s=>document.querySelector(s), dialog=$('dialog');
-async function signIn(){
- const box=document.createElement('dialog');
- box.innerHTML='<form><h2>Добивка · Admin</h2><label>Admin key<input type="password" autocomplete="current-password" required></label><p role="alert"></p><button class="primary">Sign in</button></form>';
- document.body.append(box);
- box.oncancel=e=>e.preventDefault();
- box.showModal();
- await new Promise(resolve=>{
-  box.querySelector('form').onsubmit=async e=>{
-   e.preventDefault();
-   try{
-    const r=await fetch('/api/editor/login',{method:'POST',headers:{'X-Editor':'phone','X-Editor-Key':box.querySelector('input').value.trim()}});
-    if(r.ok){box.remove();resolve();return}
-   }catch{}
-   box.querySelector('p').textContent='Check your key and connection, then retry.';
-  };
- });
+if(phone){
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ setTimeout(()=>{window.onbeforeunload=null;location.reload()},3600000);
 }
 async function api(path,data,retry=true){
  if(phone){
   const r=await fetch('/api/editor/'+path,{method:data?'POST':'GET',headers:{'X-Editor':'phone','Content-Type':'application/json'},body:JSON.stringify(data)});
-  if(r.status===401&&retry){await signIn();return api(path,data,false)}
+  if(r.status===401){window.onbeforeunload=null;location.reload();throw Error('Session expired')}
   const result=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(result.error||'Server unavailable. Retry shortly.');
   return result;
@@ -160,7 +147,7 @@ function render(){
   const box=el($('#metrics'),'div','');el(box,'strong',count);el(box,'span',label);
  }
  $('nav').replaceChildren();
- for(const name of ['Review','Listings','Campaigns','Companies','Crawler','Decisions'])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
+ for(const name of ['Review','Listings','Campaigns','Companies','Crawler','Decisions',...(phone?['History']:[])])button($('nav'),name,()=>{tab=name;$('#query').value='';render()},tab===name?'selected':'');
  $('#add').hidden=(!!snapshot||phone)&&tab==='Companies';$('#add').textContent=tab==='Companies'?'+ Company':'+ Campaign';
  $('#add').onclick=()=>tab==='Companies'?brand():campaign();
  const rows=$('#rows');rows.replaceChildren();
@@ -171,11 +158,24 @@ function render(){
    el(summary,'strong','Last run · '+coverage.date);
    el(summary,'small',Object.entries(coverage.coverage).map(([key,n])=>key+' '+n).join(' · '));
  }
- const list={Review:queue.filter(g=>waiting.has(g.url)),Listings:queue.filter(g=>!waiting.has(g.url)),Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions}[tab];
+ const list={Review:queue.filter(g=>waiting.has(g.url)),Listings:queue.filter(g=>!waiting.has(g.url)),Campaigns:games,Companies:brands,Crawler:stats,Decisions:decisions,History:state.history}[tab];
  for(const g of list){
   const result=tab==='Companies'?results.get(g.name):null;
   if(!JSON.stringify([g,result]).toLowerCase().includes($('#query').value.toLowerCase()))continue;
   const row=el(rows,'div','','row'),text=el(row,'div','','text');
+  if(tab==='History'){
+    el(text,'strong',new Date(g.at).toLocaleString());
+    el(text,'small',g.description);
+    button(row,'Restore previous version',async()=>{
+      if(stack.length)return alert('Publish or undo your edits first.');
+      if(!confirm('Restore the entire catalogue to just before this change? Alerts will not be resent.'))return;
+      try{
+        const result=await api('publish',{restore:g.id,version:state.version});
+        state=result.state;original=structuredClone(state);render();$('#feedback').textContent='Restored';
+      }catch(e){$('#feedback').textContent=e.message}
+    });
+    continue;
+  }
   el(text,'strong',g.name||g.pageTitle||g.title||g.date||g.action);
   if(tab==='Crawler'){
     el(text,'small',g.sites+' checks · '+g.new+' new · '+g.seen+' seen · '+g.failed.length+' failed hosts');

@@ -1,0 +1,28 @@
+<!doctype html><html lang="mk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Добивка · Најава</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#191d36;font:16px/1.5 system-ui;display:grid;place-items:center;min-height:100dvh;padding:18px}
+main{width:min(420px,100%);padding:clamp(22px,6vw,38px);background:white;border-radius:28px;box-shadow:0 15px 55px #18295712}
+h1{letter-spacing:-1px;line-height:1.15;font-size:28px}strong{color:#5145cc}
+input,button{display:block;width:100%;margin:6px 0 16px;border:1px solid #ccd2df;border-radius:14px;font:inherit;padding:14px}
+button{background:#5045cb;color:white;font-weight:650;cursor:pointer;border:none}label{font-weight:600;font-size:15px}input{font-size:17px}button:disabled{opacity:.6}
+[role=alert]{color:#ae2747}a{color:#5145cc}
+</style>
+<main><strong>Добивка</strong><h1>Администраторска најава</h1>
+<form method="post" action="/api/editor/login">
+<input hidden autocomplete="username" value="owner">
+<label>Администраторски клуч<input type="password" required autocomplete="current-password" id="key"></label>
+<label id="second">Код од апликацијата за автентикација<input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" id="otp" placeholder="000000"></label>
+<p role="alert"></p><button>Најави се</button></form><a href="/">← Назад кон Добивка</a></main>
+<script>
+const form=document.querySelector('form'),submit=form.querySelector('button');
+form.onsubmit=async e=>{
+ e.preventDefault();submit.disabled=true;
+ try{
+  const result=await fetch('/api/editor/login',{method:'POST',headers:{'X-Editor':'phone','X-Editor-Key':document.querySelector('#key').value.trim(),'X-Editor-Code':document.querySelector('#otp').value}});
+  if(result.ok){form.reset();location.replace('/admin.html');return}
+  document.querySelector('[role=alert]').textContent=result.status===429?'Почекајте една минута и обидете се повторно.':'Проверете ги клучот и кодот.';
+ }catch{document.querySelector('[role=alert]').textContent='Проверете ја врската.'}
+ submit.disabled=false;
+};
+</script></html>

@@ -13,7 +13,9 @@ if git diff --name-only HEAD FETCH_HEAD | grep -Ev '^(public/([a-z]+\.json|(cove
   echo 'Review code changes and redeploy manually'
   exit 1
 fi
-dc=(docker compose -f compose.yaml -f compose.beta.yaml)
+mode=${DOBIVKA_MODE:-beta}
+[[ "$mode" == beta || "$mode" == public ]] || exit 2
+dc=(docker compose -f compose.yaml -f "compose.$mode.yaml")
 backup="$HOME/.dobivka-backups"
 mkdir -p "$backup"
 "${dc[@]}" exec -T db pg_dump -U postgres -Fc dobivka > "$backup/$(date -u +%Y%m%dT%H%M%S).dump"
