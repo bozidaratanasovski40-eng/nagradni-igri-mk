@@ -1,5 +1,28 @@
 [
   {
+    "date": "2027-01-01",
+    "sites": 403,
+    "new": 0,
+    "seen": 71,
+    "failed": [
+      "crosig.mk",
+      "ddstore.mk",
+      "kozuvcanka.com.mk",
+      "news.google.com",
+      "tikves.com.mk",
+      "www.anhoch.com",
+      "www.kinder.com",
+      "www.neptun.mk",
+      "www.nestle.mk",
+      "www.redbull.com",
+      "www.superkitgo.mk",
+      "www.swarovski.com",
+      "www.ttk.com.mk",
+      "www.unibank.mk",
+      "zia.mk"
+    ]
+  },
+  {
     "date": "2026-12-31",
     "sites": 403,
     "new": 0,
