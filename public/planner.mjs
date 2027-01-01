@@ -16,6 +16,7 @@ const patterns={
  money:/паричн|денари|ден\.|евра|€|мкд|mkd|cash|para në dorë/,
  trip:/патува|летува|одмор|ноќева|авионск|дизниленд|исланд|дубаи|udhëtim|pushime/,
  tech:/телефон|телевизор|лаптоп|слушалк|таблет|компјутер|iphone|samsung|garmin|smartwatch|playstation|macbook|laptop|телефони/,
+ home:/мебел|кујн|домаќин|машина за|фрижидер|правосмукал|апарат за кафе|клима уред|air fryer|shtëpi|frigorifer/,
  voucher:/ваучер|подарочн|картичк|voucher|купон/
 };
 export function prizeMatch(g,key){
@@ -39,4 +40,19 @@ export function agenda(items,now=Date.now()){
     }
   }
   return rows.sort((a,b)=>a.at-b.at);
+}
+
+export function receiptFields(text){
+ const match=text.match(/(\d{1,2})[./-](\d{1,2})[./-](20\d\d)/);
+ const date=match&&[match[3],match[2].padStart(2,'0'),match[1].padStart(2,'0')].join('-');
+ const number=text.match(/(?:број|бр\.?|nr\.?|receipt|сметка|#)\s*[:#-]?\s*([0-9]{3,})/iu)?.[1];
+ const cost=text.match(/(?:вкупно|total|gjithsej)\s*[:=-]?\s*(\d+(?:[.,]\d{1,2})?)(?![\d.,])/iu)?.[1].replace(',','.');
+ return {date,number,cost};
+}
+export function containsCode(text,code){
+ const norm=s=>s.trim().normalize('NFKC').toUpperCase();
+ const term=norm(code);
+ if(!term)return false;
+ const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ return new RegExp('(?:^|[^\\p{L}\\p{N}_-])'+escaped+'(?![\\p{L}\\p{N}_-])','u').test(norm(text));
 }

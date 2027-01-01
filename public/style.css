@@ -229,3 +229,26 @@ body #sections a{flex:1 1 0;display:grid;place-items:center;padding:8px 3px}
 .correction p{margin:14px 0}
 .correction button{display:block;width:100%;background:var(--soft);border:0;border-radius:30px;margin-top:8px}
 .correction::backdrop{background:#0007}
+
+#feature,#cards .ticket{cursor:pointer}
+#cards .ticket h3,#cards .ticket h3 a,#cards .ticket h3 a:visited,.full-page .ticket h1{color:var(--ink)}
+#cards .ticket:focus-within{outline:2px solid var(--green);outline-offset:3px}
+@media(hover:hover){#cards .ticket:hover{box-shadow:0 6px 24px #0002,0 0 0 1px var(--line)}}
+#planner .wallet-open,#planner .wallet .primary{background:var(--action);color:white;border:0;border-radius:22px}
+#planner select,.wallet input,.wallet textarea{display:block;width:100%;padding:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px system-ui;border-radius:12px}
+#planner label:has(select),#planner .wallet label{display:grid;width:100%;margin:10px 0;color:var(--muted)}
+#planner .wallet h3{text-transform:none;overflow-wrap:anywhere}
+.wallet section{padding:14px;background:var(--surface);border-radius:18px;margin:12px 0;overflow-wrap:anywhere}
+.wallet button{margin:4px 4px 4px 0}
+.wallet img{width:100%;max-height:50vh;object-fit:contain;border-radius:10px}
+.wallet input{min-width:0}
+.wallet summary{font-weight:600;cursor:pointer;padding:12px 0;color:var(--green)}
+.wallet .totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wallet .totals div{padding:12px 5px;text-align:center;background:var(--soft);border-radius:14px;font-size:12px}
+.wallet .totals strong{display:block;font-size:18px}
+#planner .wallet .danger{color:var(--ink);background:transparent;text-decoration:underline;border:0}
+#planner .wallet form{position:static;display:block;padding:0}
+#planner .wallet form button{width:auto;font-size:14px;border-radius:22px;line-height:1.4}
+#planner .wallet form button.primary{background:var(--action);color:#fff}
+#planner .wallet label{grid-template-columns:minmax(0,1fr)}
+.wallet .totals div{overflow-wrap:anywhere}

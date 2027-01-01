@@ -45,3 +45,11 @@ assert.ok(free({entry:'Без купување'}));
 assert.ok(!free({entry:'Купете производ и испратете сметка'}));
 assert.ok(!free({}));
 assert.ok(prizeMatch({prizes:[{description:'Патување во Рим'}]},'trip'));
+
+import {receiptFields,containsCode} from '../public/planner.mjs';
+assert.deepEqual(receiptFields('БР. 00123 31.12.2026 ВКУПНО 349,50'),{date:'2026-12-31',number:'00123',cost:'349.50'});
+assert.ok(containsCode('Код AB-123.', 'ab-123'));
+assert.ok(!containsCode('Код XAB-123', 'AB-123'));
+assert.ok(!containsCode('Код AB-123', '123'));
+assert.ok(!containsCode('Код AB-123', 'AB.123'));
+assert.ok(prizeMatch({prize:'Фрижидер'},'home'));

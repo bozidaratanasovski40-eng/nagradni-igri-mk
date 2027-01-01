@@ -1,3 +1,4 @@
+import {wallet,overview,removeReceipts} from './wallet.mjs';
 import {sq,tr,t} from './language.mjs';
 import {soon,prizeMatch,free,agenda} from './planner.mjs';
 import {matches} from './search.mjs';
@@ -25,7 +26,7 @@ const modal=$('#planner'),body=$('#plan-body'),filters=$('#filters');
 let items=[],brands=[],saved=new Set(),notices=[],refresh,openCard;
 const select=node(filters,'select');
 select.ariaLabel=tr('Вид на награда','Lloji i çmimit');
-for(const [value,label] of Object.entries({'':tr('Сите награди','Të gjitha çmimet'),car:tr('Автомобили','Makina'),money:tr('Пари','Para'),trip:tr('Патувања','Udhëtime'),tech:tr('Техника','Teknologji'),voucher:tr('Ваучери','Kuponë')}))node(select,'option',label).value=value;
+for(const [value,label] of Object.entries({'':tr('Сите награди','Të gjitha çmimet'),car:tr('Автомобили','Makina'),money:tr('Пари','Para'),trip:tr('Патувања','Udhëtime'),tech:tr('Техника','Teknologji'),home:tr('Дом и техника','Shtëpi'),voucher:tr('Ваучери','Kuponë')}))node(select,'option',label).value=value;
 const flags=[tr('Без купување','Pa blerje'),tr('До 72 ч.','72 orë'),tr('Следени','Të ndjekura')].map(label=>{
  const b=node(filters,'button',label);
  b.setAttribute('aria-pressed','false');
@@ -44,6 +45,15 @@ function follows(g){
    const term=name.toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim();
    return term&&(text.includes(' '+term+' ')||(term.length>3&&text.replaceAll(' ','').includes(term.replaceAll(' ',''))));
  }));
+}
+export function recommend(list){
+ const history=Object.keys(data.entries);
+ if(!data.preference&&!data.following.length&&!history.length&&!saved.size)return null;
+ const previous=items.filter(g=>history.includes(g.id));
+ const score=g=>(follows(g)?8:0)+(data.preference&&prizeMatch(g,data.preference)?6:0)
+   +(previous.some(x=>x.brand===g.brand)?3:0)+(soon(g)?2:0)
+   +(saved.has(g.id)?1:0)-(history.includes(g.id)?12:0);
+ return list.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 export function accepts(g){
  return prizeMatch(g,select.value)&&(!on(0)||free(g))&&(!on(1)||soon(g))&&(!on(2)||follows(g));
@@ -87,11 +97,11 @@ export function participation(article,g,group){
  function sync(){
   const active=Object.hasOwn(data.entries,g.id);
   b.setAttribute('aria-pressed',String(active));
-  b.textContent=active?tr('✓ Учествував · Отстрани','✓ Mora pjesë · Hiq'):tr('+ Означи дека учествував','+ Shëno pjesëmarrjen');
+  b.textContent=active?tr('✓ Учествував · Мои сметки','✓ Mora pjesë · Faturat'):tr('+ Означи дека учествував','+ Shëno pjesëmarrjen');
  }
  sync();
  b.onclick=()=>{
-  if(Object.hasOwn(data.entries,g.id))delete data.entries[g.id];
+  if(Object.hasOwn(data.entries,g.id)){show('entries');edit(g.id);return}
   else data.entries[g.id]={date:today(),title:g.title,url:g.url};
   save();sync();update();
  };
@@ -103,17 +113,31 @@ function row(g,caption){
  b.onclick=()=>{modal.close();openCard(g)};
  return line;
 }
+function edit(id){
+ const entry=data.entries[id];
+ const game=items.find(g=>g.id===id);
+ const winners=items.filter(g=>g.kind==='result'&&g.relatedTo===id);
+ wallet(body,id,entry,game,winners,()=>show('entries'),async()=>{
+   if(!confirm(tr('Да се избришат учеството и сите сметки за оваа игра?','Të fshihet pjesëmarrja dhe të gjitha faturat?')))return;
+   await removeReceipts(id);
+   delete data.entries[id];save();refresh();show('entries');
+ });
+}
 function show(id){
  body.replaceChildren();
  $('#plan-title').textContent=menu.find(v=>v[0]===id)[1];
  if(!modal.open)modal.showModal();
  if(id==='entries'){
   node(body,'p',tr('Лична евиденција на овој уред. Пријавувањето се врши кај организаторот.','Shënime në këtë pajisje. Regjistrohu te organizatori.'));
+  if(Object.keys(data.entries).length)overview(node(body,'div','','wallet'),Object.keys(data.entries));
   for(const [key,entry] of Object.entries(data.entries).reverse()){
    const g=items.find(g=>g.id===key);
    const line=g?row(g,tr('Означено на ','Shënuar më ')+date(entry.date)):node(body,'div','','plan-row');
    if(!g)node(line,'span',entry.title);
-   node(line,'button',tr('Отстрани','Hiq')).onclick=()=>{delete data.entries[key];save();refresh();show(id)};
+   const editButton=node(line,'button',tr('Сметки','Faturat'),'wallet-open');
+   editButton.onclick=()=>edit(key);
+   if(g?.drawDate)node(line.querySelector('.plan-link'),'small',types.draw+' · '+date(g.drawDate));
+   if(g&&items.some(x=>x.relatedTo===key&&x.kind==='result'))node(line.querySelector('.plan-link'),'small',types.winner);
   }
   if(!Object.keys(data.entries).length)node(body,'p',tr('Означете „Учествував“ на картичката на играта.','Shëno pjesëmarrjen te karta e lojës.'));
  }
@@ -131,6 +155,11 @@ function show(id){
   if(!events.length)node(body,'p',tr('Нема потврдени датуми.','Nuk ka data të konfirmuara.'));
  }
  if(id==='brands'){
+  const pref=node(body,'label',tr('Омилена награда · За тебе','Çmimi i preferuar · Për ty'));
+  const choice=select.cloneNode(true);choice.value=data.preference||'';pref.append(choice);
+  choice.onchange=()=>{data.preference=choice.value;save();refresh()};
+  node(body,'p',tr('Почетната игра се избира според наградата, следените брендови, учествата и роковите.','Loja kryesore zgjidhet sipas çmimit, markave, pjesëmarrjeve dhe afateve.'));
+
   const q=node(body,'input');q.type='search';q.placeholder=tr('Најди бренд…','Gjej markën…');q.ariaLabel=q.placeholder;
   const list=node(body,'div');
   function draw(){

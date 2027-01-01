@@ -11,7 +11,7 @@ document.querySelector('#rewards').append(page);
 let checks=[];
 fetch('checks.json').then(r=>r.json()).then(rows=>{if(Array.isArray(rows)){checks=rows;render()}}).catch(()=>{});
 import {t,tr,sq,translate} from './language.mjs';
-import {prepare,participation,accepts,filtered as hasFilters,clearFilters} from './personal.mjs';
+import {recommend,prepare,participation,accepts,filtered as hasFilters,clearFilters} from './personal.mjs';
 import {matches,category,rulesDocument} from './search.mjs';
 const thumbs=new Map();
 fetch('thumbs.json').then(r=>r.json()).then(data=>{for(const [path,width] of Object.entries(data))thumbs.set(path,width);render()}).catch(()=>{});
@@ -28,8 +28,8 @@ function state(game,today) {
   return ['Активна','active'];
 }
 function drawFeature(today) {
-  const game = games.find(g=>g.id==='dinev-4u-2026' && category(g,today,skopjeClock())==='active') ||
-    games.find(g=>g.banner && category(g,today,skopjeClock())==='active');
+  const active=games.filter(g=>g.banner&&category(g,today,skopjeClock())==='active');
+  const game=recommend(active)||active.find(g=>g.id==='dinev-4u-2026')||active[0];
   const area = $('#feature');
   area.hidden = hasFilters() || !game || tab !== 'active' || Boolean($('#search').value.trim());
   if (area.hidden) return;
@@ -40,6 +40,7 @@ function drawFeature(today) {
   $('#feature-prize').textContent = game.prize;
   $('#feature-img').src = game.banner;
   $('#feature-open').onclick=()=>location.hash=route(game);
+  area.onclick=e=>{if(!e.target.closest('button')&&!window.getSelection()?.toString())$('#feature-open').click()};
 }
 async function initBrands() {
   const response = await fetch('brands.json');
@@ -264,7 +265,7 @@ function showCover(card, game) {
 function render() {
   const today = localDay.format(new Date());
   const query = $('#search').value.trim().toLocaleLowerCase('mk');
-  drawFeature(today);
+
   const all=catalogue(),clock=skopjeClock();
   prepare(all,brands,saved,render,game=>{
     clearFilters();
@@ -275,6 +276,7 @@ function render() {
     const target=document.getElementById('game-'+game.id);
     if(target){target.querySelector('details').open=true;target.scrollIntoView({block:'center'});}
   });
+  drawFeature(today);
   const results=all.filter(game=>accepts(game)&&matches([game.title,game.brand,game.prize,game.entry,game.dateExcerpt,
     game.isLead && new URL(game.url).hostname.split('.')[0]].filter(Boolean).join(' '),query,brands));
   updateTabs(results,today,clock);
@@ -371,6 +373,11 @@ function render() {
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         e.preventDefault();history.pushState({fromList:true},'',open.href);render();
       };
+      article.addEventListener('click',e=>{
+        if(e.defaultPrevented||e.target.closest('a,button,summary,input,select,textarea,label,[role=button]')||window.getSelection()?.toString())return;
+        if(e.ctrlKey||e.metaKey||e.shiftKey)window.open(open.href,'_blank','noopener');
+        else open.click();
+      });
       title.replaceChildren(open);
       $('#cards').append(card);
     }
