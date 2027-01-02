@@ -13,7 +13,7 @@
     "channel": "sitemap",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 25,
       "signals": {
@@ -37,7 +37,7 @@
     "channel": "sitemap",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 25,
       "signals": {
@@ -65,7 +65,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 50,
       "signals": {
@@ -91,7 +91,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 20,
       "signals": {
@@ -114,7 +114,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 20,
       "signals": {
@@ -137,7 +137,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 20,
       "signals": {
@@ -157,7 +157,7 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 0,
       "signals": {}
@@ -179,7 +179,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 50,
       "signals": {
@@ -201,7 +201,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 20,
       "signals": {
@@ -221,7 +221,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 20,
       "signals": {
@@ -241,7 +241,7 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 0,
       "signals": {}
@@ -261,7 +261,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -449,10 +449,33 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 0,
       "signals": {}
+    },
+    "documentType": "campaign"
+  },
+  {
+    "pageTitle": "Освежи се и освој вредни награди",
+    "banner": "covers/92d03d1e43b9478bca5b93f9.webp",
+    "bannerSource": "https://pivaraskopje.com.mk/wp-content/uploads/2025/09/v3-ni-rosa-powerade-fuzetea-1960x1114px-sportsko-kapce-final.jpg",
+    "url": "https://pivaraskopje.com.mk/prize_game/osvezhi-se-i-osvo%d1%98-vredni-nagradi/",
+    "title": "osvezhi se i osvoј vredni nagradi",
+    "source": "pivaraskopje.com.mk",
+    "foundVia": [
+      "https://pivaraskopje.com.mk/en/24-7-portfolio/prize-games/"
+    ],
+    "channel": "publisher profile",
+    "check": "page mentions promotion",
+    "kind": "announcement",
+    "lastSeen": "2027-01-02",
+    "confidence": {
+      "score": 45,
+      "signals": {
+        "publisher": 25,
+        "promotion": 20
+      }
     },
     "documentType": "campaign"
   },
@@ -469,7 +492,7 @@
     "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -493,7 +516,7 @@
     "channel": "publisher profile",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -514,7 +537,7 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 25,
       "signals": {
@@ -535,7 +558,7 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 25,
       "signals": {
@@ -557,7 +580,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -580,7 +603,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -603,7 +626,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -626,7 +649,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -649,7 +672,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -672,7 +695,7 @@
     "channel": "sitemap",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -696,7 +719,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -720,7 +743,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -744,7 +767,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -767,7 +790,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -789,7 +812,7 @@
     "channel": "website",
     "check": "unconfirmed",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 0,
       "signals": {}
@@ -808,7 +831,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {
@@ -831,7 +854,7 @@
     "channel": "website",
     "check": "page mentions promotion",
     "kind": "announcement",
-    "lastSeen": "2027-01-01",
+    "lastSeen": "2027-01-02",
     "confidence": {
       "score": 45,
       "signals": {

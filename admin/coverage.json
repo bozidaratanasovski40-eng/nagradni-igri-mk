@@ -1,24 +1,24 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "coverage": {
     "checked": 163,
     "news": 4,
-    "partner": 20,
-    "index-only": 7,
+    "partner": 21,
+    "index-only": 6,
     "alternate": 6
   },
   "held": {
     "unrelated": 4,
     "missing-local-evidence": 9,
+    "translated-copy": 4,
     "undated-rules": 4,
-    "translated-copy": 3,
     "archive-index": 2,
     "other-market": 6
   },
   "reviewedWithoutExactSource": [
     "max-factor-117"
   ],
-  "historyDays": 2,
+  "historyDays": 3,
   "brands": [
     {
       "name": "Витаминка",
@@ -152,7 +152,7 @@
       "status": "news",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
@@ -172,7 +172,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://www.maggi.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -210,7 +210,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://eastgatemall.mk/store/neptun",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 404: Not Found"
@@ -366,7 +366,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://royalhouse.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -401,11 +401,13 @@
     {
       "name": "Бургер Кинг",
       "website": "https://www.skopjecitymall.mk/lokali/burger-king/",
-      "status": "checked",
+      "status": "partner",
       "scope": "local",
       "sourceType": "local-partner",
-      "errorDays": 0,
-      "reachable": "https://www.skopjecitymall.mk/lokali/burger-king/"
+      "errorDays": 1,
+      "reachable": "https://eastgatemall.mk/store/bk-cafe",
+      "indexCandidates": 0,
+      "primaryError": "HTTP Error 429: Too Many Requests"
     },
     {
       "name": "Доминос",
@@ -450,7 +452,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://diamondmall.mk/mk/shopping/anhoch",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -597,7 +599,7 @@
       "status": "alternate",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://sinalco.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -608,7 +610,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://www.lukoil.com.mk/mk/ForMotorists/Promotions",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -688,21 +690,21 @@
     {
       "name": "Шпаркасе Банка",
       "website": "https://sparkasse.mk/",
-      "status": "checked",
+      "status": "index-only",
       "scope": "existing",
       "sourceType": "brand",
-      "errorDays": 0,
-      "reachable": "https://sparkasse.mk/"
+      "errorDays": 1,
+      "indexCandidates": 0,
+      "primaryError": "<urlopen error [Errno -5] No address associated with hostname>"
     },
     {
       "name": "УНИБанка",
       "website": "https://www.unibank.mk/",
-      "status": "index-only",
+      "status": "checked",
       "scope": "existing",
       "sourceType": "brand",
       "errorDays": 2,
-      "indexCandidates": 0,
-      "primaryError": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "reachable": "https://www.unibank.mk/"
     },
     {
       "name": "Халкбанк",
@@ -728,7 +730,7 @@
       "status": "news",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
@@ -884,7 +886,7 @@
       "status": "news",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://ecommerce.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1157,7 +1159,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error [Errno -2] Name or service not known>"
@@ -1213,7 +1215,7 @@
       "status": "alternate",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://www.atlanticgrupa.com/en/products-and-distribution/our-brands/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1242,7 +1244,7 @@
       "status": "index-only",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
     },
@@ -1252,7 +1254,7 @@
       "status": "alternate",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://www.mars.com/our-brands/mars-snacking",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 405: Method Not Allowed"
@@ -1317,7 +1319,7 @@
       "status": "alternate",
       "scope": "local",
       "sourceType": "publisher",
-      "errorDays": 2,
+      "errorDays": 3,
       "reachable": "https://www.nescafe.com/coffees/classic",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1364,7 +1366,7 @@
       "status": "alternate",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://alkaloid.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1381,12 +1383,11 @@
     {
       "name": "Виолета",
       "website": "https://violeta.com/",
-      "status": "index-only",
+      "status": "checked",
       "scope": "international",
       "sourceType": "brand",
       "errorDays": 1,
-      "indexCandidates": 0,
-      "primaryError": "The read operation timed out"
+      "reachable": "https://violeta.com/"
     },
     {
       "name": "Факс",
@@ -1466,7 +1467,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1477,7 +1478,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1488,7 +1489,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1564,7 +1565,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://awt.mk/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1575,7 +1576,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "publisher",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://awt.mk/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1613,7 +1614,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://ramstore.com.mk/category/nagradni-igri/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1633,7 +1634,7 @@
       "status": "alternate",
       "scope": "local",
       "sourceType": "local-partner",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://www.bosch-home.com/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1644,7 +1645,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://tehnomarket.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1655,7 +1656,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://tehnomarket.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1675,7 +1676,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://setec.mk/hisense-tv-promo",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1758,7 +1759,7 @@
       "status": "partner",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://galerija.com.mk/",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1769,10 +1770,10 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://www.sportvision.mk/mk/",
       "indexCandidates": 0,
-      "primaryError": "The read operation timed out"
+      "primaryError": "HTTP Error 403: Forbidden"
     },
     {
       "name": "Најк",
@@ -1798,7 +1799,7 @@
       "status": "partner",
       "scope": "international",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://www.sportvision.mk/mk/proizvodi/new-balance",
       "indexCandidates": 0,
       "primaryError": "HTTP Error 403: Forbidden"
@@ -1819,7 +1820,8 @@
       "scope": "local",
       "sourceType": "brand",
       "errorDays": 0,
-      "reachable": "https://www.cineplexx.mk/"
+      "reachable": "https://www.cineplexx.mk/",
+      "indexCandidates": 0
     },
     {
       "name": "Матица Македонска",
@@ -1836,7 +1838,7 @@
       "status": "news",
       "scope": "local",
       "sourceType": "brand",
-      "errorDays": 1,
+      "errorDays": 2,
       "reachable": "https://bankarstvo.mk/",
       "indexCandidates": 0,
       "primaryError": "<urlopen error timed out>"
